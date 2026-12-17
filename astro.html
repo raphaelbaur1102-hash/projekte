@@ -51,7 +51,7 @@
         .nav-links {
             display: flex;
             list-style: none;
-            gap: 1.75rem;
+            gap: 2rem;
         }
         .nav-links a {
             color: #d1d5db;
@@ -85,7 +85,7 @@
 
         .cards {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
             gap: 1.5rem;
         }
         .card {
@@ -117,20 +117,18 @@
         }
 
         /* --- Mobilansicht --- */
-        @media (max-width: 700px) {
+        @media (max-width: 600px) {
             .navbar {
-                padding: 0.9rem 1rem;
+                padding: 1rem;
             }
             .logo img {
                 height: 30px;
             }
             .nav-links {
-                gap: 0.85rem;
-                flex-wrap: wrap;
-                justify-content: flex-end;
+                gap: 1rem;
             }
             .nav-links a {
-                font-size: 0.88rem;
+                font-size: 0.9rem;
             }
             .container {
                 padding: 2.5rem 1.25rem;
@@ -150,7 +148,6 @@
             <ul class="nav-links">
                 <li><a href="index.html">Start</a></li>
                 <li><a href="astro.html" class="active">Astro</a></li>
-                <li><a href="ausruestung.html">Ausrüstung</a></li>
                 <li><a href="projekte.html">Projekte</a></li>
                 <li><a href="ueber-mich.html">Über mich</a></li>
             </ul>
@@ -160,7 +157,7 @@
     <main class="container">
         <div class="page-header">
             <h1>Astro</h1>
-            <p>Aufnahmen aus klaren Nächten, Aufbau und Technik rund um die Sternwarte sowie mein eigenes Programm zur Bildbearbeitung und Qualitätskontrolle.</p>
+            <p>Aufnahmen aus klaren Nächten, meine Ausrüstung, Aufbau und Technik rund um die Sternwarte sowie mein eigenes Programm zur Bildbearbeitung und Qualitätskontrolle.</p>
         </div>
 
         <section class="cards" aria-label="Astro-Bereiche">
@@ -170,6 +167,14 @@
                     <p>Deep-Sky- und Nachtaufnahmen mit Eckdaten zu Belichtungszeit, Filter und Bearbeitung.</p>
                 </div>
                 <a href="astrofotos.html" class="card-link">Zu den Astrofotos →</a>
+            </article>
+
+            <article class="card">
+                <div>
+                    <h2>Ausrüstung</h2>
+                    <p>Teleskope, Montierung, Kamera, Filter und weiteres Zubehör für meine Aufnahmen.</p>
+                </div>
+                <a href="ausruestung.html" class="card-link">Zur Ausrüstung →</a>
             </article>
 
             <article class="card">
