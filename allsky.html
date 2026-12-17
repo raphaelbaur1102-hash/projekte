@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Allsky-Kamera – Raphael Baur</title>
+    <link rel="icon" type="image/png" href="images-in-general/favicon.png">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            min-height: 100vh;
+            background-color: #0b0c10;
+            color: #ffffff;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+        }
+
+        /* --- Navigation --- */
+        header {
+            position: sticky;
+            top: 0;
+            width: 100%;
+            background: rgba(11, 12, 16, 0.85);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 1000;
+        }
+        .navbar {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+        .logo img {
+            height: 36px;
+            width: auto;
+            display: block;
+            border-radius: 4px;
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        .nav-links a {
+            color: #d1d5db;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: color 0.3s ease;
+        }
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #ffffff;
+        }
+
+        /* --- Seiteninhalt --- */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+        .breadcrumb {
+            font-size: 0.9rem;
+            color: #9ca3af;
+            margin-bottom: 0.75rem;
+        }
+        .breadcrumb a {
+            color: #67e8f9;
+            text-decoration: none;
+        }
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+        .page-header {
+            margin-bottom: 3rem;
+        }
+        .page-header h1 {
+            font-size: 2.25rem;
+            letter-spacing: 1px;
+            margin-bottom: 0.75rem;
+        }
+        .page-header p {
+            color: #9ca3af;
+            max-width: 65ch;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 1.75rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 1.25rem;
+            transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+        }
+        .card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(103, 232, 249, 0.35);
+            background: rgba(255, 255, 255, 0.05);
+        }
+        .card h2 {
+            font-size: 1.35rem;
+            margin-bottom: 0.5rem;
+        }
+        .card p {
+            color: #d1d5db;
+            font-size: 0.98rem;
+        }
+        .card-link {
+            color: #67e8f9;
+            text-decoration: none;
+            font-weight: 500;
+            align-self: flex-start;
+        }
+        .card-link:hover {
+            text-decoration: underline;
+        }
+
+        /* --- Mobilansicht --- */
+        @media (max-width: 600px) {
+            .navbar {
+                padding: 1rem;
+            }
+            .logo img {
+                height: 30px;
+            }
+            .nav-links {
+                gap: 1rem;
+            }
+            .nav-links a {
+                font-size: 0.9rem;
+            }
+            .container {
+                padding: 2.5rem 1.25rem;
+            }
+            .page-header h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar" aria-label="Hauptnavigation">
+            <a href="index.html" class="logo" aria-label="Startseite Raphael Baur">
+                <img src="images-in-general/logo.png" alt="RB Logo">
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Start</a></li>
+                <li><a href="astro.html" class="active">Astro</a></li>
+                <li><a href="projekte.html">Projekte</a></li>
+                <li><a href="ueber-mich.html">Über mich</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="breadcrumb">
+            <a href="astro.html">Astro</a> / Allsky-Kamera
+        </div>
+        <div class="page-header">
+            <h1>Allsky-Kamera</h1>
+            <p>Aktuelle Aufnahmen des Himmels sowie die aufgezeichneten Wetter- und Sensorwerte der Station.</p>
+        </div>
+
+        <section class="cards" aria-label="Allsky-Bereiche">
+            <article class="card">
+                <div>
+                    <h2>Livebild</h2>
+                    <p>Aktuelle Weitwinkelansicht des Himmels direkt aus dem Speicher (Cloudflare R2) ohne Belastung des GitHub-Repositories.</p>
+                </div>
+                <a href="allsky-live.html" class="card-link">Zum Livebild →</a>
+            </article>
+
+            <article class="card">
+                <div>
+                    <h2>Sensordaten</h2>
+                    <p>Tagesverläufe von Temperatur, Luftfeuchte, Luftdruck, Wind, Himmel-IR und Helligkeit aus dem Google Sheet.</p>
+                </div>
+                <a href="allsky-sensoren.html" class="card-link">Zu den Sensordaten →</a>
+            </article>
+        </section>
+    </main>
+</body>
+</html>
