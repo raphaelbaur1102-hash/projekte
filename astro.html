@@ -97,6 +97,12 @@
             flex-direction: column;
             justify-content: space-between;
             gap: 1.25rem;
+            transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+        }
+        .card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(103, 232, 249, 0.35);
+            background: rgba(255, 255, 255, 0.05);
         }
         .card h2 {
             font-size: 1.35rem;
@@ -157,7 +163,7 @@
     <main class="container">
         <div class="page-header">
             <h1>Astro</h1>
-            <p>Aufnahmen aus klaren Nächten, meine Ausrüstung, Aufbau und Technik rund um die Sternwarte sowie mein eigenes Programm zur Bildbearbeitung und Qualitätskontrolle.</p>
+            <p>Aufnahmen aus klaren Nächten, meine Ausrüstung, Allsky-Kamera, Aufbau und Technik rund um die Sternwarte sowie mein eigenes Programm zur Bildbearbeitung und Qualitätskontrolle.</p>
         </div>
 
         <section class="cards" aria-label="Astro-Bereiche">
@@ -167,6 +173,14 @@
                     <p>Deep-Sky- und Nachtaufnahmen mit Eckdaten zu Belichtungszeit, Filter und Bearbeitung.</p>
                 </div>
                 <a href="astrofotos.html" class="card-link">Zu den Astrofotos →</a>
+            </article>
+
+            <article class="card">
+                <div>
+                    <h2>Allsky-Kamera</h2>
+                    <p>Live-Blick auf den Nachthimmel sowie aktuelle Wetter- und Sensorwerte der Station.</p>
+                </div>
+                <a href="allsky.html" class="card-link">Zur Allsky-Kamera →</a>
             </article>
 
             <article class="card">
