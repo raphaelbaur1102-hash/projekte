@@ -273,4 +273,10 @@
         }
 
         refreshBtn.addEventListener("click", loadLiveImage);
-        intervalSelect.addEventListener("change",
+        intervalSelect.addEventListener("change", restartTimer);
+
+        loadLiveImage();
+        restartTimer();
+    </script>
+</body>
+</html>
