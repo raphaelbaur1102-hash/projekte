@@ -261,7 +261,7 @@
 
         <section id="liveCard" class="live-card" aria-label="Aktuelles Allsky-Livebild">
             <button id="closeExpandBtn" class="close-expand-btn" type="button" aria-label="Großansicht schließen">Schließen (Esc)</button>
-            <img id="liveImg" alt="Aktuelles Allsky-Kamerabild">
+            <img id="liveImg" alt="Aktuelles Allsky-Kamerabild" decoding="async">
         </section>
     </main>
 
@@ -297,22 +297,22 @@
             document.body.style.overflow = state ? "hidden" : "";
         }
 
+        liveImg.addEventListener("load", () => {
+            if (!liveImg.currentSrc) return;
+            updatedAt.textContent = "Letzte Aktualisierung: " + new Date().toLocaleTimeString("de-DE");
+            statusText.textContent = `Quelle: Supabase Storage (${liveImg.naturalWidth}×${liveImg.naturalHeight} px)`;
+        });
+
+        liveImg.addEventListener("error", () => {
+            if (!liveImg.currentSrc) return;
+            statusText.textContent = "Fehler beim Laden";
+            showErr("Konnte das Livebild nicht laden. Prüfe, ob latest.jpg im Bucket 'allsky' liegt und der Bucket öffentlich ist.");
+        });
+
         function loadLiveImage() {
             hideErr();
             statusText.textContent = "Lade Bild...";
-            const bustUrl = `${BASE_IMAGE_URL}?ts=${Date.now()}`;
-
-            const probe = new Image();
-            probe.onload = () => {
-                liveImg.src = bustUrl;
-                updatedAt.textContent = "Letzte Aktualisierung: " + new Date().toLocaleTimeString("de-DE");
-                statusText.textContent = `Quelle: Supabase Storage (${probe.naturalWidth}×${probe.naturalHeight} px)`;
-            };
-            probe.onerror = () => {
-                statusText.textContent = "Fehler beim Laden";
-                showErr("Konnte das Livebild nicht laden. Prüfe, ob latest.jpg im Bucket 'allsky' liegt und der Bucket öffentlich ist.");
-            };
-            probe.src = bustUrl;
+            liveImg.src = `${BASE_IMAGE_URL}?ts=${Date.now()}`;
         }
 
         function restartTimer() {
