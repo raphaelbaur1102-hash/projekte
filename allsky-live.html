@@ -118,7 +118,7 @@
             color: #9ca3af;
             font-size: 0.88rem;
         }
-        #statusText {
+        # {
             margin-left: auto;
         }
 
@@ -213,7 +213,7 @@
             .page-header h1 {
                 font-size: 1.65rem;
             }
-            #statusText {
+            # {
                 margin-left: 0;
             }
         }
@@ -254,7 +254,7 @@
                 </select>
             </label>
             <small id="updatedAt"></small>
-            <small id="statusText"></small>
+            <small id=""></small>
         </div>
 
         <div id="msg"></div>
@@ -271,7 +271,7 @@
         const liveCard = document.getElementById("liveCard");
         const liveImg = document.getElementById("liveImg");
         const updatedAt = document.getElementById("updatedAt");
-        const statusText = document.getElementById("statusText");
+        const  = document.getElementById("");
         const msg = document.getElementById("msg");
         const refreshBtn = document.getElementById("refreshBtn");
         const expandBtn = document.getElementById("expandBtn");
@@ -300,7 +300,7 @@
         liveImg.addEventListener("load", () => {
             if (!liveImg.currentSrc) return;
             updatedAt.textContent = "Letzte Aktualisierung: " + new Date().toLocaleTimeString("de-DE");
-            statusText.textContent = `Quelle: Supabase Storage (${liveImg.naturalWidth}×${liveImg.naturalHeight} px)`;
+            statusText.textContent = `${liveImg.naturalWidth}×${liveImg.naturalHeight} px`;
         });
 
         liveImg.addEventListener("error", () => {
