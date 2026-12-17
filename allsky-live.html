@@ -133,6 +133,7 @@
         }
 
         .live-card {
+            position: relative;
             margin-top: 18px;
             background: rgba(255, 255, 255, 0.03);
             border: 1px solid rgba(255, 255, 255, 0.1);
@@ -150,6 +151,47 @@
             height: auto;
             border-radius: 8px;
             display: block;
+            cursor: zoom-in;
+        }
+
+        /* --- Vergrößerte Ansicht (Modal-Overlay) --- */
+        .live-card.expanded {
+            position: fixed;
+            inset: 0;
+            margin: 0;
+            border-radius: 0;
+            padding: 4.5rem 1.5rem 1.5rem;
+            background: rgba(7, 8, 12, 0.96);
+            backdrop-filter: blur(8px);
+            border: none;
+            z-index: 2000;
+            overflow: auto;
+        }
+        .live-card.expanded img {
+            max-width: 96vw;
+            max-height: 88vh;
+            cursor: zoom-out;
+        }
+        .close-expand-btn {
+            display: none;
+            position: fixed;
+            top: 16px;
+            right: 20px;
+            z-index: 2010;
+            padding: 8px 14px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            background: rgba(20, 22, 30, 0.92);
+            color: #ffffff;
+            font-size: 0.92rem;
+            cursor: pointer;
+        }
+        .close-expand-btn:hover {
+            border-color: rgba(103, 232, 249, 0.6);
+            background: rgba(35, 39, 52, 0.95);
+        }
+        .live-card.expanded .close-expand-btn {
+            display: inline-block;
         }
 
         @media (max-width: 600px) {
@@ -202,6 +244,7 @@
 
         <div class="controls">
             <button id="refreshBtn" type="button">Jetzt aktualisieren</button>
+            <button id="expandBtn" type="button" aria-expanded="false">Vergrößern</button>
             <label>Auto-Refresh:
                 <select id="intervalSelect">
                     <option value="0">Aus</option>
@@ -216,7 +259,8 @@
 
         <div id="msg"></div>
 
-        <section class="live-card" aria-label="Aktuelles Allsky-Livebild">
+        <section id="liveCard" class="live-card" aria-label="Aktuelles Allsky-Livebild">
+            <button id="closeExpandBtn" class="close-expand-btn" type="button" aria-label="Großansicht schließen">Schließen (Esc)</button>
             <img id="liveImg" alt="Aktuelles Allsky-Kamerabild">
         </section>
     </main>
@@ -224,11 +268,14 @@
     <script>
         const BASE_IMAGE_URL = "https://wzoowsilepjznwfigscl.supabase.co/storage/v1/object/public/allsky/latest.jpg";
 
+        const liveCard = document.getElementById("liveCard");
         const liveImg = document.getElementById("liveImg");
         const updatedAt = document.getElementById("updatedAt");
         const statusText = document.getElementById("statusText");
         const msg = document.getElementById("msg");
         const refreshBtn = document.getElementById("refreshBtn");
+        const expandBtn = document.getElementById("expandBtn");
+        const closeExpandBtn = document.getElementById("closeExpandBtn");
         const intervalSelect = document.getElementById("intervalSelect");
 
         let timerId = null;
@@ -241,6 +288,13 @@
         function hideErr() {
             msg.style.display = "none";
             msg.textContent = "";
+        }
+
+        function setExpanded(state) {
+            liveCard.classList.toggle("expanded", state);
+            expandBtn.setAttribute("aria-expanded", String(state));
+            expandBtn.textContent = state ? "Verkleinern" : "Vergrößern";
+            document.body.style.overflow = state ? "hidden" : "";
         }
 
         function loadLiveImage() {
@@ -273,6 +327,14 @@
         }
 
         refreshBtn.addEventListener("click", loadLiveImage);
+        expandBtn.addEventListener("click", () => setExpanded(!liveCard.classList.contains("expanded")));
+        closeExpandBtn.addEventListener("click", () => setExpanded(false));
+        liveImg.addEventListener("click", () => setExpanded(!liveCard.classList.contains("expanded")));
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && liveCard.classList.contains("expanded")) {
+                setExpanded(false);
+            }
+        });
         intervalSelect.addEventListener("change", restartTimer);
 
         loadLiveImage();
