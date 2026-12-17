@@ -118,7 +118,7 @@
             color: #9ca3af;
             font-size: 0.88rem;
         }
-        # {
+        #statusText {
             margin-left: auto;
         }
 
@@ -213,7 +213,7 @@
             .page-header h1 {
                 font-size: 1.65rem;
             }
-            # {
+            #statusText {
                 margin-left: 0;
             }
         }
@@ -254,7 +254,7 @@
                 </select>
             </label>
             <small id="updatedAt"></small>
-            <small id=""></small>
+            <small id="statusText"></small>
         </div>
 
         <div id="msg"></div>
@@ -271,7 +271,7 @@
         const liveCard = document.getElementById("liveCard");
         const liveImg = document.getElementById("liveImg");
         const updatedAt = document.getElementById("updatedAt");
-        const  = document.getElementById("");
+        const statusText = document.getElementById("statusText");
         const msg = document.getElementById("msg");
         const refreshBtn = document.getElementById("refreshBtn");
         const expandBtn = document.getElementById("expandBtn");
@@ -300,18 +300,18 @@
         liveImg.addEventListener("load", () => {
             if (!liveImg.currentSrc) return;
             updatedAt.textContent = "Letzte Aktualisierung: " + new Date().toLocaleTimeString("de-DE");
-            statusText.textContent = `${liveImg.naturalWidth}×${liveImg.naturalHeight} px`;
+            statusText.textContent = "";
         });
 
         liveImg.addEventListener("error", () => {
             if (!liveImg.currentSrc) return;
-            statusText.textContent = "Fehler beim Laden";
+            statusText.textContent = "";
             showErr("Konnte das Livebild nicht laden. Prüfe, ob latest.jpg im Bucket 'allsky' liegt und der Bucket öffentlich ist.");
         });
 
         function loadLiveImage() {
             hideErr();
-            statusText.textContent = "Lade Bild...";
+            statusText.textContent = "";
             liveImg.src = `${BASE_IMAGE_URL}?ts=${Date.now()}`;
         }
 
