@@ -38,11 +38,15 @@
             align-items: center;
         }
         .logo {
-            font-size: 1.5rem;
-            font-weight: bold;
-            color: #ffffff;
+            display: flex;
+            align-items: center;
             text-decoration: none;
-            letter-spacing: 2px;
+        }
+        .logo img {
+            height: 36px;
+            width: auto;
+            display: block;
+            border-radius: 4px;
         }
         .nav-links {
             display: flex;
@@ -95,6 +99,9 @@
             .navbar {
                 padding: 1rem;
             }
+            .logo img {
+                height: 30px;
+            }
             .nav-links {
                 gap: 1rem;
             }
@@ -114,7 +121,9 @@
 <body>
     <header>
         <nav class="navbar" aria-label="Hauptnavigation">
-            <a href="index.html" class="logo">RB</a>
+            <a href="index.html" class="logo" aria-label="Startseite Raphael Baur">
+                <img src="images-in-general/logo.png" alt="RB Logo">
+            </a>
             <ul class="nav-links">
                 <li><a href="index.html">Start</a></li>
                 <li><a href="astro.html">Astro</a></li>
