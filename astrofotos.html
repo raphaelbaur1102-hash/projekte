@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Astrofotos – Raphael Baur</title>
+    <link rel="icon" type="image/png" href="images-in-general/favicon.png">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            min-height: 100vh;
+            background-color: #0b0c10;
+            color: #ffffff;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+        }
+
+        /* --- Navigation --- */
+        header {
+            position: sticky;
+            top: 0;
+            width: 100%;
+            background: rgba(11, 12, 16, 0.85);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 1000;
+        }
+        .navbar {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+        .logo img {
+            height: 36px;
+            width: auto;
+            display: block;
+            border-radius: 4px;
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        .nav-links a {
+            color: #d1d5db;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: color 0.3s ease;
+        }
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #ffffff;
+        }
+
+        /* --- Seiteninhalt --- */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2.5rem 2rem 4rem;
+        }
+        .breadcrumb {
+            font-size: 0.9rem;
+            color: #9ca3af;
+            margin-bottom: 0.6rem;
+        }
+        .breadcrumb a {
+            color: #67e8f9;
+            text-decoration: none;
+        }
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+        .page-header {
+            margin-bottom: 1.5rem;
+        }
+        .page-header h1 {
+            font-size: 2rem;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.4rem;
+        }
+        .page-header p {
+            color: #9ca3af;
+        }
+
+        /* --- Filterleiste --- */
+        .filters {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 1.75rem;
+        }
+        .filter-btn {
+            padding: 7px 14px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            background: rgba(255, 255, 255, 0.04);
+            color: #e5e7eb;
+            font-size: 0.92rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .filter-btn:hover {
+            border-color: rgba(103, 232, 249, 0.45);
+            background: rgba(255, 255, 255, 0.08);
+        }
+        .filter-btn.active {
+            border-color: #67e8f9;
+            background: rgba(103, 232, 249, 0.15);
+            color: #ffffff;
+        }
+
+        /* --- Galerie-Grid --- */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 1.25rem;
+        }
+        .photo-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+        .photo-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(103, 232, 249, 0.45);
+        }
+        .photo-card img {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+            display: block;
+            background: #11131a;
+        }
+        .photo-meta {
+            padding: 0.9rem 1rem 1rem;
+        }
+        .photo-title {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 0.2rem;
+        }
+        .photo-sub {
+            font-size: 0.88rem;
+            color: #67e8f9;
+            margin-bottom: 0.45rem;
+        }
+        .photo-setup {
+            font-size: 0.84rem;
+            color: #9ca3af;
+        }
+
+        /* --- Lightbox / Detailansicht --- */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(6, 7, 11, 0.96);
+            backdrop-filter: blur(10px);
+            z-index: 2000;
+            display: none;
+            flex-direction: column;
+            padding: 1rem 1.25rem 1.5rem;
+            overflow-y: auto;
+        }
+        .lightbox.open {
+            display: flex;
+        }
+        .lightbox-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        .back-btn {
+            padding: 8px 14px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.08);
+            color: #ffffff;
+            font-size: 0.95rem;
+            cursor: pointer;
+        }
+        .back-btn:hover {
+            border-color: #67e8f9;
+        }
+        .lightbox-counter {
+            color: #9ca3af;
+            font-size: 0.92rem;
+        }
+        .lightbox-stage {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 56px minmax(0, 1fr) 56px;
+            align-items: center;
+            gap: 0.75rem;
+            min-height: 0;
+        }
+        .nav-arrow {
+            height: 64px;
+            width: 56px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            background: rgba(255, 255, 255, 0.06);
+            color: #ffffff;
+            font-size: 2rem;
+            line-height: 1;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .nav-arrow:hover {
+            border-color: #67e8f9;
+            background: rgba(103, 232, 249, 0.15);
+        }
+        .lightbox-image-wrap {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            max-height: 70vh;
+        }
+        .lightbox-image-wrap img {
+            max-width: 100%;
+            max-height: 70vh;
+            width: auto;
+            height: auto;
+            border-radius: 10px;
+            display: block;
+        }
+        .lightbox-info {
+            margin-top: 1.1rem;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 12px;
+            padding: 1rem 1.25rem;
+        }
+        .lightbox-info h2 {
+            font-size: 1.35rem;
+            margin-bottom: 0.25rem;
+        }
+        .lightbox-facts {
+            color: #67e8f9;
+            font-size: 0.94rem;
+            margin-bottom: 0.5rem;
+        }
+        .lightbox-desc {
+            color: #d1d5db;
+            font-size: 0.96rem;
+            margin-bottom: 0.45rem;
+        }
+        .lightbox-gear {
+            color: #9ca3af;
+            font-size: 0.88rem;
+        }
+
+        @media (max-width: 700px) {
+            .navbar { padding: 1rem; }
+            .logo img { height: 30px; }
+            .nav-links { gap: 1rem; }
+            .nav-links a { font-size: 0.9rem; }
+            .container { padding: 2rem 1.25rem 3rem; }
+            .lightbox-stage {
+                grid-template-columns: 42px minmax(0, 1fr) 42px;
+                gap: 0.35rem;
+            }
+            .nav-arrow {
+                width: 42px;
+                height: 52px;
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar" aria-label="Hauptnavigation">
+            <a href="index.html" class="logo" aria-label="Startseite Raphael Baur">
+                <img src="images-in-general/logo.png" alt="RB Logo">
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Start</a></li>
+                <li><a href="astro.html" class="active">Astro</a></li>
+                <li><a href="projekte.html">Projekte</a></li>
+                <li><a href="ueber-mich.html">Über mich</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="breadcrumb">
+            <a href="astro.html">Astro</a> / Astrofotos
+        </div>
+        <div class="page-header">
+            <h1>Astrofotos</h1>
+            <p>Klicke auf ein Bild für die Großansicht, Aufnahmedaten und Navigation mit den Pfeilen.</p>
+        </div>
+
+        <div class="filters" role="group" aria-label="Objektfilter">
+            <button class="filter-btn active" data-filter="alle" type="button">Alle</button>
+            <button class="filter-btn" data-filter="nebel" type="button">Nebel</button>
+            <button class="filter-btn" data-filter="galaxie" type="button">Galaxien</button>
+        </div>
+
+        <section id="gallery" class="gallery" aria-label="Astrofotografie-Galerie"></section>
+    </main>
+
+    <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Detailansicht Astrofoto">
+        <div class="lightbox-top">
+            <button id="backBtn" class="back-btn" type="button">← Zurück zur Galerie</button>
+            <span id="counter" class="lightbox-counter"></span>
+        </div>
+
+        <div class="lightbox-stage">
+            <button id="prevBtn" class="nav-arrow" type="button" aria-label="Vorheriges Bild">‹</button>
+            <div class="lightbox-image-wrap">
+                <img id="lightboxImg" alt="">
+            </div>
+            <button id="nextBtn" class="nav-arrow" type="button" aria-label="Nächstes Bild">›</button>
+        </div>
+
+        <div class="lightbox-info">
+            <h2 id="infoTitle"></h2>
+            <div id="infoFacts" class="lightbox-facts"></div>
+            <p id="infoDesc" class="lightbox-desc"></p>
+            <div id="infoGear" class="lightbox-gear"></div>
+        </div>
+    </div>
+
+    <script>
+        const BASE_PATH = "projekte/astrofotos/";
+
+        const PHOTOS = [
+            {
+                file: "NGC281.jpg",
+                title: "NGC 281 – Pacman-Nebel",
+                category: "nebel",
+                type: "Emissionsnebel mit offenem Sternhaufen",
+                distance: "ca. 9.500 Lichtjahre",
+                desc: "Sternentstehungsgebiet im Sternbild Kassiopeia mit markanten Dunkelwolken im Zentrum.",
+                gear: "Skywatcher Esprit 150 + Reducer, ASI 2600MM Pro, LRGBHOS · Herbst 2025"
+            },
+            {
+                file: "NGC1499.jpg",
+                title: "NGC 1499 – Kaliforniennebel",
+                category: "nebel",
+                type: "Emissionsnebel",
+                distance: "ca. 1.000–1.500 Lichtjahre",
+                desc: "Ausgedehntes H-alpha-Feld im Sternbild Perseus, hier in Schmalband-Farbgebung.",
+                gear: "RedCat 51, ASI 294MM Pro, HSO · Herbst 2026"
+            },
+            {
+                file: "NGC2264.jpg",
+                title: "NGC 2264 – Weihnachtsbaum-Sternhaufen & Konusnebel",
+                category: "nebel",
+                type: "Emissions-/Reflexionsnebel & Sternhaufen",
+                distance: "ca. 2.400–2.700 Lichtjahre",
+                desc: "Komplexe Region im Einhorn mit Fuchspelz-Strukturen und dem markanten Konusnebel.",
+                gear: "Skywatcher Esprit 150 + Reducer, ASI 2600MM Pro, LRGBHSO · Herbst 2025"
+            },
+            {
+                file: "NGC6960.jpg",
+                title: "NGC 6960 – Sturmvogel (Zirrusnebel)",
+                category: "nebel",
+                type: "Supernova-Überrest",
+                distance: "ca. 2.100–2.400 Lichtjahre",
+                desc: "Filigraner Teil des Schleiernebel-Komplexes im Schwan rund um den Stern 52 Cygni.",
+                gear: "RedCat 51, ASI 294MM Pro, LRGBH · Sommer 2026"
+            },
+            {
+                file: "NGC7000.jpg",
+                title: "NGC 7000 – Nordamerikanebel",
+                category: "nebel",
+                type: "Emissionsnebel",
+                distance: "ca. 2.200–2.600 Lichtjahre",
+                desc: "Bekanntes Sternentstehungsgebiet im Schwan, u. a. mit der kontraststarken Cygnus-Wall.",
+                gear: "Skywatcher Esprit 150 + Reducer, ASI 2600MM Pro, LRGBHOS · Herbst 2025"
+            },
+            {
+                file: "M31.jpg",
+                title: "M 31 – Andromedagalaxie",
+                category: "galaxie",
+                type: "Spiralgalaxie",
+                distance: "ca. 2,5 Mio. Lichtjahre",
+                desc: "Nächste große Nachbargalaxie der Milchstraße mit Staubbändern und Begleitgalaxien.",
+                gear: "RedCat 51, ASI 294MM Pro, LRGBH · Herbst 2026"
+            },
+            {
+                file: "NGC6888.jpg",
+                title: "NGC 6888 – Mondsichelnebel",
+                category: "nebel",
+                type: "Emissionsnebel / Wolf-Rayet-Blase",
+                distance: "ca. 4.700–5.000 Lichtjahre",
+                desc: "Vom Sternwind des Wolf-Rayet-Sterns WR 136 geformte Gasblase im Sternbild Schwan.",
+                gear: "EdgeHD 1100 + Reducer, ASI 2600MC Pro · Sommer 2023"
+            },
+            {
+                file: "NGC4565.jpg",
+                title: "NGC 4565 – Nadeln-Galaxie",
+                category: "galaxie",
+                type: "Spiralgalaxie (Kantenlage)",
+                distance: "ca. 40–50 Mio. Lichtjahre",
+                desc: "Sehr schlank von der Kante gesehene Spiralgalaxie im Haar der Berenike mit dunklem Staubband.",
+                gear: "Skywatcher Esprit 150, LRGB · Frühjahr 2024"
+            },
+            {
+                file: "NGC3628.jpg",
+                title: "Leo-Triplet (u. a. NGC 3628)",
+                category: "galaxie",
+                type: "Galaxiengruppe",
+                distance: "ca. 35 Mio. Lichtjahre",
+                desc: "Wechselwirkende Galaxiengruppe im Löwen mit der Hamburger-Galaxie NGC 3628.",
+                gear: "Skywatcher Esprit 150, LRGB · Frühjahr 2023"
+            },
+            {
+                file: "NGC5907.jpg",
+                title: "NGC 5907 – Messerscheiden-Galaxie",
+                category: "galaxie",
+                type: "Spiralgalaxie (Kantenlage)",
+                distance: "ca. 50 Mio. Lichtjahre",
+                desc: "Extrem schmal erscheinende Spiralgalaxie im Drachen mit feinem Staubstreifen.",
+                gear: "EdgeHD 1100, ASI 2600MC Pro · Sommer 2024"
+            },
+            {
+                file: "M27.jpg",
+                title: "M 27 – Hantelnebel",
+                category: "nebel",
+                type: "Planetarischer Nebel",
+                distance: "ca. 1.200–1.400 Lichtjahre",
+                desc: "Abgestoßene Gashülle eines sterbenden Sterns im Füchschen mit schwachen äußeren Halos.",
+                gear: "Skywatcher Esprit 150 + Reducer, ASI 2600MM Pro · Herbst 2023"
+            },
+            {
+                file: "M42.jpg",
+                title: "M 42 – Orionnebel",
+                category: "nebel",
+                type: "Emissions- & Reflexionsnebel",
+                distance: "ca. 1.340 Lichtjahre",
+                desc: "Helle Sternentstehungsregion im Schwert des Orion inklusive Trapez-Sternhaufen.",
+                gear: "RedCat 51, ASI 183MM Pro · Frühjahr 2025"
+            },
+            {
+                file: "IC434.jpg",
+                title: "IC 434 & Pferdekopfnebel",
+                category: "nebel",
+                type: "Emissions- & Dunkelnebel",
+                distance: "ca. 1.300–1.500 Lichtjahre",
+                desc: "Dunkle Staubsilhouette des Pferdekopfnebels vor dem leuchtenden H-alpha-Hintergrund.",
+                gear: "Askar FRA300, ASI 294MM Pro · Frühjahr 2025"
+            }
+        ];
+
+        const galleryEl = document.getElementById("gallery");
+        const filterBtns = document.querySelectorAll(".filter-btn");
+        const lightboxEl = document.getElementById("lightbox");
+        const lightboxImgEl = document.getElementById("lightboxImg");
+        const counterEl = document.getElementById("counter");
+        const infoTitleEl = document.getElementById("infoTitle");
+        const infoFactsEl = document.getElementById("infoFacts");
+        const infoDescEl = document.getElementById("infoDesc");
+        const infoGearEl = document.getElementById("infoGear");
+        const backBtn = document.getElementById("backBtn");
+        const prevBtn = document.getElementById("prevBtn");
+        const nextBtn = document.getElementById("nextBtn");
+
+        let activeFilter = "alle";
+        let currentIndex = 0;
+
+        function getFilteredPhotos() {
+            if (activeFilter === "alle") return PHOTOS;
+            return PHOTOS.filter((p) => p.category === activeFilter);
+        }
+
+        function renderGallery() {
+            const list = getFilteredPhotos();
+            galleryEl.innerHTML = "";
+
+            list.forEach((photo, idx) => {
+                const card = document.createElement("article");
+                card.className = "photo-card";
+                card.tabIndex = 0;
+                card.innerHTML = `
+                    <img src="${BASE_PATH}${photo.file}" alt="${photo.title}" loading="lazy" decoding="async">
+                    <div class="photo-meta">
+                        <div class="photo-title">${photo.title}</div>
+                        <div class="photo-sub">${photo.type} · ${photo.distance}</div>
+                        <div class="photo-setup">${photo.gear}</div>
+                    </div>
+                `;
+                const openHandler = () => openLightbox(idx);
+                card.addEventListener("click", openHandler);
+                card.addEventListener("keydown", (e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        openHandler();
+                    }
+                });
+                galleryEl.appendChild(card);
+            });
+        }
+
+        function updateLightbox() {
+            const list = getFilteredPhotos();
+            if (!list.length) return;
+            const photo = list[currentIndex];
+
+            lightboxImgEl.src = `${BASE_PATH}${photo.file}`;
+            lightboxImgEl.alt = photo.title;
+            counterEl.textContent = `${currentIndex + 1} / ${list.length}`;
+            infoTitleEl.textContent = photo.title;
+            infoFactsEl.textContent = `${photo.type} · Entfernung: ${photo.distance}`;
+            infoDescEl.textContent = photo.desc;
+            infoGearEl.textContent = `Aufnahme: ${photo.gear}`;
+        }
+
+        function openLightbox(index) {
+            currentIndex = index;
+            updateLightbox();
+            lightboxEl.classList.add("open");
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeLightbox() {
+            lightboxEl.classList.remove("open");
+            document.body.style.overflow = "";
+        }
+
+        function stepPhoto(delta) {
+            const list = getFilteredPhotos();
+            if (!list.length) return;
+            currentIndex = (currentIndex + delta + list.length) % list.length;
+            updateLightbox();
+        }
+
+        filterBtns.forEach((btn) => {
+            btn.addEventListener("click", () => {
+                filterBtns.forEach((b) => b.classList.remove("active"));
+                btn.classList.add("active");
+                activeFilter = btn.dataset.filter;
+                renderGallery();
+            });
+        });
+
+        backBtn.addEventListener("click", closeLightbox);
+        prevBtn.addEventListener("click", () => stepPhoto(-1));
+        nextBtn.addEventListener("click", () => stepPhoto(1));
+
+        lightboxEl.addEventListener("click", (e) => {
+            if (e.target === lightboxEl) closeLightbox();
+        });
+
+        document.addEventListener("keydown", (e) => {
+            if (!lightboxEl.classList.contains("open")) return;
+            if (e.key === "Escape") closeLightbox();
+            if (e.key === "ArrowLeft") stepPhoto(-1);
+            if (e.key === "ArrowRight") stepPhoto(1);
+        });
+
+        renderGallery();
+    </script>
+</body>
+</html>
