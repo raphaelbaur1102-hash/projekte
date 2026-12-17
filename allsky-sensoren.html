@@ -137,11 +137,61 @@
             display: none;
         }
 
+        /* --- Großer Kombi-Graph --- */
+        .main-chart-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 14px;
+            margin-top: 18px;
+        }
+        .main-chart-canvas-wrap {
+            height: 340px;
+            position: relative;
+        }
+        .main-chart-canvas-wrap canvas {
+            position: absolute;
+            inset: 0;
+        }
+        .sensor-toggles {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .sensor-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            background: rgba(255, 255, 255, 0.03);
+            color: #e5e7eb;
+            font-size: 0.84rem;
+            cursor: pointer;
+            user-select: none;
+            transition: opacity 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+        }
+        .sensor-toggle.is-off {
+            opacity: 0.42;
+            background: transparent;
+        }
+        .sensor-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        /* --- Einzelgraphen-Grid --- */
         #charts {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 14px;
-            margin-top: 18px;
+            margin-top: 14px;
         }
         .chart-card {
             background: rgba(255, 255, 255, 0.03);
@@ -161,6 +211,7 @@
         }
         @media (max-width: 700px) {
             #charts { grid-template-columns: 1fr; }
+            .main-chart-canvas-wrap { height: 260px; }
         }
 
         /* --- Mobilansicht --- */
@@ -217,33 +268,71 @@
                 <select id="daySelect"></select>
             </label>
             <button id="refreshBtn" type="button">Aktualisieren</button>
+            <button id="scaleModeBtn" type="button" title="Eigene Skalen pro Sensor vs. gemeinsame Skala">Skala: Auto/Einzeln</button>
             <small id="updatedAt"></small>
             <small id="dbg"></small>
         </div>
 
         <div id="msg"></div>
+
+        <section class="main-chart-card" aria-label="Kombinierter Sensor-Graph">
+            <div class="main-chart-canvas-wrap">
+                <canvas id="comboChart"></canvas>
+            </div>
+            <div id="sensorToggles" class="sensor-toggles"></div>
+        </section>
+
         <div id="charts"></div>
     </main>
 
     <script>
-        // Google-Sheet-ID aus der URL des Sheets eintragen:
         const SHEET_ID = "1LW7NlSy3vhVGWTFJrZ7Xw2Q9sQlmulIdrsCkfjDhf_k";
         const SHEET_TAB = "Log";
+
+        // Individuelle Farben pro Sensor
+        const SENSOR_COLORS = {
+            temperature:    "#f87171", // Rot
+            humidity:       "#38bdf8", // Hellblau
+            pressure:       "#facc15", // Gelb
+            temperature_in: "#fb923c", // Orange
+            humidity_in:    "#60a5fa", // Blau
+            pressure_in:    "#fde047", // Helles Gelb
+            wind_speed:     "#4ade80", // Grün
+            wind_gust:      "#22c55e", // Kräftiges Grün
+            ir_object:      "#e879f9", // Magenta / Pink
+            ir_ambient:     "#a78bfa", // Violett
+            lux:            "#eab308", // Goldgelb
+            lux_full:       "#fbbf24", // Amber
+            lux_ir:         "#f59e0b", // Bernstein
+            heater_on:      "#f43f5e"  // Rose
+        };
 
         const sensors = [
             "temperature", "humidity", "pressure",
             "temperature_in", "humidity_in", "pressure_in",
             "wind_speed", "wind_gust",
-            "ir_object", "ir_ambient", "lux"
+            "ir_object", "ir_ambient", "lux",
+            "lux_full", "lux_ir", "heater_on"
         ];
+
+        // Standardmäßig im großen Kombi-Graph aktive Sensoren
+        const activeSensors = new Set(["temperature"]);
+        let separateAxes = true;
 
         const updatedAt = document.getElementById("updatedAt");
         const dbg = document.getElementById("dbg");
         const msg = document.getElementById("msg");
         const daySelect = document.getElementById("daySelect");
+        const scaleModeBtn = document.getElementById("scaleModeBtn");
+        const sensorTogglesEl = document.getElementById("sensorToggles");
 
         let rowsByDay = new Map();
-        let charts = [];
+        let comboChart = null;
+        let singleCharts = [];
+
+        function getColor(sensor) {
+            return SENSOR_COLORS[sensor] || "#67e8f9";
+        }
 
         function setUpdated(info = "") {
             updatedAt.textContent = "Letzte Aktualisierung: " + new Date().toLocaleTimeString("de-DE");
@@ -303,6 +392,10 @@
                         obj[h] = raw;
                     } else if (raw === "" || raw.toLowerCase() === "none" || raw.toLowerCase() === "null") {
                         obj[h] = null;
+                    } else if (raw.toLowerCase() === "true") {
+                        obj[h] = 1;
+                    } else if (raw.toLowerCase() === "false") {
+                        obj[h] = 0;
                     } else {
                         const num = Number(raw.replace(",", "."));
                         obj[h] = Number.isNaN(num) ? raw : num;
@@ -313,9 +406,6 @@
         }
 
         async function fetchSheetRows() {
-            if (!SHEET_ID || SHEET_ID === "DEINE_GOOGLE_SHEET_ID") {
-                throw new Error("Bitte SHEET_ID in allsky-sensoren.html eintragen.");
-            }
             const url = `https://docs.google.com/spreadsheets/d/${encodeURIComponent(SHEET_ID)}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(SHEET_TAB)}&ts=${Date.now()}`;
             const res = await fetch(url, { cache: "no-store" });
             if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
@@ -323,16 +413,128 @@
             return parseCsv(csv);
         }
 
+        function renderSensorToggles(availableSensors, labels, rows) {
+            sensorTogglesEl.innerHTML = "";
+            availableSensors.forEach(s => {
+                const color = getColor(s);
+                const isOn = activeSensors.has(s);
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "sensor-toggle" + (isOn ? "" : " is-off");
+                btn.style.borderColor = isOn ? color : "rgba(255, 255, 255, 0.14)";
+
+                const dot = document.createElement("span");
+                dot.className = "sensor-dot";
+                dot.style.backgroundColor = color;
+
+                const text = document.createElement("span");
+                text.textContent = s;
+
+                btn.appendChild(dot);
+                btn.appendChild(text);
+
+                btn.addEventListener("click", () => {
+                    if (activeSensors.has(s)) {
+                        activeSensors.delete(s);
+                    } else {
+                        activeSensors.add(s);
+                    }
+                    renderComboChart(availableSensors, labels, rows);
+                    renderSensorToggles(availableSensors, labels, rows);
+                });
+
+                sensorTogglesEl.appendChild(btn);
+            });
+        }
+
+        function renderComboChart(availableSensors, labels, rows) {
+            const canvas = document.getElementById("comboChart");
+            if (comboChart) {
+                comboChart.destroy();
+                comboChart = null;
+            }
+
+            const datasets = [];
+            const scales = {
+                x: {
+                    ticks: { color: "#aaa", maxRotation: 0, autoSkip: true },
+                    grid: { color: "rgba(255,255,255,.06)" }
+                }
+            };
+
+            if (!separateAxes) {
+                scales.y = {
+                    ticks: { color: "#aaa" },
+                    grid: { color: "rgba(255,255,255,.06)" }
+                };
+            }
+
+            let axisIndex = 0;
+            availableSensors.forEach(s => {
+                if (!activeSensors.has(s)) return;
+                const color = getColor(s);
+                const axisId = separateAxes ? `y_${s}` : "y";
+
+                if (separateAxes) {
+                    scales[axisId] = {
+                        type: "linear",
+                        display: axisIndex < 2,
+                        position: axisIndex % 2 === 0 ? "left" : "right",
+                        ticks: { color },
+                        grid: { color: axisIndex === 0 ? "rgba(255,255,255,.06)" : "transparent" }
+                    };
+                    axisIndex++;
+                }
+
+                datasets.push({
+                    label: s,
+                    data: rows.map(d => (d[s] ?? null)),
+                    borderColor: color,
+                    backgroundColor: color,
+                    yAxisID: axisId,
+                    borderWidth: 2,
+                    pointRadius: 0,
+                    tension: 0.25
+                });
+            });
+
+            comboChart = new Chart(canvas, {
+                type: "line",
+                data: { labels, datasets },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales,
+                    plugins: {
+                        legend: {
+                            display: true,
+                            labels: { color: "#ddd", boxWidth: 12, usePointStyle: true }
+                        },
+                        tooltip: { mode: "index", intersect: false }
+                    },
+                    animation: false
+                }
+            });
+        }
+
         function renderDay(day) {
             const rows = rowsByDay.get(day) || [];
             const labels = rows.map(d => (d.timestamp || "").split(" ")[1] || d.timestamp || "");
 
+            // Nur Sensoren anzeigen, die in den Datensätzen überhaupt vorkommen
+            const sampleObj = rows[0] || {};
+            const availableSensors = sensors.filter(s => s in sampleObj);
+
+            renderSensorToggles(availableSensors, labels, rows);
+            renderComboChart(availableSensors, labels, rows);
+
             const chartsDiv = document.getElementById("charts");
             chartsDiv.innerHTML = "";
-            charts.forEach(c => c.destroy());
-            charts = [];
+            singleCharts.forEach(c => c.destroy());
+            singleCharts = [];
 
-            sensors.forEach(s => {
+            availableSensors.forEach(s => {
+                const color = getColor(s);
                 const vals = rows.map(d => (d[s] ?? null));
                 const card = document.createElement("div");
                 card.className = "chart-card";
@@ -347,6 +549,8 @@
                         datasets: [{
                             label: s,
                             data: vals,
+                            borderColor: color,
+                            backgroundColor: color,
                             borderWidth: 2,
                             pointRadius: 0,
                             tension: 0.25
@@ -366,7 +570,7 @@
                         animation: false
                     }
                 });
-                charts.push(ch);
+                singleCharts.push(ch);
             });
 
             const last = rows[rows.length - 1]?.timestamp?.split(" ")[1] || "-";
@@ -404,6 +608,11 @@
 
         daySelect.addEventListener("change", () => renderDay(daySelect.value));
         document.getElementById("refreshBtn").addEventListener("click", () => loadData(true));
+        scaleModeBtn.addEventListener("click", () => {
+            separateAxes = !separateAxes;
+            scaleModeBtn.textContent = separateAxes ? "Skala: Auto/Einzeln" : "Skala: Gemeinsam";
+            if (daySelect.value) renderDay(daySelect.value);
+        });
 
         setInterval(() => loadData(true), 30000);
         loadData(false);
