@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Allsky Sensordaten – Raphael Baur</title>
+    <link rel="icon" type="image/png" href="images-in-general/favicon.png">
+    <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            min-height: 100vh;
+            background-color: #0b0c10;
+            color: #ffffff;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+        }
+
+        /* --- Navigation --- */
+        header {
+            position: sticky;
+            top: 0;
+            width: 100%;
+            background: rgba(11, 12, 16, 0.85);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 1000;
+        }
+        .navbar {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+        .logo img {
+            height: 36px;
+            width: auto;
+            display: block;
+            border-radius: 4px;
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        .nav-links a {
+            color: #d1d5db;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: color 0.3s ease;
+        }
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #ffffff;
+        }
+
+        /* --- Seiteninhalt --- */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2.5rem 2rem 4rem;
+        }
+        .breadcrumb {
+            font-size: 0.9rem;
+            color: #9ca3af;
+            margin-bottom: 0.6rem;
+        }
+        .breadcrumb a {
+            color: #67e8f9;
+            text-decoration: none;
+        }
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+        .page-header {
+            margin-bottom: 1.5rem;
+        }
+        .page-header h1 {
+            font-size: 2rem;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.5rem;
+        }
+
+        .controls {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .controls label {
+            color: #d1d5db;
+            font-size: 0.95rem;
+        }
+        select, button {
+            padding: 6px 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            background: rgba(255, 255, 255, 0.04);
+            color: #ffffff;
+            font-size: 0.92rem;
+            cursor: pointer;
+            transition: border-color 0.2s ease, background 0.2s ease;
+        }
+        select:hover, button:hover {
+            border-color: rgba(103, 232, 249, 0.45);
+            background: rgba(255, 255, 255, 0.08);
+        }
+        small {
+            color: #9ca3af;
+            font-size: 0.88rem;
+        }
+        #dbg {
+            margin-left: auto;
+        }
+
+        #msg {
+            margin-top: 14px;
+            padding: 10px 14px;
+            border-radius: 8px;
+            background: rgba(248, 113, 113, 0.12);
+            border: 1px solid rgba(248, 113, 113, 0.35);
+            color: #fca5a5;
+            display: none;
+        }
+
+        #charts {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-top: 18px;
+        }
+        .chart-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 10px;
+            height: 220px;
+            position: relative;
+        }
+        .chart-card canvas {
+            position: absolute;
+            inset: 10px;
+        }
+
+        @media (max-width: 1200px) {
+            #charts { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 700px) {
+            #charts { grid-template-columns: 1fr; }
+        }
+
+        /* --- Mobilansicht --- */
+        @media (max-width: 600px) {
+            .navbar {
+                padding: 1rem;
+            }
+            .logo img {
+                height: 30px;
+            }
+            .nav-links {
+                gap: 1rem;
+            }
+            .nav-links a {
+                font-size: 0.9rem;
+            }
+            .container {
+                padding: 2rem 1.25rem 3rem;
+            }
+            .page-header h1 {
+                font-size: 1.65rem;
+            }
+            #dbg {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar" aria-label="Hauptnavigation">
+            <a href="index.html" class="logo" aria-label="Startseite Raphael Baur">
+                <img src="images-in-general/logo.png" alt="RB Logo">
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Start</a></li>
+                <li><a href="astro.html" class="active">Astro</a></li>
+                <li><a href="projekte.html">Projekte</a></li>
+                <li><a href="ueber-mich.html">Über mich</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="breadcrumb">
+            <a href="astro.html">Astro</a> / <a href="allsky.html">Allsky-Kamera</a> / Sensordaten
+        </div>
+        <div class="page-header">
+            <h1>Allsky Sensor-Graphen</h1>
+        </div>
+
+        <div class="controls">
+            <label>Tag wählen:
+                <select id="daySelect"></select>
+            </label>
+            <button id="refreshBtn" type="button">Aktualisieren</button>
+            <small id="updatedAt"></small>
+            <small id="dbg"></small>
+        </div>
+
+        <div id="msg"></div>
+        <div id="charts"></div>
+    </main>
+
+    <script>
+        // Google-Sheet-ID aus der URL des Sheets eintragen:
+        const SHEET_ID = "DEINE_GOOGLE_SHEET_ID";
+        const SHEET_TAB = "Log";
+
+        const sensors = [
+            "temperature", "humidity", "pressure",
+            "temperature_in", "humidity_in", "pressure_in",
+            "wind_speed", "wind_gust",
+            "ir_object", "ir_ambient", "lux"
+        ];
+
+        const updatedAt = document.getElementById("updatedAt");
+        const dbg = document.getElementById("dbg");
+        const msg = document.getElementById("msg");
+        const daySelect = document.getElementById("daySelect");
+
+        let rowsByDay = new Map();
+        let charts = [];
+
+        function setUpdated(info = "") {
+            updatedAt.textContent = "Letzte Aktualisierung: " + new Date().toLocaleTimeString("de-DE");
+            dbg.textContent = info;
+        }
+
+        function showErr(text) {
+            msg.style.display = "block";
+            msg.textContent = text;
+        }
+
+        function hideErr() {
+            msg.style.display = "none";
+            msg.textContent = "";
+        }
+
+        function parseCsv(csvText) {
+            const lines = [];
+            let row = [];
+            let field = "";
+            let inQuotes = false;
+
+            for (let i = 0; i < csvText.length; i++) {
+                const ch = csvText[i];
+                const next = csvText[i + 1];
+
+                if (ch === '"' && inQuotes && next === '"') {
+                    field += '"';
+                    i++;
+                } else if (ch === '"') {
+                    inQuotes = !inQuotes;
+                } else if (ch === "," && !inQuotes) {
+                    row.push(field);
+                    field = "";
+                } else if ((ch === "\n" || ch === "\r") && !inQuotes) {
+                    if (ch === "\r" && next === "\n") i++;
+                    row.push(field);
+                    if (row.some(cell => cell.trim() !== "")) lines.push(row);
+                    row = [];
+                    field = "";
+                } else {
+                    field += ch;
+                }
+            }
+            if (field.length > 0 || row.length > 0) {
+                row.push(field);
+                if (row.some(cell => cell.trim() !== "")) lines.push(row);
+            }
+
+            if (lines.length < 2) return [];
+            const headers = lines[0].map(h => h.trim());
+            return lines.slice(1).map(cells => {
+                const obj = {};
+                headers.forEach((h, idx) => {
+                    const raw = (cells[idx] ?? "").trim();
+                    if (h === "timestamp") {
+                        obj[h] = raw;
+                    } else if (raw === "" || raw.toLowerCase() === "none" || raw.toLowerCase() === "null") {
+                        obj[h] = null;
+                    } else {
+                        const num = Number(raw.replace(",", "."));
+                        obj[h] = Number.isNaN(num) ? raw : num;
+                    }
+                });
+                return obj;
+            });
+        }
+
+        async function fetchSheetRows() {
+            if (!SHEET_ID || SHEET_ID === "DEINE_GOOGLE_SHEET_ID") {
+                throw new Error("Bitte SHEET_ID in allsky-sensoren.html eintragen.");
+            }
+            const url = `https://docs.google.com/spreadsheets/d/${encodeURIComponent(SHEET_ID)}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(SHEET_TAB)}&ts=${Date.now()}`;
+            const res = await fetch(url, { cache: "no-store" });
+            if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
+            const csv = await res.text();
+            return parseCsv(csv);
+        }
+
+        function renderDay(day) {
+            const rows = rowsByDay.get(day) || [];
+            const labels = rows.map(d => (d.timestamp || "").split(" ")[1] || d.timestamp || "");
+
+            const chartsDiv = document.getElementById("charts");
+            chartsDiv.innerHTML = "";
+            charts.forEach(c => c.destroy());
+            charts = [];
+
+            sensors.forEach(s => {
+                const vals = rows.map(d => (d[s] ?? null));
+                const card = document.createElement("div");
+                card.className = "chart-card";
+                const canvas = document.createElement("canvas");
+                card.appendChild(canvas);
+                chartsDiv.appendChild(card);
+
+                const ch = new Chart(canvas, {
+                    type: "line",
+                    data: {
+                        labels,
+                        datasets: [{
+                            label: s,
+                            data: vals,
+                            borderWidth: 2,
+                            pointRadius: 0,
+                            tension: 0.25
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            x: { ticks: { color: "#aaa", maxRotation: 0, autoSkip: true }, grid: { color: "rgba(255,255,255,.06)" } },
+                            y: { ticks: { color: "#aaa" }, grid: { color: "rgba(255,255,255,.06)" } }
+                        },
+                        plugins: {
+                            legend: { labels: { color: "#ddd", boxWidth: 10, usePointStyle: true } },
+                            tooltip: { mode: "index", intersect: false }
+                        },
+                        animation: false
+                    }
+                });
+                charts.push(ch);
+            });
+
+            const last = rows[rows.length - 1]?.timestamp?.split(" ")[1] || "-";
+            setUpdated(`Punkte: ${rows.length} · Letzte Zeit: ${last}`);
+        }
+
+        async function loadData(keepSelectedDay = true) {
+            try {
+                hideErr();
+                const allRows = await fetchSheetRows();
+                const grouped = new Map();
+
+                for (const r of allRows) {
+                    if (!r.timestamp) continue;
+                    const day = r.timestamp.split(" ")[0];
+                    if (!grouped.has(day)) grouped.set(day, []);
+                    grouped.get(day).push(r);
+                }
+
+                rowsByDay = grouped;
+                const days = Array.from(grouped.keys()).sort();
+                const previous = keepSelectedDay ? daySelect.value : "";
+
+                daySelect.innerHTML = days.map(d => `<option value="${d}">${d}</option>`).join("");
+                if (days.length > 0) {
+                    daySelect.value = days.includes(previous) ? previous : days[days.length - 1];
+                    renderDay(daySelect.value);
+                } else {
+                    setUpdated("Keine Zeilen gefunden");
+                }
+            } catch (e) {
+                showErr("Konnte Sensordaten aus Google Sheet nicht laden: " + e.message);
+            }
+        }
+
+        daySelect.addEventListener("change", () => renderDay(daySelect.value));
+        document.getElementById("refreshBtn").addEventListener("click", () => loadData(true));
+
+        setInterval(() => loadData(true), 30000);
+        loadData(false);
+    </script>
+</body>
+</html>
