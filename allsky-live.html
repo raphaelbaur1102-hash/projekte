@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Allsky Livebild – Raphael Baur</title>
+    <link rel="icon" type="image/png" href="images-in-general/favicon.png">
+    <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            min-height: 100vh;
+            background-color: #0b0c10;
+            color: #ffffff;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+        }
+
+        /* --- Navigation --- */
+        header {
+            position: sticky;
+            top: 0;
+            width: 100%;
+            background: rgba(11, 12, 16, 0.85);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 1000;
+        }
+        .navbar {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+        .logo img {
+            height: 36px;
+            width: auto;
+            display: block;
+            border-radius: 4px;
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        .nav-links a {
+            color: #d1d5db;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: color 0.3s ease;
+        }
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #ffffff;
+        }
+
+        /* --- Seiteninhalt --- */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2.5rem 2rem 4rem;
+        }
+        .breadcrumb {
+            font-size: 0.9rem;
+            color: #9ca3af;
+            margin-bottom: 0.6rem;
+        }
+        .breadcrumb a {
+            color: #67e8f9;
+            text-decoration: none;
+        }
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+        .page-header {
+            margin-bottom: 1.5rem;
+        }
+        .page-header h1 {
+            font-size: 2rem;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.5rem;
+        }
+
+        .controls {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        button, select {
+            padding: 6px 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            background: rgba(255, 255, 255, 0.04);
+            color: #ffffff;
+            font-size: 0.92rem;
+            cursor: pointer;
+            transition: border-color 0.2s ease, background 0.2s ease;
+        }
+        button:hover, select:hover {
+            border-color: rgba(103, 232, 249, 0.45);
+            background: rgba(255, 255, 255, 0.08);
+        }
+        small {
+            color: #9ca3af;
+            font-size: 0.88rem;
+        }
+        #statusText {
+            margin-left: auto;
+        }
+
+        #msg {
+            margin-top: 14px;
+            padding: 10px 14px;
+            border-radius: 8px;
+            background: rgba(248, 113, 113, 0.12);
+            border: 1px solid rgba(248, 113, 113, 0.35);
+            color: #fca5a5;
+            display: none;
+        }
+
+        .live-card {
+            margin-top: 18px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 14px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 320px;
+        }
+        .live-card img {
+            max-width: 100%;
+            max-height: 78vh;
+            width: auto;
+            height: auto;
+            border-radius: 8px;
+            display: block;
+        }
+
+        @media (max-width: 600px) {
+            .navbar {
+                padding: 1rem;
+            }
+            .logo img {
+                height: 30px;
+            }
+            .nav-links {
+                gap: 1rem;
+            }
+            .nav-links a {
+                font-size: 0.9rem;
+            }
+            .container {
+                padding: 2rem 1.25rem 3rem;
+            }
+            .page-header h1 {
+                font-size: 1.65rem;
+            }
+            #statusText {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar" aria-label="Hauptnavigation">
+            <a href="index.html" class="logo" aria-label="Startseite Raphael Baur">
+                <img src="images-in-general/logo.png" alt="RB Logo">
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Start</a></li>
+                <li><a href="astro.html" class="active">Astro</a></li>
+                <li><a href="projekte.html">Projekte</a></li>
+                <li><a href="ueber-mich.html">Über mich</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="breadcrumb">
+            <a href="astro.html">Astro</a> / <a href="allsky.html">Allsky-Kamera</a> / Livebild
+        </div>
+        <div class="page-header">
+            <h1>Allsky Livebild</h1>
+        </div>
+
+        <div class="controls">
+            <button id="refreshBtn" type="button">Jetzt aktualisieren</button>
+            <label>Auto-Refresh:
+                <select id="intervalSelect">
+                    <option value="0">Aus</option>
+                    <option value="30">30 s</option>
+                    <option value="60" selected>60 s</option>
+                    <option value="120">120 s</option>
+                </select>
+            </label>
+            <small id="updatedAt"></small>
+            <small id="statusText"></small>
+        </div>
+
+        <div id="msg"></div>
+
+        <section class="live-card" aria-label="Aktuelles Allsky-Livebild">
+            <img id="liveImg" alt="Aktuelles Allsky-Kamerabild">
+        </section>
+    </main>
+
+    <script>
+        const BASE_IMAGE_URL = "https://wzoowsilepjznwfigscl.supabase.co/storage/v1/object/public/allsky/latest.jpg";
+
+        const liveImg = document.getElementById("liveImg");
+        const updatedAt = document.getElementById("updatedAt");
+        const statusText = document.getElementById("statusText");
+        const msg = document.getElementById("msg");
+        const refreshBtn = document.getElementById("refreshBtn");
+        const intervalSelect = document.getElementById("intervalSelect");
+
+        let timerId = null;
+
+        function showErr(text) {
+            msg.style.display = "block";
+            msg.textContent = text;
+        }
+
+        function hideErr() {
+            msg.style.display = "none";
+            msg.textContent = "";
+        }
+
+        function loadLiveImage() {
+            hideErr();
+            statusText.textContent = "Lade Bild...";
+            const bustUrl = `${BASE_IMAGE_URL}?ts=${Date.now()}`;
+
+            const probe = new Image();
+            probe.onload = () => {
+                liveImg.src = bustUrl;
+                updatedAt.textContent = "Letzte Aktualisierung: " + new Date().toLocaleTimeString("de-DE");
+                statusText.textContent = `Quelle: Supabase Storage (${probe.naturalWidth}×${probe.naturalHeight} px)`;
+            };
+            probe.onerror = () => {
+                statusText.textContent = "Fehler beim Laden";
+                showErr("Konnte das Livebild nicht laden. Prüfe, ob latest.jpg im Bucket 'allsky' liegt und der Bucket öffentlich ist.");
+            };
+            probe.src = bustUrl;
+        }
+
+        function restartTimer() {
+            if (timerId) {
+                clearInterval(timerId);
+                timerId = null;
+            }
+            const sec = Number(intervalSelect.value);
+            if (sec > 0) {
+                timerId = setInterval(loadLiveImage, sec * 1000);
+            }
+        }
+
+        refreshBtn.addEventListener("click", loadLiveImage);
+        intervalSelect.addEventListener("change",
