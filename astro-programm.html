@@ -3,43 +3,296 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Astro-Programm – Raphael Baur</title>
+    <title>RB FITS Inspector – Astro-Programm – Raphael Baur</title>
     <link rel="icon" type="image/png" href="images-in-general/favicon.png">
     <style>
-        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
         body {
             min-height: 100vh;
             background-color: #0b0c10;
             color: #ffffff;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            line-height: 1.6;
+            line-height: 1.65;
         }
+
+        /* --- Navigation --- */
         header {
-            position: sticky; top: 0; width: 100%;
-            background: rgba(11, 12, 16, 0.85); backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1); z-index: 1000;
+            position: sticky;
+            top: 0;
+            width: 100%;
+            background: rgba(11, 12, 16, 0.85);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 1000;
         }
         .navbar {
-            max-width: 1200px; margin: 0 auto; padding: 1rem 2rem;
-            display: flex; justify-content: space-between; align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
-        .logo { display: flex; align-items: center; text-decoration: none; }
-        .logo img { height: 36px; width: auto; display: block; border-radius: 4px; }
-        .nav-links { display: flex; list-style: none; gap: 2rem; }
-        .nav-links a { color: #d1d5db; text-decoration: none; font-size: 1rem; transition: color 0.3s ease; }
-        .nav-links a:hover, .nav-links a.active { color: #ffffff; }
-        .container { max-width: 1200px; margin: 0 auto; padding: 2.5rem 2rem 4rem; }
-        .breadcrumb { font-size: 0.9rem; color: #9ca3af; margin-bottom: 0.6rem; }
-        .breadcrumb a { color: #67e8f9; text-decoration: none; }
-        .breadcrumb a:hover { text-decoration: underline; }
-        h1 { font-size: 2rem; margin-bottom: 0.75rem; }
-        .placeholder-box {
-            margin-top: 1.25rem;
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+        .logo img {
+            height: 36px;
+            width: auto;
+            display: block;
+            border-radius: 4px;
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        .nav-links a {
+            color: #d1d5db;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: color 0.3s ease;
+        }
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #ffffff;
+        }
+
+        /* --- Seiteninhalt --- */
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+        .breadcrumb {
+            font-size: 0.9rem;
+            color: #9ca3af;
+            margin-bottom: 0.75rem;
+        }
+        .breadcrumb a {
+            color: #67e8f9;
+            text-decoration: none;
+        }
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+        .page-header {
+            margin-bottom: 2.5rem;
+        }
+        .page-header h1 {
+            font-size: 2.3rem;
+            letter-spacing: 0.8px;
+            margin-bottom: 0.75rem;
+        }
+        .page-header p {
+            color: #cbd5e1;
+            max-width: 72ch;
+            font-size: 1.05rem;
+        }
+
+        .panel {
             background: rgba(255, 255, 255, 0.03);
             border: 1px solid rgba(255, 255, 255, 0.1);
             border-radius: 12px;
-            padding: 1.5rem;
+            padding: 1.75rem;
+            margin-bottom: 2rem;
+        }
+        .panel h2 {
+            font-size: 1.5rem;
+            margin-bottom: 0.85rem;
+            letter-spacing: 0.3px;
+        }
+        .panel h3 {
+            font-size: 1.15rem;
+            margin: 1.25rem 0 0.5rem;
+            color: #67e8f9;
+        }
+        .panel p {
+            color: #d1d5db;
+            margin-bottom: 0.95rem;
+        }
+        .panel p:last-child {
+            margin-bottom: 0;
+        }
+
+        .screenshot-figure {
+            margin: 0;
+        }
+        .screenshot-figure img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: #11131a;
+        }
+        .screenshot-figure figcaption {
+            margin-top: 0.75rem;
             color: #9ca3af;
+            font-size: 0.92rem;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.25rem;
+            margin-top: 1rem;
+        }
+        .info-card {
+            background: rgba(255, 255, 255, 0.025);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 10px;
+            padding: 1.2rem;
+        }
+        .info-card h3 {
+            margin-top: 0;
+            margin-bottom: 0.45rem;
+            font-size: 1.08rem;
+        }
+        .info-card p {
+            font-size: 0.95rem;
+            color: #cbd5e1;
+        }
+
+        .steps {
+            list-style: none;
+            counter-reset: step;
+            display: grid;
+            gap: 0.9rem;
+            margin-top: 0.75rem;
+        }
+        .steps li {
+            counter-increment: step;
+            position: relative;
+            padding: 0.95rem 1.1rem 0.95rem 3.1rem;
+            background: rgba(255, 255, 255, 0.025);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            color: #d1d5db;
+        }
+        .steps li::before {
+            content: counter(step);
+            position: absolute;
+            left: 1rem;
+            top: 0.95rem;
+            width: 1.55rem;
+            height: 1.55rem;
+            border-radius: 50%;
+            background: rgba(103, 232, 249, 0.16);
+            border: 1px solid rgba(103, 232, 249, 0.5);
+            color: #67e8f9;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .metrics-table-wrap {
+            overflow-x: auto;
+            margin-top: 0.75rem;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.94rem;
+        }
+        th, td {
+            text-align: left;
+            padding: 0.75rem 0.9rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+            vertical-align: top;
+        }
+        th {
+            color: #67e8f9;
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.03);
+        }
+        td {
+            color: #d1d5db;
+        }
+
+        .bullet-list {
+            list-style: none;
+            display: grid;
+            gap: 0.55rem;
+            margin-top: 0.6rem;
+            color: #d1d5db;
+        }
+        .bullet-list li::before {
+            content: "• ";
+            color: #67e8f9;
+        }
+
+        .downloads {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.35rem;
+            margin-top: 1rem;
+        }
+        .download-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 1.4rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 1.15rem;
+        }
+        .download-card h3 {
+            margin: 0 0 0.35rem;
+            font-size: 1.12rem;
+            color: #ffffff;
+        }
+        .download-card p {
+            color: #9ca3af;
+            font-size: 0.92rem;
+        }
+        .btn {
+            display: inline-block;
+            align-self: flex-start;
+            padding: 0.62rem 1.1rem;
+            border-radius: 8px;
+            border: 1px solid rgba(103, 232, 249, 0.45);
+            background: rgba(103, 232, 249, 0.12);
+            color: #67e8f9;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.94rem;
+            transition: background 0.2s ease, border-color 0.2s ease;
+        }
+        .btn:hover {
+            background: rgba(103, 232, 249, 0.22);
+            border-color: #67e8f9;
+        }
+
+        .note {
+            margin-top: 1.5rem;
+            color: #9ca3af;
+            font-size: 0.92rem;
+        }
+        code {
+            color: #e2e8f0;
+            background: rgba(255, 255, 255, 0.07);
+            padding: 0.1rem 0.35rem;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        @media (max-width: 600px) {
+            .navbar { padding: 1rem; }
+            .logo img { height: 30px; }
+            .nav-links { gap: 1rem; }
+            .nav-links a { font-size: 0.9rem; }
+            .container { padding: 2.5rem 1.25rem; }
+            .page-header h1 { font-size: 1.85rem; }
         }
     </style>
 </head>
@@ -57,11 +310,145 @@
             </ul>
         </nav>
     </header>
+
     <main class="container">
-        <div class="breadcrumb"><a href="astro.html">Astro</a> / Astro-Programm</div>
-        <h1>Astro-Programm</h1>
-        <section class="placeholder-box">
-            <p>Diese Seite ist aktuell im Aufbau. Hier folgen geplante Beobachtungsziele und Projekte.</p>
+        <div class="breadcrumb">
+            <a href="astro.html">Astro</a> / Astro-Programm
+        </div>
+
+        <div class="page-header">
+            <h1>RB FITS Inspector</h1>
+            <p>Desktop-Werkzeug zur schnellen Qualitätskontrolle von FITS-Rohbildern aus der Astrofotografie – mit Fokus- (HFR), Rundheits-, Wolken-/Dunst-, Halo- und Strichspuranalyse sowie direktem Bildvergleich.</p>
+        </div>
+
+        <section class="panel" aria-label="Oberfläche">
+            <figure class="screenshot-figure">
+                <img src="fits-inspector/rb-fits-inspector.jpg" alt="Benutzeroberfläche des RB FITS Inspector mit Tabelle, Qualitätsverlauf und Bildvergleich">
+                <figcaption>Oberfläche des RB FITS Inspector: links die sortierbare Messwerttabelle und der Qualitätsverlauf, rechts der synchronisierte Bildvergleich inklusive Halo-Kreisen und Diagnose.</figcaption>
+            </figure>
+        </section>
+
+        <section class="panel" aria-label="Einführung und Entstehung">
+            <h2>Warum &amp; wie das Projekt entstanden ist</h2>
+            <div class="grid-2">
+                <div class="info-card">
+                    <h3>Warum ich es entwickelt habe</h3>
+                    <p>Nach langen Aufnahmenächten entstehen schnell Hunderte FITS-Einzelbilder. Einzelne Wolkenfelder, Fokusdrift, Guiding-Ausreißer oder Satellitenspuren drücken sonst die Datenqualität beim Stacken. Das Tool hilft, diese Serien zügig auf die wichtigsten Merkmale zu prüfen und gezielt auszusortieren.</p>
+                </div>
+                <div class="info-card">
+                    <h3>Wie es entstanden ist</h3>
+                    <p>Der Code ist KI-gestützt nach meinen Anforderungen entstanden – auf Basis von Python, PySide6, Astropy, SciPy, NumPy und Pillow. Ich habe das Programm intensiv in eigenen Sessions getestet und stelle hier sowohl die fertige EXE als auch den Quellcode bereit, falls jemand Anpassungen vornehmen möchte.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel" aria-label="Workflow">
+            <h2>Workflow im Überblick</h2>
+            <ol class="steps">
+                <li><strong>Ordner wählen &amp; Filter filtern:</strong> FITS-Ordner (<code>.fit</code> / <code>.fits</code>) öffnen und optional eine Filter-Vorauswahl (z. B. <code>L</code>, <code>R</code>, <code>G</code>, <code>B</code>, <code>Ha</code>, <code>OIII</code>, <code>SII</code>) treffen.</li>
+                <li><strong>Hintergrundanalyse starten:</strong> Im separaten Thread liest das Tool Header-Daten (u. a. <code>FILTER</code>, <code>DATE-OBS</code>, Rotationswinkel), berechnet Vorschauen mit STF-Stretch und misst Sterne, Hintergrund, Wolkenindikator und Strichspuren.</li>
+                <li><strong>Filterweise Referenz &amp; Toleranzen prüfen:</strong> Pro Filter wird ein Referenzbild bestimmt. Über Regler bzw. Zahlenfelder lassen sich Grenzwerte für HFR-Zuwachs, Sternrundheit, Hintergrund, Wolkenempfindlichkeit und Strichspur-Malus live nachjustieren.</li>
+                <li><strong>Qualitätsverlauf &amp; Mehrfachauswahl nutzen:</strong> Im Zeitverlauf lassen sich Punkte oder Rechtecke aufziehen, in der Tabelle markieren (gelbe Prüfmarkierung) und gesammelt prüfen.</li>
+                <li><strong>Bildvergleich &amp; Halo-Kreise setzen:</strong> Links liegt das Referenzbild, rechts das ausgewählte Bild (mit synchronisiertem Zoom, optionalem Referenz-STF, Auto-Rotation bei Meridian-Flip und 180°-Drehung). Optional lassen sich <em>Kern</em>, <em>Halo</em> und <em>HG</em> setzen und berechnen.</li>
+                <li><strong>Behalten, Aussortieren &amp; CSV sichern:</strong> Markierte Frames mit <code>Enter</code> behalten oder mit <code>Entf</code> in den Unterordner <code>_REJECTED</code> verschieben. Ergebnisse (inkl. <code>regional_metrics</code> und <code>background_noise</code>) lassen sich als CSV exportieren und später wieder laden.</li>
+            </ol>
+        </section>
+
+        <section class="panel" aria-label="Bewertungsmöglichkeiten">
+            <h2>Bewertungsmöglichkeiten (aus dem Code abgeleitet)</h2>
+            <p>Alle Kennzahlen werden filterweise relativ zum jeweiligen Referenzbild eingeordnet; Status-Badges kennzeichnen Werte als <code>[OK]</code>, <code>[~]</code> oder <code>[!]</code>.</p>
+
+            <div class="metrics-table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Merkmal / Metrik</th>
+                            <th>Technische Grundlage im Code</th>
+                            <th>Wofür es hilft</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Gesamtscore &amp; Referenz</strong></td>
+                            <td>Gewichteter Basis-Score aus HFR (35 %), Schärfe/Laplace-Varianz (25 %), Hintergrund (25 %) und Rundheit (15 %), danach angepasst bei Wolken, Dunst oder HFR-Drift.</td>
+                            <td>Schnelle Rangfolge; das beste saubere Bild je Filter dient als Referenz.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Fokus (HFR)</strong></td>
+                            <td>Half-Flux-Radius auf nicht gesättigten Sternen in einem 4×4-Kachelraster (Median über das Feld), plus prozentualer Vergleich zur Referenz.</td>
+                            <td>Erkennt Fokusdrift über die Nacht.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Sternrundheit &amp; Viertel</strong></td>
+                            <td>Eigenwertverhältnis der Sternkerne (in %) sowie Medianwerte für <code>OL</code>, <code>OR</code>, <code>UL</code> und <code>UR</code> (ab 3 Sternen).</td>
+                            <td>Unterscheidet Guiding-Fehler von Koma, Verkippung oder Bildfeldwölbung.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Wolken &amp; Dunst</strong></td>
+                            <td>Kombiniert Hintergrundanstieg, Kontrastabfall (p99,5 vs. Median), Kachel-Inhomogenität und Sternverlust zu einem Wolkenindex (<code>Klar</code>, <code>Dunst</code>, <code>Wolken!</code>, <code>Unsicher</code>).</td>
+                            <td>Filtert durchziehende Schleierwolken und Aufhellungen heraus.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Halo-Kreise (optional)</strong></td>
+                            <td>Manuelle Kreise für <em>Kern</em>, <em>Halo</em> und neutralen <em>HG</em> auf dem Referenzbild; Berechnung vergleicht das Flussverhältnis mit Dither-Suche und ~180°-Flip-Ausgleich.</td>
+                            <td>Gezielte Kontrolle heller Sternhöfe bei Filterwechseln oder Dunst.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Strichspuren</strong></td>
+                            <td>Hochpassfilterung ohne Sternmaske und Radon-/Rotations-Scan (0°–180° in 5°-Schritten) mit Z-Score-Prüfung; Abzug über den Strichspur-Malus-Regler.</td>
+                            <td>Markiert Satelliten- oder Flugzeugspuren.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Hintergrund &amp; Rauschen</strong></td>
+                            <td>Hintergrund-Median (relativ zur Referenz in %) sowie Vorschau-MAD (<code>background_noise</code>) rein als Diagnosewert ohne Score-Abzug.</td>
+                            <td>Trennt Himmelsaufhellung von reiner Rauschdiagnose.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Hinweise zu den Grenzen der Analyse</h3>
+            <ul class="bullet-list">
+                <li>Bei starken Wolken oder zu wenigen Sternen werden HFR und Rundheit als unsicher/ausgeblendet (<code>—</code>) behandelt.</li>
+                <li><code>background_noise</code> wird auf der Vorschau berechnet und fließt absichtlich nicht in den Score ein.</li>
+                <li>Die Zeitachse im Qualitätsverlauf nutzt <code>DATE-OBS</code> (als UTC interpretiert); Bilder ohne gültigen Zeitstempel werden dort ausgelassen.</li>
+            </ul>
+        </section>
+
+        <section class="panel" aria-label="Downloads">
+            <h2>Downloads &amp; Quellcode</h2>
+            <p>Wähle das fertige Windows-Paket über GitHub Releases oder den Python-Quellcode inklusive Begleitdateien aus dem Repository.</p>
+
+            <div class="downloads">
+                <article class="download-card">
+                    <div>
+                        <h3>Windows EXE-Paket (GitHub Release)</h3>
+                        <p>ZIP-Archiv (ca. 134 MB) mit <code>RB_FITS_Inspector.exe</code>, Start- und Lizenzhinweisen.</p>
+                    </div>
+                    <a href="https://github.com/raphaelbaur1102-hash/projekte/releases/download/v1.0.0/RB-FITS-Inspector-win64.zip" class="btn" target="_blank" rel="noopener noreferrer">EXE-ZIP herunterladen →</a>
+                </article>
+
+                <article class="download-card">
+                    <div>
+                        <h3>Python-Quellcode</h3>
+                        <p><code>fits_inspector.py</code> zum Nachvollziehen der Metriken oder für eigene Anpassungen.</p>
+                    </div>
+                    <a href="fits-inspector/fits_inspector.py" class="btn" download>fits_inspector.py laden</a>
+                </article>
+
+                <article class="download-card">
+                    <div>
+                        <h3>Readme &amp; Drittanbieter-Lizenzen</h3>
+                        <p>Kurzhinweise zu Start, Windows SmartScreen sowie den verwendeten Open-Source-Paketen.</p>
+                    </div>
+                    <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+                        <a href="fits-inspector/README-RELEASE.txt" class="btn" target="_blank" rel="noopener">README</a>
+                        <a href="fits-inspector/THIRD-PARTY-NOTICES.txt" class="btn" target="_blank" rel="noopener">Notices</a>
+                    </div>
+                </article>
+            </div>
+
+            <p class="note">Hinweis: Da die EXE nicht code-signiert ist, kann Windows SmartScreen beim ersten Start eine Warnung anzeigen.</p>
         </section>
     </main>
 </body>
