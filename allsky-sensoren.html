@@ -10,7 +10,7 @@
     <meta http-equiv="Expires" content="0">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
-        * {
+        *, *::before, *::after {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
@@ -308,7 +308,9 @@
         };
 
         const sensors = [
-            "temperature", "humidity", "pressure",
+            "temperature",
+            // "humidity", // vorübergehend deaktiviert (Sensor defekt)
+            "pressure",
             "temperature_in", "humidity_in", "pressure_in",
             "wind_speed", "wind_gust",
             "ir_object", "ir_ambient", "lux",
