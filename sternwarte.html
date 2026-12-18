@@ -6,40 +6,340 @@
     <title>Sternwarte – Raphael Baur</title>
     <link rel="icon" type="image/png" href="images-in-general/favicon.png">
     <style>
-        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
         body {
             min-height: 100vh;
             background-color: #0b0c10;
             color: #ffffff;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            line-height: 1.6;
+            line-height: 1.65;
         }
+
+        /* --- Navigation --- */
         header {
-            position: sticky; top: 0; width: 100%;
-            background: rgba(11, 12, 16, 0.85); backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1); z-index: 1000;
+            position: sticky;
+            top: 0;
+            width: 100%;
+            background: rgba(11, 12, 16, 0.85);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 1000;
         }
         .navbar {
-            max-width: 1200px; margin: 0 auto; padding: 1rem 2rem;
-            display: flex; justify-content: space-between; align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
-        .logo { display: flex; align-items: center; text-decoration: none; }
-        .logo img { height: 36px; width: auto; display: block; border-radius: 4px; }
-        .nav-links { display: flex; list-style: none; gap: 2rem; }
-        .nav-links a { color: #d1d5db; text-decoration: none; font-size: 1rem; transition: color 0.3s ease; }
-        .nav-links a:hover, .nav-links a.active { color: #ffffff; }
-        .container { max-width: 1200px; margin: 0 auto; padding: 2.5rem 2rem 4rem; }
-        .breadcrumb { font-size: 0.9rem; color: #9ca3af; margin-bottom: 0.6rem; }
-        .breadcrumb a { color: #67e8f9; text-decoration: none; }
-        .breadcrumb a:hover { text-decoration: underline; }
-        h1 { font-size: 2rem; margin-bottom: 0.75rem; }
-        .placeholder-box {
-            margin-top: 1.25rem;
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+        .logo img {
+            height: 36px;
+            width: auto;
+            display: block;
+            border-radius: 4px;
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        .nav-links a {
+            color: #d1d5db;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: color 0.3s ease;
+        }
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #ffffff;
+        }
+
+        /* --- Seiteninhalt --- */
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+        .breadcrumb {
+            font-size: 0.9rem;
+            color: #9ca3af;
+            margin-bottom: 0.75rem;
+        }
+        .breadcrumb a {
+            color: #67e8f9;
+            text-decoration: none;
+        }
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+        .page-header {
+            margin-bottom: 2.5rem;
+        }
+        .page-header h1 {
+            font-size: 2.3rem;
+            letter-spacing: 0.8px;
+            margin-bottom: 0.75rem;
+        }
+        .page-header p {
+            color: #cbd5e1;
+            max-width: 74ch;
+            font-size: 1.05rem;
+        }
+
+        .panel {
             background: rgba(255, 255, 255, 0.03);
             border: 1px solid rgba(255, 255, 255, 0.1);
             border-radius: 12px;
-            padding: 1.5rem;
+            padding: 1.75rem;
+            margin-bottom: 2rem;
+        }
+        .panel h2 {
+            font-size: 1.5rem;
+            margin-bottom: 0.85rem;
+            letter-spacing: 0.3px;
+        }
+        .panel h3 {
+            font-size: 1.15rem;
+            margin: 1.25rem 0 0.5rem;
+            color: #67e8f9;
+        }
+        .panel p {
+            color: #d1d5db;
+            margin-bottom: 0.95rem;
+        }
+        .panel p:last-child {
+            margin-bottom: 0;
+        }
+
+        .specs {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+        .specs li {
+            background: rgba(255, 255, 255, 0.025);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            padding: 0.85rem 1rem;
+            color: #e2e8f0;
+            font-size: 0.95rem;
+        }
+        .specs strong {
+            display: block;
+            color: #67e8f9;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.2rem;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.25rem;
+            margin-top: 0.75rem;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.025);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 10px;
+            padding: 1.25rem;
+        }
+        .card h3 {
+            margin-top: 0;
+            color: #67e8f9;
+            font-size: 1.08rem;
+            margin-bottom: 0.45rem;
+        }
+        .card p {
+            font-size: 0.95rem;
+            color: #cbd5e1;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+            margin-top: 0.75rem;
+        }
+        .tag {
+            font-size: 0.84rem;
+            color: #e2e8f0;
+            background: rgba(103, 232, 249, 0.08);
+            border: 1px solid rgba(103, 232, 249, 0.25);
+            border-radius: 999px;
+            padding: 0.22rem 0.65rem;
+        }
+
+        .steps {
+            list-style: none;
+            counter-reset: step;
+            display: grid;
+            gap: 0.9rem;
+            margin-top: 0.75rem;
+        }
+        .steps li {
+            counter-increment: step;
+            position: relative;
+            padding: 0.95rem 1.1rem 0.95rem 3.1rem;
+            background: rgba(255, 255, 255, 0.025);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            color: #d1d5db;
+        }
+        .steps li::before {
+            content: counter(step);
+            position: absolute;
+            left: 1rem;
+            top: 0.95rem;
+            width: 1.55rem;
+            height: 1.55rem;
+            border-radius: 50%;
+            background: rgba(103, 232, 249, 0.16);
+            border: 1px solid rgba(103, 232, 249, 0.5);
+            color: #67e8f9;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.15rem;
+            margin-top: 1rem;
+        }
+        .gallery figure {
+            margin: 0;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 10px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        .gallery img {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+            display: block;
+            cursor: zoom-in;
+            background: #11131a;
+            transition: opacity 0.2s ease;
+        }
+        .gallery img:hover {
+            opacity: 0.9;
+        }
+        .gallery figcaption {
+            padding: 0.65rem 0.85rem;
+            font-size: 0.88rem;
             color: #9ca3af;
+        }
+
+        .feature-img {
+            margin-top: 1rem;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 10px;
+            overflow: hidden;
+            max-width: 680px;
+        }
+        .feature-img img {
+            width: 100%;
+            height: auto;
+            display: block;
+            cursor: zoom-in;
+            background: #11131a;
+        }
+        .feature-img figcaption {
+            padding: 0.65rem 0.85rem;
+            font-size: 0.88rem;
+            color: #9ca3af;
+        }
+
+        .callout {
+            background: rgba(103, 232, 249, 0.06);
+            border: 1px solid rgba(103, 232, 249, 0.25);
+            border-radius: 12px;
+            padding: 1.4rem 1.6rem;
+            color: #e2e8f0;
+        }
+        .callout a {
+            color: #67e8f9;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .callout a:hover {
+            text-decoration: underline;
+        }
+
+        /* --- Lightbox --- */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 6, 9, 0.92);
+            backdrop-filter: blur(6px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            z-index: 2000;
+        }
+        .lightbox.is-open {
+            display: flex;
+        }
+        .lightbox-img {
+            max-width: 96vw;
+            max-height: 90vh;
+            width: auto;
+            height: auto;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            cursor: zoom-out;
+        }
+        .lightbox-close {
+            position: fixed;
+            top: 1.25rem;
+            right: 1.5rem;
+            width: 44px;
+            height: 44px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            background: rgba(15, 18, 25, 0.85);
+            color: #ffffff;
+            font-size: 1.6rem;
+            line-height: 1;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .lightbox-close:hover {
+            border-color: #67e8f9;
+            color: #67e8f9;
+        }
+
+        @media (max-width: 600px) {
+            .navbar { padding: 1rem; }
+            .logo img { height: 30px; }
+            .nav-links { gap: 1rem; }
+            .nav-links a { font-size: 0.9rem; }
+            .container { padding: 2.5rem 1.25rem; }
+            .page-header h1 { font-size: 1.85rem; }
         }
     </style>
 </head>
@@ -57,12 +357,257 @@
             </ul>
         </nav>
     </header>
+
     <main class="container">
-        <div class="breadcrumb"><a href="astro.html">Astro</a> / Sternwarte</div>
-        <h1>Sternwarte</h1>
-        <section class="placeholder-box">
-            <p>Diese Seite ist aktuell im Aufbau. Details zur Sternwarte und Steuerung folgen hier.</p>
+        <div class="breadcrumb">
+            <a href="astro.html">Astro</a> / Sternwarte
+        </div>
+
+        <div class="page-header">
+            <h1>Eigene Sternwarte</h1>
+            <p>Vom ersten Kuppel-Entwurf zur kompakten Gartensternwarte mit zweiteiligem Schiebedach ohne Stützen – aus Douglasie, HPL-Platten, Schwerlastführungen und Linearantrieben.</p>
+        </div>
+
+        <section class="panel" aria-label="Eckdaten">
+            <h2>Kurzüberblick</h2>
+            <ul class="specs">
+                <li><strong>Baujahr</strong>2022 (seitdem im Dauerbetrieb)</li>
+                <li><strong>Materialien</strong>Douglasie, HPL-Platten, Alu-Winkel, OSB</li>
+                <li><strong>Dachprinzip</strong>2-teilig, stützenfrei auf Teleskopführungen</li>
+                <li><strong>Gesamtkosten</strong>ca. 6.000 € (ohne spätere Hubsäule)</li>
+            </ul>
+        </section>
+
+        <section class="panel" aria-label="Vorgeschichte">
+            <h2>Die Geschichte dahinter</h2>
+            <p>Angefangen hat meine Astrofotografie in einer Dachgeschosswohnung mit Balkonausrichtung nach Norden: Die Montierung samt Teleskop musste ich nur ans Fenster schieben, einnorden und los ging es. Nach dem Umzug konnte ich alles im Garten aufbauen – aber jeder, der das Hobby kennt, weiß, welche Gewichte man dabei regelmäßig trägt.</p>
+            <p>Also musste eine Lösung her, bei der ich nicht jedes Mal auf- und abbauen muss. Zuerst war es eine Plane, dann eine Zeltsternwarte – die hielt allerdings nur etwa ein halbes Jahr. Fertige Sternwarten, die mir gefallen hätten, waren mir zu teuer. So entstand die Entscheidung, eine eigene zu konstruieren.</p>
+        </section>
+
+        <section class="panel" aria-label="Erste Version Kuppel">
+            <h2>Anforderungen &amp; erster Entwurf (Kuppel)</h2>
+            <p>Am Anfang stand eine ausführliche Anforderungsliste und Recherche bei anderen DIY-Astrofotografen. Gesucht war eine langlebige, wind- und regenfeste, lichtgeschützte, aufrecht begehbare und möglichst wartungsfreie Lösung mit automatischem Regenschutz, elektrischem Antrieb, Tür, Beleuchtung und Ablage.</p>
+            <div class="tags">
+                <span class="tag">Wind- &amp; regenfest</span>
+                <span class="tag">Aufrecht begehbar</span>
+                <span class="tag">Elektrischer Antrieb</span>
+                <span class="tag">Abschließbare Tür</span>
+                <span class="tag">Lichtschutz &amp; keine Reflektionen</span>
+                <span class="tag">Kein Schimmel / kein Zug</span>
+                <span class="tag">Nivellierbar</span>
+                <span class="tag">Ablage &amp; Beleuchtung</span>
+            </div>
+            <p style="margin-top:1rem;">Die erste Idee war eine automatisiert mitdrehende Kuppel aus Blech und Holz mit automatisch öffnender Luke (ursprüngliches Budgetziel: ca. 3.000 €, ca. 3 m Durchmesser). Nach einiger CAD-Zeit zeigte sich aber: Der Aufbau wäre sehr komplex und die Kosten lägen eher im Bereich von 15.000–20.000 € – dafür gäbe es auch fertige Lösungen.</p>
+            <figure class="feature-img">
+                <img src="sternwarte/sternwarte-cad-erste_version.jpg" alt="CAD-Modell der ersten Kuppel-Version der Sternwarte">
+                <figcaption>Erste Konstruktionsversion: CAD-Entwurf einer mitdrehenden Kuppel aus Holz und Blech (Klick zum Vergrößern).</figcaption>
+            </figure>
+        </section>
+
+        <section class="panel" aria-label="Finale Konstruktion">
+            <h2>Umkonstruktion: Zweiteiliges Schiebedach ohne Stützen</h2>
+            <p>Eine klassische Gartenhütte mit einteiligem Cabriodach hätte wegen der Stützen zu viel Platz im Garten beansprucht. Zudem sollte die Sternwarte in die äußerste Grundstücksecke, um den Blickbereich zu maximieren – und dabei die Vorgaben für genehmigungsfreie Gartenhütten sowie Grenzabstände in Baden-Württemberg einhalten.</p>
+            <div class="grid-2">
+                <article class="card">
+                    <h3>Schwerlastführungen &amp; Linearantriebe</h3>
+                    <p>Das Dach öffnet zu zwei Seiten ohne Stützen: Schwerlast-Teleskopführungen tragen bis zu 100 kg bei ca. 1,2 m Hub und brauchen keinen zusätzlichen Platz. Passende Linearantriebe bewegen die ca. 50 kg schweren Dachhälften.</p>
+                </article>
+                <article class="card">
+                    <h3>Bündiges Schließen &amp; Überlastschutz</h3>
+                    <p>Eine Federkonstruktion am Ende der Linearantriebe überdrückt das Dach beim Schließen mit ca. 60 kg. So schließt es immer bündig – und bietet gleichzeitig einen gewissen Einklemmschutz.</p>
+                </article>
+                <article class="card">
+                    <h3>Fundament, Höhenverstellung &amp; HPL</h3>
+                    <p>Statt eines durchgehenden Betonfundaments liegen Betonplatten nur umlaufend sowie entkoppelt für das Stativ (Aussparungen im Holzboden inklusive). Verstellbare Maschinenfüße gleichen Setzungen aus. Die Fassade besteht aus pflegeleichten HPL-Platten statt Holz.</p>
+                </article>
+                <article class="card">
+                    <h3>Steuerung &amp; Ausrichtung</h3>
+                    <p>Im CAD wurden Grundstückslayout, Nord-Ausrichtung und der Schwenkbereich des Teleskops berücksichtigt. Die Motorsteuerung lief anfangs über einen ESP32 im Netzwerk und wurde später durch ein Tuya-Schaltrelaismodul ersetzt (weltweit per App steuerbar).</p>
+                </article>
+            </div>
+
+            <h3>CAD-Planung im Detail</h3>
+            <div class="gallery">
+                <figure>
+                    <img src="sternwarte/sternwarte-cad-eins.jpg" alt="CAD-Modell der geschlossenen Sternwarte mit HPL-Verkleidung">
+                    <figcaption>Geschlossene Hütte mit HPL-Fassade, Tür und Sensorik</figcaption>
+                </figure>
+                <figure>
+                    <img src="sternwarte/sternwarte-cad-arbeitsplatte.jpg" alt="CAD-Ansicht mit geöffnetem Dach und Arbeitsplatte">
+                    <figcaption>Geöffnetes Dach mit Blick auf Arbeitsplatte und Teleskop</figcaption>
+                </figure>
+                <figure>
+                    <img src="sternwarte/sternwarte-cad-steuerungsseite.jpg" alt="CAD-Ansicht der Steuerungsseite bei geöffnetem Dach">
+                    <figcaption>Geöffnetes Dach mit Blick auf die Steuerungsseite</figcaption>
+                </figure>
+                <figure>
+                    <img src="sternwarte/sternwarte-cad-bodenplatten.jpg" alt="CAD-Plan der Betonplatten">
+                    <figcaption>Plattenlayout: Außenrahmen plus entkoppelte Stativplatten</figcaption>
+                </figure>
+                <figure>
+                    <img src="sternwarte/sternwarte-cad-ausrichtung.jpg" alt="CAD-Grundstückslayout mit Nord-Ausrichtung">
+                    <figcaption>Grundstückslayout und Ausrichtung nach Norden</figcaption>
+                </figure>
+                <figure>
+                    <img src="sternwarte/sternwarte-cad-hoehenverstellung.jpg" alt="CAD-Detail der verstellbaren Maschinenfüße">
+                    <figcaption>Verstellbare Maschinenfüße an der Unterkonstruktion</figcaption>
+                </figure>
+                <figure>
+                    <img src="sternwarte/sternwarte-cad-ueberlastschutz.jpg" alt="CAD-Detail der Federkonstruktion am Linearantrieb">
+                    <figcaption>Federkonstruktion zum bündigen Schließen (Überlastschutz)</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section class="panel" aria-label="Beschaffung und Aufbau">
+            <h2>Beschaffung &amp; Aufbau (2022)</h2>
+            <p>Die HPL-Platten wurden vom Schreiner direkt inklusive Schraubbohrungen gefertigt, die Douglasie kam aus dem ortsansässigen Sägewerk und die Alu-Winkel für die Führungen lokal vom Metallbearbeitungsbetrieb. Insgesamt lagen die Kosten bei rund 6.000 €.</p>
+            <ol class="steps">
+                <li><strong>Erdkabel verlegen:</strong> Die wohl anstrengendste Arbeit (~1 Woche Graben ausheben) – unter Berücksichtigung von Tiefe, Aufschüttung, Leitungslänge und Querschnitt.</li>
+                <li><strong>Plattenfundament &amp; Basis:</strong> Betonplatten verlegen, Douglasie-Grundgerüst aufbauen und HPL-Platten exakt winklig montieren, damit das Dach später sauber schließt.</li>
+                <li><strong>Dach &amp; Antriebstest:</strong> Schwere Dach-Unterkonstruktion zuerst auf den Schwerlastführungen montieren, dann HPL aufbringen. Der manuelle Test lief ohne Verkanten – daher reicht ein Linearantrieb pro Dachseite statt zwei.</li>
+                <li><strong>Innenausbau:</strong> Auskleidung mit OSB-Platten, integrierte Innenbeleuchtung und eine hochklappbare Arbeitsplatte für Montagen am Teleskop.</li>
+            </ol>
+
+            <h3>Erdkabel &amp; Fundament</h3>
+            <div class="gallery">
+                <figure>
+                    <img src="sternwarte/sternwarte-erdkabel-eins.jpg" alt="Graben für Erdkabel vom Haus in den Garten">
+                    <figcaption>Erdkabelgraben (Teil 1)</figcaption>
+                </figure>
+                <figure>
+                    <img src="sternwarte/sternwarte-erdkabel-zwei.jpg" alt="Erdkabelgraben am Standort der Sternwarte">
+                    <figcaption>Erdkabelgraben am Fundament (Teil 2)</figcaption>
+                </figure>
+                <figure>
+                    <img src="sternwarte/sternwarte-plattenfundament.jpg" alt="Vorbereitetes Plattenfundament">
+                    <figcaption>Vorbereitung des Plattenfundaments</figcaption>
+                </figure>
+                <figure>
+                    <img src="sternwarte/sternwarte-plattenfundament-zwei.jpg" alt="Fertig verlegtes Betonplatten-Layout">
+                    <figcaption>Fertig verlegte Betonplatten mit Entkopplung</figcaption>
+                </figure>
+            </div>
+
+            <h3>Grundgerüst, Verkleidung &amp; Tür</h3>
+            <div class="gallery">
+                <figure>
+                    <img src="sternwarte/sternwarte-bauschritt-eins.jpg" alt="Erster Bauschritt Grundgerüst aus Douglasie">
+                    <figcaption>Bauschritt 1: Rahmen und Bodenunterkonstruktion</figcaption>
+                </figure>
+                <figure>
+                    <img src="sternwarte/sternwarte-bauschritt-zwei.jpg" alt="Zweiter Bauschritt Grundgerüst bei Dämmerung">
+                    <figcaption>Bauschritt 2: Komplettiertes Douglasie-Gerüst</figcaption>
+                </figure>
+                <figure>
+                    <img src="sternwarte/sternwarte-bauschritt-drei.jpg" alt="Dritter Bauschritt Grundgerüst mit abgedeckter Montierung">
+                    <figcaption>Bauschritt 3: Gerüst mit abgedeckter Säule/Stativ</figcaption>
+                </figure>
+                <figure>
+                    <img src="sternwarte/sternwarte-bauschritt-vier.jpg" alt="Vierter Bauschritt Montage der ersten HPL-Platten">
+                    <figcaption>Bauschritt 4: Erste HPL-Platten montiert</figcaption>
+                </figure>
+                <figure>
+                    <img src="sternwarte/sternwarte-bild-von-mir.jpeg" alt="Aufbau der Dachverkleidung auf der Leiter">
+                    <figcaption>Arbeiten an der Dachverkleidung</figcaption>
+                </figure>
+                <figure>
+                    <img src="sternwarte/sternwarte-einbau-tuere.jpg" alt="Einbau der abschließbaren Tür">
+                    <figcaption>Einbau der Tür</figcaption>
+                </figure>
+                <figure>
+                    <img src="sternwarte/sternwarte-tuere.JPG" alt="Blick durch die geöffnete Tür auf das Teleskop">
+                    <figcaption>Blick durch die Tür auf das Setup</figcaption>
+                </figure>
+            </div>
+
+            <h3>Dach, Führungen &amp; Antrieb</h3>
+            <div class="gallery">
+                <figure>
+                    <img src="sternwarte/sternwarte-dach-unterkonstruktion.jpg" alt="Dach-Unterkonstruktion vor der Montage">
+                    <figcaption>Unterkonstruktion der beiden Dachhälften</figcaption>
+                </figure>
+                <figure>
+                    <img src="sternwarte/sternwarte-montierte-dachunterkonstruktion.jpg" alt="Aufgesetzte Dach-Unterkonstruktion auf der Basis">
+                    <figcaption>Montierte Dach-Unterkonstruktion auf den Führungen</figcaption>
+                </figure>
+                <figure>
+                    <img src="sternwarte/sternwarte-schwerlastfuehrung.jpg" alt="Detailansicht der Schwerlastführung am Dach">
+                    <figcaption>Detail: Schwerlast-Teleskopführung</figcaption>
+                </figure>
+                <figure>
+                    <img src="sternwarte/sternwarte-dachantrieb.jpg" alt="Linearantrieb und Befestigungsteile">
+                    <figcaption>Linearantriebe für die Dachhälften</figcaption>
+                </figure>
+                <figure>
+                    <img src="sternwarte/sternwarte-test-dach.jpg" alt="Erster Test des geöffneten Dachs">
+                    <figcaption>Schiebetest des Dachs (einseitig)</figcaption>
+                </figure>
+                <figure>
+                    <img src="sternwarte/sternwarte-test-dach-zwei.jpg" alt="Test mit beiden geöffneten Dachhälften">
+                    <figcaption>Beide Dachhälften ausgefahren</figcaption>
+                </figure>
+            </div>
+
+            <h3>Innenausbau &amp; fertige Sternwarte</h3>
+            <div class="gallery">
+                <figure>
+                    <img src="sternwarte/sternwarte-arbeitsplatte.JPG" alt="Hochklappbare Arbeitsplatte in der Sternwarte">
+                    <figcaption>Hochklappbare Arbeitsplatte neben dem Teleskop</figcaption>
+                </figure>
+                <figure>
+                    <img src="sternwarte/sternwarte-innenbeleuchtung.JPG" alt="OSB-Innenausbau mit Beleuchtung">
+                    <figcaption>OSB-Innenausbau und Innenbeleuchtung</figcaption>
+                </figure>
+                <figure>
+                    <img src="sternwarte/sternwarte-offen.JPG" alt="Fertige Sternwarte geöffnet">
+                    <figcaption>Fertige Sternwarte mit geöffnetem Dach</figcaption>
+                </figure>
+                <figure>
+                    <img src="sternwarte/sternwarte-geschlossen.JPG" alt="Fertige Sternwarte geschlossen">
+                    <figcaption>Fertige Sternwarte geschlossen im Garten</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section class="callout" aria-label="Fazit und Upgrade">
+            <p><strong>Betrieb &amp; späteres Upgrade:</strong> Die Sternwarte funktioniert seit 2022 tadellos und wird bei jeder mond- und wolkenfreien Nacht geöffnet – kein Schleppen mehr, alles ist sofort startklar. Das ursprüngliche Dreibeinstativ habe ich später durch eine motorisierte LINAK-Hubsäule ersetzt: <a href="astro-hubsaeule.html">Zum Projekt Hubsäule →</a></p>
         </section>
     </main>
+
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Vergrößerte Ansicht">
+        <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Schließen">&times;</button>
+        <img class="lightbox-img" id="lightboxImg" src="" alt="">
+    </div>
+
+    <script>
+        (function () {
+            const images = document.querySelectorAll(".gallery img, .feature-img img");
+            const lightbox = document.getElementById("lightbox");
+            const lightboxImg = document.getElementById("lightboxImg");
+            const closeBtn = document.getElementById("lightboxClose");
+            if (!images.length || !lightbox || !lightboxImg || !closeBtn) return;
+
+            function openLightbox(img) {
+                lightboxImg.src = img.currentSrc || img.src;
+                lightboxImg.alt = img.alt;
+                lightbox.classList.add("is-open");
+                document.body.style.overflow = "hidden";
+            }
+            function closeLightbox() {
+                lightbox.classList.remove("is-open");
+                document.body.style.overflow = "";
+                lightboxImg.src = "";
+            }
+            images.forEach((img) => img.addEventListener("click", () => openLightbox(img)));
+            closeBtn.addEventListener("click", closeLightbox);
+            lightbox.addEventListener("click", (e) => {
+                if (e.target === lightbox || e.target === lightboxImg) closeLightbox();
+            });
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "Escape" && lightbox.classList.contains("is-open")) closeLightbox();
+            });
+        })();
+    </script>
 </body>
 </html>
