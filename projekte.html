@@ -6,7 +6,7 @@
     <title>Projekte – Raphael Baur</title>
     <link rel="icon" type="image/png" href="images-in-general/favicon.png">
     <style>
-        * {
+        *, *::before, *::after {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
@@ -71,7 +71,7 @@
             padding: 3rem 2rem 4rem;
         }
         .page-header {
-            margin-bottom: 1.5rem;
+            margin-bottom: 1.75rem;
         }
         .page-header h1 {
             font-size: 2rem;
@@ -81,11 +81,66 @@
         .page-header p {
             color: #9ca3af;
         }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .project-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 1.75rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 1.25rem;
+        }
+        .project-status {
+            display: inline-block;
+            align-self: flex-start;
+            padding: 0.22rem 0.65rem;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #fde047;
+            background: rgba(250, 204, 21, 0.12);
+            border: 1px solid rgba(250, 204, 21, 0.35);
+            margin-bottom: 0.65rem;
+        }
+        .project-card h2 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+        .project-card p {
+            color: #d1d5db;
+            font-size: 0.96rem;
+        }
+        .btn {
+            display: inline-block;
+            align-self: flex-start;
+            padding: 0.6rem 1.1rem;
+            border-radius: 8px;
+            border: 1px solid rgba(103, 232, 249, 0.45);
+            background: rgba(103, 232, 249, 0.12);
+            color: #67e8f9;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.94rem;
+            transition: background 0.2s ease, border-color 0.2s ease;
+        }
+        .btn:hover {
+            background: rgba(103, 232, 249, 0.22);
+            border-color: #67e8f9;
+        }
+
         .placeholder-card {
             background: rgba(255, 255, 255, 0.03);
             border: 1px solid rgba(255, 255, 255, 0.1);
             border-radius: 12px;
-            padding: 2rem;
+            padding: 1.75rem 2rem;
             color: #d1d5db;
         }
         .placeholder-card a {
@@ -136,11 +191,22 @@
     <main class="container">
         <div class="page-header">
             <h1>Projekte</h1>
-            <p>Übersicht weiterer Projekte und Experimente.</p>
+            <p>Übersicht weiterer Projekte, Dokumentationen und Experimente.</p>
         </div>
 
+        <section class="projects-grid" aria-label="Dokumentierte Projekte">
+            <article class="project-card">
+                <div>
+                    <span class="project-status">In Arbeit</span>
+                    <h2>Entstehung der eigenen Webseite</h2>
+                    <p>Von der früheren WordPress-Seite zu einer kostenlosen, KI-gestützt programmierten HTML-Website ohne Tracking-Plugins – inklusive Planung, Repository-Struktur und bisherigem Verlauf.</p>
+                </div>
+                <a href="projekt-webseite.html" class="btn">Zum Projekt →</a>
+            </article>
+        </section>
+
         <section class="placeholder-card">
-            <p>Dieser Bereich befindet sich gerade im Aufbau. Bis dahin findest du das aktuelle <a href="allsky-live.html">Allsky-Livebild</a> im Astro-Bereich.</p>
+            <p>Weitere Projekte werden nach und nach ergänzt. Bis dahin findest du das aktuelle <a href="allsky-live.html">Allsky-Livebild</a> und den <a href="astro-programm.html">RB FITS Inspector</a> im Astro-Bereich.</p>
         </section>
     </main>
 </body>
