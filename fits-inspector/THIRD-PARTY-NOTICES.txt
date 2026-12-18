@@ -1,0 +1,13 @@
+Third-Party Notices - RB FITS Inspector
+=======================================
+
+Dieses Programm verwendet Open-Source-Bibliotheken aus dem Python-Ökosystem:
+- NumPy (BSD-Lizenz)
+- Astropy (BSD-3-Clause-Lizenz)
+- SciPy (BSD-3-Clause-Lizenz)
+- Pillow (HPND / MIT-ähnliche Lizenz)
+- PySide6 / Qt for Python (LGPL v3 / GPL v3 - siehe Qt-Lizenzbedingungen)
+- PyInstaller (GPL v2/v3 mit Bootloader-Ausnahme für gebündelte Programme)
+
+Die genauen Lizenztexte der jeweiligen Pakete sind über die Projektseiten
+der jeweiligen Autoren verfügbar.
