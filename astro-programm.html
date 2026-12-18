@@ -131,6 +131,11 @@
             border-radius: 10px;
             border: 1px solid rgba(255, 255, 255, 0.12);
             background: #11131a;
+            cursor: zoom-in;
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+        .screenshot-figure img:hover {
+            border-color: rgba(103, 232, 249, 0.55);
         }
         .screenshot-figure figcaption {
             margin-top: 0.75rem;
@@ -286,6 +291,53 @@
             font-size: 0.9em;
         }
 
+        /* --- Lightbox --- */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 6, 9, 0.92);
+            backdrop-filter: blur(6px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            z-index: 2000;
+        }
+        .lightbox.is-open {
+            display: flex;
+        }
+        .lightbox-img {
+            max-width: 96vw;
+            max-height: 90vh;
+            width: auto;
+            height: auto;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
+            cursor: zoom-out;
+        }
+        .lightbox-close {
+            position: fixed;
+            top: 1.25rem;
+            right: 1.5rem;
+            width: 44px;
+            height: 44px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            background: rgba(15, 18, 25, 0.85);
+            color: #ffffff;
+            font-size: 1.6rem;
+            line-height: 1;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .lightbox-close:hover {
+            border-color: #67e8f9;
+            color: #67e8f9;
+        }
+
         @media (max-width: 600px) {
             .navbar { padding: 1rem; }
             .logo img { height: 30px; }
@@ -324,7 +376,7 @@
         <section class="panel" aria-label="Oberfläche">
             <figure class="screenshot-figure">
                 <img src="fits-inspector/rb-fits-inspector.jpg" alt="Benutzeroberfläche des RB FITS Inspector mit Tabelle, Qualitätsverlauf und Bildvergleich">
-                <figcaption>Oberfläche des RB FITS Inspector: links die sortierbare Messwerttabelle und der Qualitätsverlauf, rechts der synchronisierte Bildvergleich inklusive Halo-Kreisen und Diagnose.</figcaption>
+                <figcaption>Oberfläche des RB FITS Inspector (zum Vergrößern anklicken): links die sortierbare Messwerttabelle und der Qualitätsverlauf, rechts der synchronisierte Bildvergleich inklusive Halo-Kreisen und Diagnose.</figcaption>
             </figure>
         </section>
 
@@ -451,5 +503,47 @@
             <p class="note">Hinweis: Da die EXE nicht code-signiert ist, kann Windows SmartScreen beim ersten Start eine Warnung anzeigen.</p>
         </section>
     </main>
+
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Vergrößerte Ansicht des RB FITS Inspector">
+        <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Schließen">&times;</button>
+        <img class="lightbox-img" id="lightboxImg" src="" alt="">
+    </div>
+
+    <script>
+        (function () {
+            const trigger = document.querySelector(".screenshot-figure img");
+            const lightbox = document.getElementById("lightbox");
+            const lightboxImg = document.getElementById("lightboxImg");
+            const closeBtn = document.getElementById("lightboxClose");
+
+            if (!trigger || !lightbox || !lightboxImg || !closeBtn) return;
+
+            function openLightbox() {
+                lightboxImg.src = trigger.currentSrc || trigger.src;
+                lightboxImg.alt = trigger.alt;
+                lightbox.classList.add("is-open");
+                document.body.style.overflow = "hidden";
+            }
+
+            function closeLightbox() {
+                lightbox.classList.remove("is-open");
+                document.body.style.overflow = "";
+                lightboxImg.src = "";
+            }
+
+            trigger.addEventListener("click", openLightbox);
+            closeBtn.addEventListener("click", closeLightbox);
+            lightbox.addEventListener("click", (e) => {
+                if (e.target === lightbox || e.target === lightboxImg) {
+                    closeLightbox();
+                }
+            });
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "Escape" && lightbox.classList.contains("is-open")) {
+                    closeLightbox();
+                }
+            });
+        })();
+    </script>
 </body>
 </html>
