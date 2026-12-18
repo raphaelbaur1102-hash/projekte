@@ -6,7 +6,7 @@
     <title>Allsky-Kamera – Raphael Baur</title>
     <link rel="icon" type="image/png" href="images-in-general/favicon.png">
     <style>
-        * {
+        *, *::before, *::after {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
@@ -134,6 +134,111 @@
             text-decoration: underline;
         }
 
+        /* --- Projektbeschreibung & Galerie --- */
+        .section {
+            margin-top: 4rem;
+            padding-top: 3rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .section h2 {
+            font-size: 1.75rem;
+            margin-bottom: 1rem;
+            letter-spacing: 0.5px;
+        }
+        .section > p {
+            color: #d1d5db;
+            max-width: 72ch;
+            margin-bottom: 1.25rem;
+        }
+        .feature-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 0.75rem 1.5rem;
+            margin: 1.5rem 0 2.25rem;
+            color: #d1d5db;
+        }
+        .feature-list li {
+            position: relative;
+            padding-left: 1.2rem;
+            font-size: 0.96rem;
+        }
+        .feature-list li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: #67e8f9;
+        }
+
+        .project-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 1.25rem;
+        }
+        .project-gallery figure {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        .project-gallery img {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+            display: block;
+            background: #11131a;
+        }
+        .project-gallery figcaption {
+            padding: 0.75rem 0.9rem;
+            font-size: 0.88rem;
+            color: #9ca3af;
+        }
+
+        /* --- Download-Bereich --- */
+        .downloads {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.25rem;
+        }
+        .download-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 1.25rem;
+        }
+        .download-card h3 {
+            font-size: 1.15rem;
+            margin-bottom: 0.4rem;
+        }
+        .download-card p {
+            color: #9ca3af;
+            font-size: 0.92rem;
+        }
+        .download-btn {
+            display: inline-block;
+            align-self: flex-start;
+            padding: 0.6rem 1.1rem;
+            border-radius: 8px;
+            border: 1px solid rgba(103, 232, 249, 0.45);
+            background: rgba(103, 232, 249, 0.1);
+            color: #67e8f9;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.94rem;
+            transition: background 0.2s ease, border-color 0.2s ease;
+        }
+        .download-btn:hover {
+            background: rgba(103, 232, 249, 0.2);
+            border-color: #67e8f9;
+        }
+
         /* --- Mobilansicht --- */
         @media (max-width: 600px) {
             .navbar {
@@ -153,6 +258,13 @@
             }
             .page-header h1 {
                 font-size: 1.8rem;
+            }
+            .section {
+                margin-top: 3rem;
+                padding-top: 2.25rem;
+            }
+            .section h2 {
+                font-size: 1.5rem;
             }
         }
     </style>
@@ -197,6 +309,66 @@
                 </div>
                 <a href="allsky-sensoren.html" class="card-link">Zu den Sensordaten →</a>
             </article>
+        </section>
+
+        <section class="section" aria-label="Über das Projekt">
+            <h2>Über das Projekt</h2>
+            <p>Diese Allsky-Kamera und Wetterstation wurde speziell für die Astrofotografie entwickelt, um die Himmelsbedingungen vor, während und nach einer Aufnahmenacht zuverlässig einschätzen zu können. Die aktuelle Version 2 hat sich über ein volles Jahr im Außeneinsatz über alle vier Jahreszeiten hinweg bewährt.</p>
+
+            <ul class="feature-list">
+                <li><strong>Steuerung &amp; Kamera:</strong> Raspberry Pi 5 mit HQ-Kamera (2,7-mm-Weitwinkel) und Allsky-Software</li>
+                <li><strong>Strom &amp; Netzwerk:</strong> Einziges Kabel über Power over Ethernet (PoE HAT)</li>
+                <li><strong>Wolkenerkennung:</strong> MLX90614 Infrarot-Sensor erkennt selbst dünne Zirren</li>
+                <li><strong>Wetter &amp; Wind:</strong> Außen- &amp; Innen-BME280, TSL2591-Lichtsensor und Schalenanemometer</li>
+                <li><strong>Kuppelheizung:</strong> Automatisch geregelte Heizfolien gegen Tau und Vereisung (Hysterese 10 °C / 12 °C)</li>
+                <li><strong>Gehäuse:</strong> Wetterfester 3D-Druck aus UV-beständigem ASA mit flexiblen TPU-Dichtungen</li>
+            </ul>
+
+            <div class="project-gallery">
+                <figure>
+                    <img src="allsky/allsky-station-montiert.jpg" alt="Montierte Allsky-Kamera und Wetterstation" loading="lazy">
+                    <figcaption>Fertige Station im Außeneinsatz</figcaption>
+                </figure>
+                <figure>
+                    <img src="allsky/allsky-station-aussen.jpg" alt="Außenansicht der Allsky-Kuppel und des Gehäuses" loading="lazy">
+                    <figcaption>Blick auf Kuppel, Gehäuse und Windsensor</figcaption>
+                </figure>
+                <figure>
+                    <img src="allsky/allsky-sensoren-kamera.jpg" alt="Kamera, Heizfolien und Sensoren unter der Kuppel" loading="lazy">
+                    <figcaption>Kamera, Heizfolien &amp; Sensoren unter der Kuppel</figcaption>
+                </figure>
+                <figure>
+                    <img src="allsky/allsky-render.jpg" alt="3D-Render der Allsky-Station" loading="lazy">
+                    <figcaption>3D-Render des Gesamtaufbaus</figcaption>
+                </figure>
+                <figure>
+                    <img src="allsky/allsky-explosionszeichnung.jpg" alt="Explosionszeichnung des Gehäuses" loading="lazy">
+                    <figcaption>Explosionszeichnung der Baugruppen</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section class="section" aria-label="Downloads">
+            <h2>Downloads &amp; Dokumentation</h2>
+            <p>Alle Unterlagen zum Nachbauen sowie die zugehörigen Python-Skripte und die Dashboard-Vorlage stehen hier direkt bereit.</p>
+
+            <div class="downloads">
+                <article class="download-card">
+                    <div>
+                        <h3>Bau- &amp; Anschlussanleitung (PDF)</h3>
+                        <p>16-seitige Dokumentation auf Englisch mit Stückliste (BOM), Einbauorten, Verdrahtungsplan, GPIO-Belegung und Einrichtungshinweisen.</p>
+                    </div>
+                    <a href="allsky/allsky-assembly-guide.pdf" class="download-btn" target="_blank" rel="noopener">PDF öffnen / herunterladen</a>
+                </article>
+
+                <article class="download-card">
+                    <div>
+                        <h3>Programmdateien (ZIP)</h3>
+                        <p>Enthält <code>export_to_web_V1.py</code>, <code>allsky_jsonimport.py</code> und <code>sensor_graphs text fuer HTML.txt</code> für Sensor-Logging, Overlay-Import und Tagesgraphen.</p>
+                    </div>
+                    <a href="allsky/allsky-scripts.zip" class="download-btn" download>ZIP herunterladen</a>
+                </article>
+            </div>
         </section>
     </main>
 </body>
