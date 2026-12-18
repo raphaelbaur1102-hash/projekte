@@ -3,28 +3,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Raphael Baur</title>
+    <title>Raphael Baur – Astrofotografie &amp; Projekte</title>
     <link rel="icon" type="image/png" href="images-in-general/favicon.png">
     <style>
-        * {
+        *, *::before, *::after {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
-        body, html {
-            height: 100%;
+        body {
+            min-height: 100vh;
             background-color: #0b0c10;
+            color: #ffffff;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            overflow: hidden;
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
         }
 
         /* --- Navigation --- */
         header {
-            position: fixed;
+            position: sticky;
             top: 0;
-            left: 0;
             width: 100%;
-            background: rgba(11, 12, 16, 0.75);
+            background: rgba(11, 12, 16, 0.85);
             backdrop-filter: blur(10px);
             border-bottom: 1px solid rgba(255, 255, 255, 0.1);
             z-index: 1000;
@@ -59,42 +61,103 @@
             font-size: 1rem;
             transition: color 0.3s ease;
         }
-        .nav-links a:hover {
+        .nav-links a:hover,
+        .nav-links a.active {
             color: #ffffff;
         }
 
-        /* --- Startseiten-Bereich (Hero) --- */
+        /* --- Hero --- */
         .hero {
             position: relative;
-            width: 100vw;
-            height: 100vh;
-            background-image: url('NGC1499.jpg');
-            background-size: cover;
-            background-position: center;
+            flex: 1;
+            min-height: calc(100vh - 69px);
             display: flex;
             align-items: center;
             justify-content: center;
+            padding: 3rem 2rem;
+            background:
+                radial-gradient(circle at center, rgba(11, 12, 16, 0.25) 0%, rgba(11, 12, 16, 0.72) 100%),
+                url("images-in-general/hero-nebula.jpg") center / cover no-repeat;
+        }
+        .hero-box {
+            max-width: 560px;
+            width: 100%;
             text-align: center;
-            color: #ffffff;
+            padding: 2.25rem 2.5rem;
+            border-radius: 16px;
+            background: rgba(11, 12, 16, 0.68);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
         }
-        .overlay {
-            background: rgba(0, 0, 0, 0.45);
-            padding: 2rem 3rem;
-            border-radius: 12px;
-            backdrop-filter: blur(4px);
+        .hero-box h1 {
+            font-size: clamp(2.1rem, 4.5vw, 3rem);
+            letter-spacing: 0.6px;
+            line-height: 1.15;
+            margin-bottom: 0.65rem;
         }
-        h1 {
-            font-size: 2.5rem;
-            letter-spacing: 2px;
-            margin-bottom: 0.5rem;
-        }
-        p {
-            font-size: 1.1rem;
+        .hero-box p {
             color: #d1d5db;
-            letter-spacing: 1px;
+            font-size: 1.08rem;
+            margin-bottom: 1.65rem;
+        }
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.85rem;
+        }
+        .btn {
+            display: inline-block;
+            padding: 0.68rem 1.35rem;
+            border-radius: 9px;
+            border: 1px solid rgba(103, 232, 249, 0.45);
+            background: rgba(103, 232, 249, 0.14);
+            color: #67e8f9;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.96rem;
+            transition: background 0.2s ease, border-color 0.2s ease;
+        }
+        .btn:hover {
+            background: rgba(103, 232, 249, 0.24);
+            border-color: #67e8f9;
+        }
+        .btn--subtle {
+            color: #e5e7eb;
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+        .btn--subtle:hover {
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(255, 255, 255, 0.35);
         }
 
-        /* --- Anpassung für kleine Bildschirme (Handy) --- */
+        /* --- Footer --- */
+        footer {
+            background: rgba(11, 12, 16, 0.92);
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 1rem 2rem;
+            color: #9ca3af;
+            font-size: 0.88rem;
+        }
+        .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+        footer a {
+            color: #cbd5e1;
+            text-decoration: none;
+        }
+        footer a:hover {
+            color: #67e8f9;
+        }
+
         @media (max-width: 600px) {
             .navbar {
                 padding: 1rem;
@@ -108,12 +171,11 @@
             .nav-links a {
                 font-size: 0.9rem;
             }
-            .overlay {
-                padding: 1.5rem 2rem;
-                margin: 0 1rem;
+            .hero-box {
+                padding: 1.75rem 1.35rem;
             }
-            h1 {
-                font-size: 2rem;
+            footer {
+                padding: 1rem;
             }
         }
     </style>
@@ -125,7 +187,7 @@
                 <img src="images-in-general/logo.png" alt="RB Logo">
             </a>
             <ul class="nav-links">
-                <li><a href="index.html">Start</a></li>
+                <li><a href="index.html" class="active">Start</a></li>
                 <li><a href="astro.html">Astro</a></li>
                 <li><a href="projekte.html">Projekte</a></li>
                 <li><a href="ueber-mich.html">Über mich</a></li>
@@ -133,11 +195,22 @@
         </nav>
     </header>
 
-    <div class="hero">
-        <div class="overlay">
+    <main class="hero">
+        <section class="hero-box" aria-label="Vorstellung">
             <h1>Raphael Baur</h1>
-            <p>Astrofotografie & Projekte – es geht los.</p>
+            <p>Astrofotografie, Sternwarte &amp; eigene Maker-Projekte</p>
+            <div class="hero-actions">
+                <a href="astro.html" class="btn">Astro entdecken</a>
+                <a href="projekte.html" class="btn btn--subtle">Projekte</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-inner">
+            <span>Trackingfreie Seite im laufenden Aufbau</span>
+            <a href="mailto:raphaelbaur@gmx.net">raphaelbaur@gmx.net</a>
         </div>
-    </div>
+    </footer>
 </body>
 </html>
