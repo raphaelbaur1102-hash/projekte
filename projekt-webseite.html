@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projekt: Entstehung der eigenen Webseite – Raphael Baur</title>
+    <link rel="icon" type="image/png" href="images-in-general/favicon.png">
+    <style>
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            min-height: 100vh;
+            background-color: #0b0c10;
+            color: #ffffff;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.65;
+        }
+
+        /* --- Navigation --- */
+        header {
+            position: sticky;
+            top: 0;
+            width: 100%;
+            background: rgba(11, 12, 16, 0.85);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 1000;
+        }
+        .navbar {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+        .logo img {
+            height: 36px;
+            width: auto;
+            display: block;
+            border-radius: 4px;
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        .nav-links a {
+            color: #d1d5db;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: color 0.3s ease;
+        }
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #ffffff;
+        }
+
+        /* --- Seiteninhalt --- */
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+        .breadcrumb {
+            font-size: 0.9rem;
+            color: #9ca3af;
+            margin-bottom: 0.75rem;
+        }
+        .breadcrumb a {
+            color: #67e8f9;
+            text-decoration: none;
+        }
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+        .page-header {
+            margin-bottom: 2.5rem;
+        }
+        .page-header h1 {
+            font-size: 2.3rem;
+            letter-spacing: 0.8px;
+            margin-bottom: 0.75rem;
+        }
+        .page-header p {
+            color: #cbd5e1;
+            max-width: 72ch;
+            font-size: 1.05rem;
+        }
+
+        .status-badge {
+            display: inline-block;
+            margin-bottom: 1rem;
+            padding: 0.28rem 0.8rem;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #fde047;
+            background: rgba(250, 204, 21, 0.12);
+            border: 1px solid rgba(250, 204, 21, 0.35);
+        }
+
+        .panel {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 1.75rem;
+            margin-bottom: 2rem;
+        }
+        .panel h2 {
+            font-size: 1.5rem;
+            margin-bottom: 0.85rem;
+            letter-spacing: 0.3px;
+        }
+        .panel h3 {
+            font-size: 1.12rem;
+            margin: 1.15rem 0 0.45rem;
+            color: #67e8f9;
+        }
+        .panel p {
+            color: #d1d5db;
+            margin-bottom: 0.95rem;
+        }
+        .panel p:last-child {
+            margin-bottom: 0;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.25rem;
+            margin-top: 1rem;
+        }
+        .info-card {
+            background: rgba(255, 255, 255, 0.025);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 10px;
+            padding: 1.2rem;
+        }
+        .info-card h3 {
+            margin-top: 0;
+            margin-bottom: 0.45rem;
+            font-size: 1.08rem;
+        }
+        .info-card p {
+            font-size: 0.95rem;
+            color: #cbd5e1;
+        }
+
+        .steps {
+            list-style: none;
+            counter-reset: step;
+            display: grid;
+            gap: 0.9rem;
+            margin-top: 0.75rem;
+        }
+        .steps li {
+            counter-increment: step;
+            position: relative;
+            padding: 0.95rem 1.1rem 0.95rem 3.1rem;
+            background: rgba(255, 255, 255, 0.025);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            color: #d1d5db;
+        }
+        .steps li::before {
+            content: counter(step);
+            position: absolute;
+            left: 1rem;
+            top: 0.95rem;
+            width: 1.55rem;
+            height: 1.55rem;
+            border-radius: 50%;
+            background: rgba(103, 232, 249, 0.16);
+            border: 1px solid rgba(103, 232, 249, 0.5);
+            color: #67e8f9;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .bullet-list {
+            list-style: none;
+            display: grid;
+            gap: 0.55rem;
+            margin-top: 0.6rem;
+            color: #d1d5db;
+        }
+        .bullet-list li::before {
+            content: "• ";
+            color: #67e8f9;
+        }
+
+        .structure-box {
+            background: rgba(5, 6, 9, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 1.15rem 1.35rem;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.9rem;
+            color: #cbd5e1;
+            overflow-x: auto;
+            white-space: pre;
+            line-height: 1.6;
+            margin-top: 0.75rem;
+        }
+
+        .callout {
+            background: rgba(103, 232, 249, 0.06);
+            border: 1px solid rgba(103, 232, 249, 0.25);
+            border-radius: 12px;
+            padding: 1.4rem 1.6rem;
+            color: #e2e8f0;
+        }
+        .callout a {
+            color: #67e8f9;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .callout a:hover {
+            text-decoration: underline;
+        }
+
+        code {
+            color: #e2e8f0;
+            background: rgba(255, 255, 255, 0.07);
+            padding: 0.1rem 0.35rem;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        @media (max-width: 600px) {
+            .navbar { padding: 1rem; }
+            .logo img { height: 30px; }
+            .nav-links { gap: 1rem; }
+            .nav-links a { font-size: 0.9rem; }
+            .container { padding: 2.5rem 1.25rem; }
+            .page-header h1 { font-size: 1.85rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar" aria-label="Hauptnavigation">
+            <a href="index.html" class="logo" aria-label="Startseite Raphael Baur">
+                <img src="images-in-general/logo.png" alt="RB Logo">
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Start</a></li>
+                <li><a href="astro.html">Astro</a></li>
+                <li><a href="projekte.html" class="active">Projekte</a></li>
+                <li><a href="ueber-mich.html">Über mich</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="breadcrumb">
+            <a href="projekte.html">Projekte</a> / Entstehung der eigenen Webseite
+        </div>
+
+        <div class="page-header">
+            <span class="status-badge">Status: In Arbeit / laufende Weiterentwicklung</span>
+            <h1>Entstehung der eigenen Webseite</h1>
+            <p>Von der früheren WordPress-Homepage zu einer komplett selbst betriebenen, schlanken und KI-gestützt programmierten Projekt- und Astro-Website – ohne Tracking-Plugins und ohne laufende Hosting-Kosten.</p>
+        </div>
+
+        <section class="panel" aria-label="Motivation und Kosten">
+            <h2>Warum ich mich für diesen Weg entschieden habe</h2>
+            <div class="grid-2">
+                <div class="info-card">
+                    <h3>Früher: WordPress</h3>
+                    <p>Meine frühere Homepage für Fotografie lief über WordPress. Das hat auf Dauer viel Geld gekostet – und noch mehr gestört hat mich, dass man sich ständig auf fremde Plugins verlassen musste, die Updates, Wartung und oft unnötiges Tracking mitbringen.</p>
+                </div>
+                <div class="info-card">
+                    <h3>Heute: Eigenes HTML + GitHub + KI</h3>
+                    <p>Diese Seite ist komplett mit KI-Unterstützung nach meinen Vorstellungen programmiert. Sie besteht aus reinem HTML, CSS und etwas JavaScript und wird über GitHub gehostet. In dieser Konstellation kostet der Betrieb <strong>absolut nichts</strong> – abgesehen von der eigenen Domain für ein paar Euro im Jahr.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel" aria-label="Planung und Konzept">
+            <h2>Planung &amp; Grundkonzept</h2>
+            <ul class="bullet-list">
+                <li><strong>Einheitliches Dark-Mode-Design:</strong> Alle Seiten teilen sich denselben Aufbau (<code>#0b0c10</code> Hintergrund, halbtransparente sticky Navigation, Cyan-Akzente <code>#67e8f9</code>, responsives Layout für Desktop und Handy).</li>
+                <li><strong>Kein Ballast, kein Tracking:</strong> Keine Datenbank, kein CMS, keine externen Tracker oder Cookies – nur saubere statische Dateien.</li>
+                <li><strong>Klare Trennung von Website &amp; großen Dateien:</strong> Quellcode und Bilder liegen direkt im Repository; große Binaries (wie die Windows-EXE des RB FITS Inspector) werden sauber über GitHub Releases ausgeliefert, damit das Repository schlank bleibt.</li>
+                <li><strong>Schrittweise Erweiterung:</strong> Nach und nach werden alte und neue Projekte zusammengetragen und für Freunde, Familie und Interessierte aufbereitet.</li>
+            </ul>
+        </section>
+
+        <section class="panel" aria-label="Dateistruktur">
+            <h2>Aktuelle Repository-Struktur</h2>
+            <p>Um Links konsistent zu halten, sind Medien und Unterprojekte in klaren Ordnern organisiert, während alle HTML-Seiten im Hauptverzeichnis liegen:</p>
+            <div class="structure-box">projekte/
+├── allsky/              (Dateien rund um die Allsky-Kamera &amp; Sensoren)
+├── astrofotos/          (Galerie-Bilder für astrofotos.html)
+├── fits-inspector/      (fits_inspector.py, README, Notices, Screenshot)
+├── images-in-general/   (Logo, Favicon, ueber-mich.jpg)
+├── CNAME                (Anbindung der eigenen Domain)
+├── index.html           (Startseite)
+├── astro.html           (Übersicht Astro-Bereich)
+├── astrofotos.html      (Astrofotografie-Galerie)
+├── astro-programm.html  (Vorstellung &amp; Downloads RB FITS Inspector)
+├── allsky.html          (Allsky-Übersicht)
+├── allsky-live.html     (Allsky-Liveansicht)
+├── allsky-sensoren.html (Sensordaten der Station)
+├── ausruestung.html     (Teleskop &amp; Setup)
+├── sternwarte.html      (Infos zur Sternwarte)
+├── projekte.html        (Projektübersicht)
+├── projekt-webseite.html(Diese Projektdokumentation)
+└── ueber-mich.html      (Persönliche Vorstellung)</div>
+        </section>
+
+        <section class="panel" aria-label="Bisheriger Umsetzungsverlauf">
+            <h2>Was wir wie bisher umgesetzt haben</h2>
+            <ol class="steps">
+                <li><strong>Grundgerüst &amp; Domain-Anbindung:</strong> Das GitHub-Repository <code>raphaelbaur1102-hash/projekte</code> wurde eingerichtet, per <code>CNAME</code> mit der eigenen Domain verknüpft und mit einem einheitlichen Dark-Mode-Layout sowie Navigation ausgestattet.</li>
+                <li><strong>Astro-Bereich &amp; Allsky-Seiten:</strong> Aufbau von <code>astro.html</code>, <code>astrofotos.html</code>, <code>sternwarte.html</code>, <code>ausruestung.html</code> sowie den Allsky-Seiten. Auf <code>allsky-sensoren.html</code> wurde der Humidity-Graph gezielt deaktiviert und die Darstellung bereinigt.</li>
+                <li><strong>RB FITS Inspector paketiert &amp; veröffentlicht:</strong> Das eigene Python-Tool wurde umbenannt, mit einem eigenen Icon (<code>favicon.ico</code> aus dem Favicon per Build-BAT) ausgestattet und als ca. 134 MB großes ZIP-Paket (inkl. <code>README-RELEASE.txt</code> und <code>THIRD-PARTY-NOTICES.txt</code>) über <strong>GitHub Releases</strong> (<code>v1.0.0</code>) veröffentlicht – statt das Repository direkt zu belasten.</li>
+                <li><strong>Programm-Seite mit Lightbox (<code>astro-programm.html</code>):</strong> Die Seite stellt Motivation, KI-gestützte Entstehung, Workflow und Bewertungsmetriken vor, verlinkt direkt auf den Quellcode im Ordner <code>fits-inspector/</code> sowie auf das GitHub-Release-Asset und bietet eine Klick-Lightbox für den Screenshot der Oberfläche.</li>
+                <li><strong>Über-mich-Seite (<code>ueber-mich.html</code>):</strong> Persönliche Vorstellung mit Setup-Foto (inkl. Lightbox), Steckbrief, Interessen (Technik, Maker-Welt, Sport, Reisen) und direkter Kontaktmöglichkeit per E-Mail.</li>
+            </ol>
+        </section>
+
+        <section class="callout" aria-label="Ausblick">
+            <p><strong>Noch nicht abgeschlossen:</strong> Diese Website wächst nach und nach weiter. Da ich früher nicht an so eine eigene Seite gedacht habe, müssen viele ältere Projekte erst noch zusammengetragen, fotografiert und dokumentiert werden. Es kommen also laufend neue Inhalte, Verbesserungen und weitere Projektseiten dazu.</p>
+        </section>
+    </main>
+</body>
+</html>
