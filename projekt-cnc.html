@@ -108,11 +108,6 @@
             margin-bottom: 0.85rem;
             letter-spacing: 0.3px;
         }
-        .panel h3 {
-            font-size: 1.15rem;
-            margin: 1.25rem 0 0.5rem;
-            color: #67e8f9;
-        }
         .panel p {
             color: #d1d5db;
             margin-bottom: 0.95rem;
@@ -145,45 +140,24 @@
             margin-bottom: 0.2rem;
         }
 
-        .grid-2 {
+        /* --- Eingebettete Bild-Text-Blöcke --- */
+        .media-row {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 1.25rem;
-            margin-top: 0.75rem;
+            grid-template-columns: minmax(220px, 320px) 1fr;
+            gap: 1.4rem;
+            align-items: center;
+            margin-top: 1.2rem;
+            padding-top: 1.2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
         }
-        .card {
-            background: rgba(255, 255, 255, 0.025);
-            border: 1px solid rgba(255, 255, 255, 0.09);
-            border-radius: 10px;
-            padding: 1.25rem;
-        }
-        .card h3 {
-            margin-top: 0;
-            color: #67e8f9;
-            font-size: 1.08rem;
-            margin-bottom: 0.45rem;
-        }
-        .card p {
-            font-size: 0.95rem;
-            color: #cbd5e1;
-        }
-
-        .gallery {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 1.15rem;
-            margin-top: 1rem;
-        }
-        .gallery figure {
+        .media-row figure {
             margin: 0;
             background: rgba(255, 255, 255, 0.02);
             border: 1px solid rgba(255, 255, 255, 0.09);
             border-radius: 10px;
             overflow: hidden;
-            display: flex;
-            flex-direction: column;
         }
-        .gallery img {
+        .media-row img {
             width: 100%;
             aspect-ratio: 4 / 3;
             object-fit: cover;
@@ -192,13 +166,17 @@
             background: #11131a;
             transition: opacity 0.2s ease;
         }
-        .gallery img:hover {
+        .media-row img:hover {
             opacity: 0.9;
         }
-        .gallery figcaption {
-            padding: 0.65rem 0.85rem;
-            font-size: 0.88rem;
+        .media-row figcaption {
+            padding: 0.5rem 0.75rem;
+            font-size: 0.84rem;
             color: #9ca3af;
+        }
+        .media-note {
+            color: #cbd5e1;
+            font-size: 0.96rem;
         }
 
         .callout {
@@ -263,6 +241,12 @@
             color: #67e8f9;
         }
 
+        @media (max-width: 720px) {
+            .media-row {
+                grid-template-columns: 1fr;
+                gap: 0.9rem;
+            }
+        }
         @media (max-width: 600px) {
             .navbar { padding: 1rem; }
             .logo img { height: 30px; }
@@ -312,114 +296,167 @@
             <h2>Vorgeschichte: Vom Einstieg zum 1313-Upgrade</h2>
             <p>Ursprünglich habe ich 2024 eine PROVerXL 4030 V2 gekauft, um Aluminiumteile für mein Astro-Hobby zu fräsen. Für erste Tests war das okay, aber die Rollenführungen gaben deutlich nach und die Spindelleistung war knapp – mit einem 6-mm-Schaftfräser waren nur 0,2 mm Zustelltiefe sinnvoll.</p>
             <p>Der Workflow aus Fusion 360 (CAM), GRBL-Steuerung, Kugelumlaufspindeln und Closed-Loop-Motoren hat mir trotzdem gut gefallen. Weil zusätzlich die Arbeitsfläche eng war, folgten zuerst das 1313-Erweiterungsset und eine 1,5-kW-Spindel von G-Penny. Mit den längeren Achsen nahm die Nachgiebigkeit allerdings weiter zu, sodass präzises Fräsen kaum noch möglich war.</p>
+
+            <div class="media-row">
+                <figure>
+                    <img class="js-lightbox" src="cnc/genmitsu-ausgangssituation.jpg" alt="PROVerXL 4030 V2 Ausgangssituation">
+                    <figcaption>Ausgangsbasis: PROVerXL 4030 V2</figcaption>
+                </figure>
+                <p class="media-note">Der Startpunkt aus dem Jahr 2024 – gut für erste Erfahrungen mit Aluminium, aber bei Steifigkeit und Arbeitsfläche schnell am Limit.</p>
+            </div>
+
+            <div class="media-row">
+                <figure>
+                    <img class="js-lightbox" src="cnc/genmitsu-1313-erweiterung.jpg" alt="1313 Erweiterungsset für größere Arbeitsfläche">
+                    <figcaption>Zwischenschritt: 1313-Erweiterungsset</figcaption>
+                </figure>
+                <p class="media-note">Die Vergrößerung brachte zwar Platz, verstärkte über die größeren Spannweiten aber auch die Nachgiebigkeit im Rahmen.</p>
+            </div>
+
+            <div class="media-row">
+                <figure>
+                    <img class="js-lightbox" src="cnc/g-penny-er11-1-5-kw-antrieb.jpg" alt="G-Penny 1,5 kW Spindel mit Frequenzumrichter">
+                    <figcaption>Spindel-Upgrade: G-Penny 1,5 kW</figcaption>
+                </figure>
+                <p class="media-note">Mehr Leistung und Laufruhe als die Serienspindel – die Basis für sinnvolle Zustellungen in Alu und Holz.</p>
+            </div>
         </section>
 
-        <section class="panel" aria-label="Was ist Candle">
-            <h2>Was ist Candle?</h2>
+        <section class="panel" aria-label="Übernommene Komponenten">
+            <h2>Übernommene Technik &amp; Steuerung</h2>
+            <p>Statt alles neu zu kaufen, folgte der Neubau dem Prinzip „behalten, was gut ist; ersetzen, was zu instabil ist“. Übernommen wurden die Closed-Loop-Motoren, Kugelumlaufspindeln, Energieketten, die GRBL-Steuerung und die Z-Achse.</p>
+
+            <div class="media-row">
+                <figure>
+                    <img class="js-lightbox" src="cnc/closed-loop-motor.jpg" alt="Übernommene Closed-Loop-Schrittmotoren">
+                    <figcaption>Closed-Loop-Motoren</figcaption>
+                </figure>
+                <p class="media-note">Die vorhandenen Closed-Loop-Schrittmotoren verhindern Schrittverluste und wurden komplett in die neue Konstruktion übernommen.</p>
+            </div>
+
+            <div class="media-row">
+                <figure>
+                    <img class="js-lightbox" src="cnc/grbl-steuerung.jpg" alt="GRBL Steuerungsbox">
+                    <figcaption>GRBL-Steuerung</figcaption>
+                </figure>
+                <p class="media-note">Bewährte Steuerungsbox aus dem Ausgangs-Setup – zuverlässig, unkompliziert und per USB an den Bedienrechner angebunden.</p>
+            </div>
+        </section>
+
+        <section class="panel" aria-label="CAD-Planung">
+            <h2>CAD-Planung der Eigenkonstruktion</h2>
+            <p>Vor dem Sägen und Fräsen der neuen Platten wurde die gesamte Maschine im CAD durchkonstruiert. So ließen sich Abstände, Flansche und die Abstützung der langen Spindeln sauber abstimmen.</p>
+
+            <div class="media-row">
+                <figure>
+                    <img class="js-lightbox" src="cnc/cnc-cad-gesamtansicht.jpg" alt="CAD Gesamtansicht der Eigenbau-CNC">
+                    <figcaption>CAD: Gesamtansicht</figcaption>
+                </figure>
+                <p class="media-note">Komplettes Konzept aus schweren 40×160-, 80×160- und 40×80-Aluprofilen mit Portal und Versteifungen.</p>
+            </div>
+
+            <div class="media-row">
+                <figure>
+                    <img class="js-lightbox" src="cnc/cnc-cad-motorflansch-x-achse.jpg" alt="CAD Motorflansch an der X-Achse">
+                    <figcaption>CAD: Motorflansch X-Achse</figcaption>
+                </figure>
+                <p class="media-note">Angepasste Aufnahme, um die übernommenen Motoren und Lagerböcke spielfrei am neuen Profilrahmen zu befestigen.</p>
+            </div>
+
+            <div class="media-row">
+                <figure>
+                    <img class="js-lightbox" src="cnc/cnc-cad-schwingungsdaempfer.jpg" alt="CAD Schwingungsdämpfer und Abstützung">
+                    <figcaption>CAD: Spindelabstützung</figcaption>
+                </figure>
+                <p class="media-note">Entwurf der mitfahrenden Abstützung, die lange Kugelumlaufspindeln bei hohen Drehzahlen ruhig hält.</p>
+            </div>
+        </section>
+
+        <section class="panel" aria-label="Aufbau und Mechanik">
+            <h2>Aufbau, Führungen &amp; Details</h2>
+            <p>Die Aluprofile kamen aus dem Schwarzwald, das Rohmaterial für die Alu-Platten über einen Bekannten – gefräst wurden die neuen Adapterplatten noch auf der alten Genmitsu.</p>
+
+            <div class="media-row">
+                <figure>
+                    <img class="js-lightbox" src="cnc/cnc-gesamtansicht-nach-aufbau.jpg" alt="Aufgebaute Eigenbau-CNC">
+                    <figcaption>Fertiger Aufbau</figcaption>
+                </figure>
+                <p class="media-note">Die fertig montierte Eigenbau-CNC mit deutlich massiverem Rahmen und sauberer Kabelführung in den Energieketten.</p>
+            </div>
+
+            <div class="media-row">
+                <figure>
+                    <img class="js-lightbox" src="cnc/cnc-fuehrungsschienen.jpg" alt="Doppelte Führungsschienen mit Führungswagen">
+                    <figcaption>Führungsschienen &amp; Wagen</figcaption>
+                </figure>
+                <p class="media-note">Pro Achse laufen zwei Linearführungen mit insgesamt vier Führungswagen auf den schweren Profilen – kein Vergleich zu den alten Rollenführungen.</p>
+            </div>
+
+            <div class="media-row">
+                <figure>
+                    <img class="js-lightbox" src="cnc/cnc-spindellager.jpg" alt="Spindellagerung der Kugelumlaufspindel">
+                    <figcaption>Spindellagerung</figcaption>
+                </figure>
+                <p class="media-note">Sauber gelagerte Kugelumlaufspindel an der Endaufnahme für präzise, spielfreie Verfahrbewegungen.</p>
+            </div>
+
+            <div class="media-row">
+                <figure>
+                    <img class="js-lightbox" src="cnc/cnc-schwingungsdaempfer-spindel.jpg" alt="Mitfahrende Spindelstütze an der Kugelumlaufspindel">
+                    <figcaption>Mitfahrende Spindelstütze</figcaption>
+                </figure>
+                <p class="media-note">3D-gedruckte Halter mit GFK-Stäben fahren mit dem Schlitten mit, stützen die Spindel ab und verhindern Aufschaukeln bei hohen Geschwindigkeiten.</p>
+            </div>
+
+            <div class="media-row">
+                <figure>
+                    <img class="js-lightbox" src="cnc/cnc-spindel-und-z-achse.jpg" alt="Spindel, Z-Achse und Absaugung">
+                    <figcaption>Z-Achse, Spindel &amp; Absaugung</figcaption>
+                </figure>
+                <p class="media-note">Übernommene Z-Achse kombiniert mit der 1,5-kW-Spindel und dem selbst konstruierten Saugschuh für die Späneabsaugung.</p>
+            </div>
+
+            <div class="media-row">
+                <figure>
+                    <img class="js-lightbox" src="cnc/cnc-gedruckter-sensorhalter.jpg" alt="3D-gedruckter Halter für Endlagensensor">
+                    <figcaption>3D-gedruckter Sensorhalter</figcaption>
+                </figure>
+                <p class="media-note">Passgenaue Halterung aus dem 3D-Drucker für Endlagensensoren und saubere Anbindung am Profil.</p>
+            </div>
+
+            <div class="media-row">
+                <figure>
+                    <img class="js-lightbox" src="cnc/cnc-gedruckter-sensorhalter-zwei.jpg" alt="Zweiter 3D-gedruckter Halter für Endlagensensor">
+                    <figcaption>Sensorhalter (Detailansicht)</figcaption>
+                </figure>
+                <p class="media-note">Zweite Einbauposition am Rahmen – kompakt integriert, ohne den Verfahrweg zu blockieren.</p>
+            </div>
+        </section>
+
+        <section class="panel" aria-label="Bedienplatz und Software">
+            <h2>Bedienplatz &amp; Candle-Software</h2>
             <p><strong>Candle</strong> ist eine schlanke, quelloffene Desktop-Software (GRBL-Controller/Sender) für Windows, Linux und macOS. Sie verbindet sich per USB mit der GRBL-Steuerung, erlaubt manuelles Verfahren (Joggen), Nullpunktsetzen und das Streamen von NC-/G-Code-Dateien – inklusive Echtzeit-Vorschau des Werkzeugwegs.</p>
-        </section>
 
-        <section class="panel" aria-label="Eigenkonstruktion">
-            <h2>Eigenkonstruktion: Behalten, was taugt – verwerfen, was weich ist</h2>
-            <p>Statt weiter am Grundrahmen zu flicken, entstand ein kompletter Neubau nach dem Prinzip „behalten, was gut ist; ersetzen, was zu instabil ist“. Übernommen wurden die Closed-Loop-Motoren, Kugelumlaufspindeln, Energieketten, die GRBL-Steuerung und die Z-Achse.</p>
-            <div class="grid-2">
-                <article class="card">
-                    <h3>Portal, Profile &amp; Führungen</h3>
-                    <p>Pro Achse laufen zwei Führungsschienen mit je zwei Führungswagen auf massiven 40×160- und 80×160-Profilen; der Boden besteht aus 40×80-Profilen. Die Profile kamen aus dem Schwarzwald, das Rohmaterial für die Alu-Platten über einen Bekannten – gefräst wurden die Platten noch auf der alten Genmitsu.</p>
-                </article>
-                <article class="card">
-                    <h3>Mitfahrende Spindelstützen</h3>
-                    <p>Lange Kugelumlaufspindeln neigen bei hohen Drehzahlen zum Schwingen. 3D-gedruckte Halter mit GFK-Stäben fahren mit dem Schlitten mit, stützen die Spindel ab und ermöglichen maximale Verfahrgeschwindigkeiten ohne Aufschaukeln.</p>
-                </article>
-                <article class="card">
-                    <h3>Absaugung &amp; 3D-Druckteile</h3>
-                    <p>Endlagensensoren und Kettenanbindungen sitzen in 3D-gedruckten Haltern. Für die Späneabsaugung habe ich einen eigenen Saugschuh konstruiert, der ebenfalls auf der Website dokumentiert wird.</p>
-                </article>
-                <article class="card">
-                    <h3>Bedienplatz</h3>
-                    <p>Ein kompakter Windows-Rechner samt Monitor an einem Halter übernimmt Bedienung, Vorschau und Upload der NC-Dateien – für kleine Gravuren ebenso wie für große Platten.</p>
-                </article>
+            <div class="media-row">
+                <figure>
+                    <img class="js-lightbox" src="cnc/cnc-rechner-mit-bildschirm.jpg" alt="Windows-Rechner mit Monitor am Bedienplatz">
+                    <figcaption>Bedienplatz</figcaption>
+                </figure>
+                <p class="media-note">Kompakter Windows-Rechner samt Monitor direkt an einem Halter – bequem für kleine Gravuren ebenso wie für große Platten.</p>
+            </div>
+
+            <div class="media-row">
+                <figure>
+                    <img class="js-lightbox" src="cnc/cnc-grbl-control-candle-software.jpg" alt="Candle GRBL Control Benutzeroberfläche">
+                    <figcaption>Candle (GRBL control)</figcaption>
+                </figure>
+                <p class="media-note">Übersichtliche Oberfläche für Nullpunkt, Vorschub, Verfahrwege und Live-Darstellung des aktuellen Werkzeugwegs.</p>
             </div>
         </section>
 
         <section class="panel" aria-label="Retrospektive">
             <h2>Was ich beim nächsten Mal anders machen würde</h2>
             <p>Die Y-Achse würde ich um ihre eigene Breite nach hinten versetzen, damit der gesamte Fräsbereich über der Bodenplatte liegt. Aktuell bleibt im hinteren Bereich ein Streifen, den die Spindel nicht erreicht – bei der großen Nutzfläche fällt das im Alltag aber kaum ins Gewicht.</p>
-        </section>
-
-        <section class="panel" aria-label="Bilder und CAD">
-            <h2>CAD, Aufbau &amp; Details</h2>
-            <p>Klick auf ein Bild öffnet die Vollansicht.</p>
-            <div class="gallery">
-                <figure>
-                    <img src="cnc/genmitsu-ausgangssituation.jpg" alt="PROVerXL 4030 V2 Ausgangssituation">
-                    <figcaption>Ausgangsbasis: PROVerXL 4030 V2</figcaption>
-                </figure>
-                <figure>
-                    <img src="cnc/genmitsu-1313-erweiterung.jpg" alt="1313 Erweiterungsset für größere Arbeitsfläche">
-                    <figcaption>Zwischenschritt: 1313-Erweiterungsset</figcaption>
-                </figure>
-                <figure>
-                    <img src="cnc/g-penny-er11-1-5-kw-antrieb.jpg" alt="G-Penny 1,5 kW Spindel mit Frequenzumrichter">
-                    <figcaption>Spindel-Upgrade: G-Penny 1,5 kW</figcaption>
-                </figure>
-                <figure>
-                    <img src="cnc/closed-loop-motor.jpg" alt="Übernommene Closed-Loop-Schrittmotoren">
-                    <figcaption>Übernommen: Closed-Loop-Motoren</figcaption>
-                </figure>
-                <figure>
-                    <img src="cnc/grbl-steuerung.jpg" alt="GRBL Steuerungsbox">
-                    <figcaption>Übernommen: GRBL-Steuerung</figcaption>
-                </figure>
-                <figure>
-                    <img src="cnc/cnc-cad-gesamtansicht.jpg" alt="CAD Gesamtansicht der Eigenbau-CNC">
-                    <figcaption>CAD: Gesamtansicht der Eigenkonstruktion</figcaption>
-                </figure>
-                <figure>
-                    <img src="cnc/cnc-cad-motorflansch-x-achse.jpg" alt="CAD Motorflansch an der X-Achse">
-                    <figcaption>CAD: Motorflansch an der X-Achse</figcaption>
-                </figure>
-                <figure>
-                    <img src="cnc/cnc-cad-schwingungsdaempfer.jpg" alt="CAD Schwingungsdämpfer und Abstützung">
-                    <figcaption>CAD: Spindelabstützung / Schwingungsdämpfer</figcaption>
-                </figure>
-                <figure>
-                    <img src="cnc/cnc-gesamtansicht-nach-aufbau.jpg" alt="Aufgebaute Eigenbau-CNC">
-                    <figcaption>Fertiger Aufbau der Eigenbau-CNC</figcaption>
-                </figure>
-                <figure>
-                    <img src="cnc/cnc-fuehrungsschienen.jpg" alt="Doppelte Führungsschienen mit Führungswagen">
-                    <figcaption>Führungsschienen und Wagen am Profil</figcaption>
-                </figure>
-                <figure>
-                    <img src="cnc/cnc-spindellager.jpg" alt="Spindellagerung der Kugelumlaufspindel">
-                    <figcaption>Spindellagerung</figcaption>
-                </figure>
-                <figure>
-                    <img src="cnc/cnc-schwingungsdaempfer-spindel.jpg" alt="Mitfahrende Spindelstütze an der Kugelumlaufspindel">
-                    <figcaption>Mitfahrende Abstützung an der Spindel</figcaption>
-                </figure>
-                <figure>
-                    <img src="cnc/cnc-spindel-und-z-achse.jpg" alt="Spindel, Z-Achse und Absaugung">
-                    <figcaption>Z-Achse, Spindel und Absaugung</figcaption>
-                </figure>
-                <figure>
-                    <img src="cnc/cnc-gedruckter-sensorhalter.jpg" alt="3D-gedruckter Halter für Endlagensensor">
-                    <figcaption>3D-gedruckter Sensorhalter</figcaption>
-                </figure>
-                <figure>
-                    <img src="cnc/cnc-gedruckter-sensorhalter-zwei.jpg" alt="Zweiter 3D-gedruckter Halter für Endlagensensor">
-                    <figcaption>Sensorhalter (Detailansicht)</figcaption>
-                </figure>
-                <figure>
-                    <img src="cnc/cnc-rechner-mit-bildschirm.jpg" alt="Windows-Rechner mit Monitor am Bedienplatz">
-                    <figcaption>Bedienplatz mit Windows-Rechner und Monitor</figcaption>
-                </figure>
-                <figure>
-                    <img src="cnc/cnc-grbl-control-candle-software.jpg" alt="Candle GRBL Control Benutzeroberfläche">
-                    <figcaption>Candle (GRBL control) auf dem Bildschirm</figcaption>
-                </figure>
-            </div>
         </section>
 
         <section class="callout" aria-label="Praxiseinsatz">
@@ -434,7 +471,7 @@
 
     <script>
         (function () {
-            const images = document.querySelectorAll(".gallery img");
+            const images = document.querySelectorAll(".js-lightbox");
             const lightbox = document.getElementById("lightbox");
             const lightboxImg = document.getElementById("lightboxImg");
             const closeBtn = document.getElementById("lightboxClose");
