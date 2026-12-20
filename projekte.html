@@ -147,4 +147,157 @@
         .btn--subtle {
             color: #d1d5db;
             background: rgba(255, 255, 255, 0.04);
-            border-color: rgba(255, 255, 255,
+            border-color: rgba(255, 255, 255, 0.18);
+        }
+        .btn--subtle:hover {
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.32);
+        }
+
+        .placeholder-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 1.75rem 2rem;
+            color: #d1d5db;
+        }
+        .placeholder-card a {
+            color: #67e8f9;
+            text-decoration: none;
+        }
+        .placeholder-card a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 600px) {
+            .navbar {
+                padding: 1rem;
+            }
+            .logo img {
+                height: 30px;
+            }
+            .nav-links {
+                gap: 1rem;
+            }
+            .nav-links a {
+                font-size: 0.9rem;
+            }
+            .container {
+                padding: 2rem 1.25rem 3rem;
+            }
+            .page-header h1 {
+                font-size: 1.65rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar" aria-label="Hauptnavigation">
+            <a href="index.html" class="logo" aria-label="Startseite Raphael Baur">
+                <img src="images-in-general/logo.png" alt="RB Logo">
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Start</a></li>
+                <li><a href="astro.html">Astro</a></li>
+                <li><a href="projekte.html" class="active">Projekte</a></li>
+                <li><a href="ueber-mich.html">Über mich</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="page-header">
+            <h1>Projekte</h1>
+            <p>Übersicht weiterer Projekte, Software-Tools, Bauvorhaben und Experimente.</p>
+        </div>
+
+        <section class="projects-grid" aria-label="Dokumentierte Projekte">
+            <article class="project-card">
+                <div>
+                    <span class="project-status project-status--active">Neuaufbau</span>
+                    <h2>Eigenbau-CNC</h2>
+                    <p>Umbau und Neuaufbau auf Basis der PROVerXL 4030 V2 mit 1,5-kW-Spindel, Aluprofilen, doppelten Linearführungen, mitfahrenden Spindelstützen und eigenem Saugschuh.</p>
+                </div>
+                <div class="card-actions">
+                    <a href="projekt-cnc.html" class="btn">Zum Projekt →</a>
+                </div>
+            </article>
+
+            <article class="project-card">
+                <div>
+                    <span class="project-status project-status--active">Denkanstoß</span>
+                    <h2>Heizstab &amp; Überschuss-Warmwasser</h2>
+                    <p>4,5-kW-Heizstab am Warmwasserspeicher phasenweise über Shelly-Automatisierung bei PV-Überschuss nutzen – Ölheizung im Sommer aus.</p>
+                </div>
+                <div class="card-actions">
+                    <a href="projekt-heizstab.html" class="btn">Zum Projekt →</a>
+                </div>
+            </article>
+
+            <article class="project-card">
+                <div>
+                    <span class="project-status">In Arbeit</span>
+                    <h2>Entstehung der eigenen Webseite</h2>
+                    <p>Von der früheren WordPress-Seite zu einer kostenlosen, KI-gestützt programmierten HTML-Website ohne Tracking-Plugins – inklusive Planung, Repository-Struktur und bisherigem Verlauf.</p>
+                </div>
+                <div class="card-actions">
+                    <a href="projekt-webseite.html" class="btn">Zum Projekt →</a>
+                </div>
+            </article>
+
+            <article class="project-card">
+                <div>
+                    <span class="project-status project-status--active">Langzeittest &gt; 3 J.</span>
+                    <h2>Hubsäule für die Sternwarte</h2>
+                    <p>Gebrauchte LINAK-TV-Hubsäule (&gt; 130 kg) auf Schraubfundamenten – mit CNC-Adaptern, Tuya-Fernsteuerung und Ersatz für das Berlebach-Stativ.</p>
+                </div>
+                <div class="card-actions">
+                    <a href="astro-hubsaeule.html" class="btn">Zur Hubsäule →</a>
+                </div>
+            </article>
+
+            <article class="project-card">
+                <div>
+                    <span class="project-status project-status--active">Aktiv</span>
+                    <h2>Allsky-Kamera &amp; Sensorstation</h2>
+                    <p>Kontinuierliche Himmelsüberwachung mit Live-Ansicht und Sensordaten – direkt verlinkt in den Astro-Bereich der Seite.</p>
+                </div>
+                <div class="card-actions">
+                    <a href="allsky.html" class="btn">Allsky-Projekt →</a>
+                    <a href="allsky-live.html" class="btn btn--subtle">Livebild</a>
+                    <a href="allsky-sensoren.html" class="btn btn--subtle">Sensoren</a>
+                </div>
+            </article>
+
+            <article class="project-card">
+                <div>
+                    <span class="project-status project-status--active">Release v1.0.0</span>
+                    <h2>RB FITS Inspector</h2>
+                    <p>KI-gestütztes Desktop-Werkzeug zur Qualitätskontrolle von FITS-Rohbildern (HFR, Rundheit, Wolken, Halo, Strichspuren) – inklusive Windows-EXE-ZIP und Python-Quellcode.</p>
+                </div>
+                <div class="card-actions">
+                    <a href="astro-programm.html" class="btn">Zum Programm →</a>
+                </div>
+            </article>
+
+            <article class="project-card">
+                <div>
+                    <span class="project-status project-status--active">Projekt</span>
+                    <h2>Sternwarte</h2>
+                    <p>Aufbau, Technik und Details zur eigenen Sternwarte – direkt verknüpft mit dem Astro-Bereich und dem Setup.</p>
+                </div>
+                <div class="card-actions">
+                    <a href="sternwarte.html" class="btn">Zur Sternwarte →</a>
+                    <a href="ausruestung.html" class="btn btn--subtle">Ausrüstung</a>
+                </div>
+            </article>
+        </section>
+
+        <section class="placeholder-card">
+            <p>Weitere Dokumentationen aus Werkstatt, 3D-Druck und Elektronik folgen nach und nach. Eine Gesamtübersicht zum Nachthimmel findest du unter <a href="astro.html">Astro</a>.</p>
+        </section>
+    </main>
+</body>
+</html>
