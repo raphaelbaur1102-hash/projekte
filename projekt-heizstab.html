@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heizstab &amp; Überschuss-Warmwasser – Raphael Baur</title>
+    <link rel="icon" type="image/png" href="images-in-general/favicon.png">
+    <style>
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            min-height: 100vh;
+            background-color: #0b0c10;
+            color: #ffffff;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.65;
+        }
+
+        /* --- Navigation --- */
+        header {
+            position: sticky;
+            top: 0;
+            width: 100%;
+            background: rgba(11, 12, 16, 0.85);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 1000;
+        }
+        .navbar {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+        .logo img {
+            height: 36px;
+            width: auto;
+            display: block;
+            border-radius: 4px;
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        .nav-links a {
+            color: #d1d5db;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: color 0.3s ease;
+        }
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #ffffff;
+        }
+
+        /* --- Seiteninhalt --- */
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+        .breadcrumb {
+            font-size: 0.9rem;
+            color: #9ca3af;
+            margin-bottom: 0.75rem;
+        }
+        .breadcrumb a {
+            color: #67e8f9;
+            text-decoration: none;
+        }
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+        .page-header {
+            margin-bottom: 2.5rem;
+        }
+        .page-header h1 {
+            font-size: 2.3rem;
+            letter-spacing: 0.8px;
+            margin-bottom: 0.75rem;
+        }
+        .page-header p {
+            color: #cbd5e1;
+            max-width: 74ch;
+            font-size: 1.05rem;
+        }
+
+        .warning-box {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(248, 113, 113, 0.45);
+            border-left: 4px solid #f87171;
+            border-radius: 12px;
+            padding: 1.35rem 1.55rem;
+            margin-bottom: 2rem;
+            color: #fecaca;
+        }
+        .warning-box strong {
+            color: #ffffff;
+        }
+        .warning-box p {
+            margin-bottom: 0.65rem;
+            font-size: 0.97rem;
+        }
+        .warning-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        .panel {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 1.75rem;
+            margin-bottom: 2rem;
+        }
+        .panel h2 {
+            font-size: 1.5rem;
+            margin-bottom: 0.85rem;
+            letter-spacing: 0.3px;
+        }
+        .panel h3 {
+            font-size: 1.12rem;
+            margin: 1.1rem 0 0.45rem;
+            color: #67e8f9;
+        }
+        .panel p {
+            color: #d1d5db;
+            margin-bottom: 0.95rem;
+        }
+        .panel p:last-child {
+            margin-bottom: 0;
+        }
+
+        .specs {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+        .specs li {
+            background: rgba(255, 255, 255, 0.025);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            padding: 0.85rem 1rem;
+            color: #e2e8f0;
+            font-size: 0.95rem;
+        }
+        .specs strong {
+            display: block;
+            color: #67e8f9;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.2rem;
+        }
+
+        .bullet-list {
+            list-style: none;
+            display: grid;
+            gap: 0.55rem;
+            margin-top: 0.6rem;
+            color: #d1d5db;
+        }
+        .bullet-list li::before {
+            content: "• ";
+            color: #67e8f9;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.15rem;
+            margin-top: 1rem;
+        }
+        .gallery figure {
+            margin: 0;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 10px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        .gallery img {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+            display: block;
+            cursor: zoom-in;
+            background: #11131a;
+            transition: opacity 0.2s ease;
+        }
+        .gallery img:hover {
+            opacity: 0.9;
+        }
+        .gallery figcaption {
+            padding: 0.65rem 0.85rem;
+            font-size: 0.88rem;
+            color: #9ca3af;
+        }
+
+        .callout {
+            background: rgba(103, 232, 249, 0.06);
+            border: 1px solid rgba(103, 232, 249, 0.25);
+            border-radius: 12px;
+            padding: 1.4rem 1.6rem;
+            color: #e2e8f0;
+        }
+
+        /* --- Lightbox --- */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 6, 9, 0.92);
+            backdrop-filter: blur(6px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            z-index: 2000;
+        }
+        .lightbox.is-open {
+            display: flex;
+        }
+        .lightbox-img {
+            max-width: 96vw;
+            max-height: 90vh;
+            width: auto;
+            height: auto;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            cursor: zoom-out;
+        }
+        .lightbox-close {
+            position: fixed;
+            top: 1.25rem;
+            right: 1.5rem;
+            width: 44px;
+            height: 44px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            background: rgba(15, 18, 25, 0.85);
+            color: #ffffff;
+            font-size: 1.6rem;
+            line-height: 1;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .lightbox-close:hover {
+            border-color: #67e8f9;
+            color: #67e8f9;
+        }
+
+        @media (max-width: 600px) {
+            .navbar { padding: 1rem; }
+            .logo img { height: 30px; }
+            .nav-links { gap: 1rem; }
+            .nav-links a { font-size: 0.9rem; }
+            .container { padding: 2.5rem 1.25rem; }
+            .page-header h1 { font-size: 1.85rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar" aria-label="Hauptnavigation">
+            <a href="index.html" class="logo" aria-label="Startseite Raphael Baur">
+                <img src="images-in-general/logo.png" alt="RB Logo">
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Start</a></li>
+                <li><a href="astro.html">Astro</a></li>
+                <li><a href="projekte.html" class="active">Projekte</a></li>
+                <li><a href="ueber-mich.html">Über mich</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="breadcrumb">
+            <a href="projekte.html">Projekte</a> / Heizstab &amp; Überschuss-Warmwasser
+        </div>
+
+        <div class="page-header">
+            <h1>Warmwasser per Heizstab &amp; PV-Überschuss</h1>
+            <p>Als Denkanstoß gedacht: Wie ein phasenweise schaltbarer Heizstab am Warmwasserspeicher im Sommer Solarüberschuss nutzt, sodass die Ölheizung komplett ausbleiben kann.</p>
+        </div>
+
+        <aside class="warning-box" aria-label="Wichtiger Sicherheitshinweis">
+            <p><strong>Wichtiger Hinweis (Sicherheit &amp; Rechtliches):</strong> Arbeiten an 230-/400-V-Anlagen, Verteilerschränken, CEE-/CEE-Steckverbindungen (umgangssprachlich oft „Cekon“) und Festanschlüssen sind lebensgefährlich und dürfen ausschließlich von einer zugelassenen Elektrofachkraft ausgeführt, geprüft und abgenommen werden. Nicht auf eigene Faust im Verteiler „rumwerkeln“.</p>
+            <p>Diese Seite dient ausschließlich als unverbindlicher Denkanstoß und Erfahrungsbericht. Ich übernehme keinerlei Haftung oder Gewähr für Nachbauten, Auslegungen, Schaltpläne, Automatisierungen oder Schäden an Personen, Gebäuden oder Geräten.</p>
+        </aside>
+
+        <section class="panel" aria-label="Eckdaten">
+            <h2>Kurzüberblick</h2>
+            <ul class="specs">
+                <li><strong>Warmwasserspeicher</strong>Kombiniert (Ölheizung + Heizstab)</li>
+                <li><strong>Heizstab-Leistung</strong>4.500 W gesamt (phasenweise schaltbar)</li>
+                <li><strong>Stufen-Idee</strong>1 Phase / 2 Phasen (ca. 3.000 W) / 3 Phasen</li>
+                <li><strong>PV-Basis</strong>Dezentrales Setup (13 Module, 12 kWh Speicher)</li>
+            </ul>
+        </section>
+
+        <section class="panel" aria-label="Ausgangslage">
+            <h2>Ausgangslage: Wenn der Speicher im Sommer zu schnell voll ist</h2>
+            <p>Unser Warmwasserspeicher (XtraCell) läuft im Verbund mit der Ölheizung und zusätzlich über einen Heizstab. Parallel betreiben wir ein dezentrales Balkonkraftwerk-Konzept an drei Stellen – Garage (4 Module), Terrasse (5 Module) und Hausdach (4 Module) – dazu kommt ein eigenes Projekt.</p>
+            <p>Im Sommer sind die 12 kWh Speicherkapazität oft zügig gefüllt. Statt den Überschuss ungenutzt liegen zu lassen, kam die Idee auf, den Heizstab gezielt bei PV-Überschuss zuzuschalten. Der größte Gewinn im Alltag: Die Ölheizung kann im Sommer komplett ausgeschaltet bleiben.</p>
+        </section>
+
+        <section class="panel" aria-label="Technisches Konzept">
+            <h2>Konzept: Phasenweise schaltbarer Heizstab &amp; Unterverteilung</h2>
+            <p>Entscheidend ist, dass der Heizstab intern phasenweise ausgelegt ist und eine eigene Temperaturregelung mitbringt. Erreicht das Wasser die Zieltemperatur, schaltet die interne Regelung automatisch ab – die Steuerung übernimmt nur die Freigabe in Stufen.</p>
+            <ul class="bullet-list">
+                <li><strong>Bestehende Zuleitung / CEE-Anschluss:</strong> Der Heizstab ist über eine CEE-/„Cekon“-Verbindung angebunden und wurde über einen kleinen Zwischen-/Unterverteiler in das Schaltkonzept integriert.</li>
+                <li><strong>Automatisierung in der Shelly-App:</strong> Ein kleines Programm/Skript in der Shelly-Umgebung wertet Überschuss aus und schaltet die Phasen stufenweise zu – statt sofort die vollen 4.500 W zu ziehen.</li>
+                <li><strong>Praxiseffekt:</strong> Bei wenig Überschuss reicht eine Phase, bei mehr Reserve lassen sich zwei Phasen (rund 3.000 W) oder bei Bedarf alle drei Phasen nutzen.</li>
+            </ul>
+        </section>
+
+        <section class="panel" aria-label="Anschlussprinzip Shelly">
+            <h2>Zum Anschluss des Shelly (nur als Prinzip – kein DIY-Leitfaden)</h2>
+            <p>In meinem Aufbau sitzt ein 3-phasiger Shelly (Shelly Pro 3EM / 3-Phasen-Konzept) im Unterverteiler. Grob gesagt trennt man gedanklich zwei Aufgaben: <strong>Messen</strong> (Spannungsbezug L1/L2/L3 sowie N und Stromwandler an den jeweiligen Leitern) und <strong>Schalten</strong> der Heizphasen.</p>
+            <p>Wichtig für die Fachkraft bei der Planung: Nicht jede Schaltvariante gehört direkt über interne Kontakte, und bei Dauerlast durch Heizstäbe (4,5 kW ohmsch) müssen Leitungsschutz, Selektivität, FI/RCD, Neutralleiter-Belastung sowie gegebenenfalls Koppelrelais/Lastschütze fachgerecht ausgelegt und im Protokoll abgenommen werden. Den genauen Klemmenplan des Geräts (siehe Foto) und die örtlichen Netzvorgaben prüft immer der Elektriker vor Ort.</p>
+        </section>
+
+        <section class="panel" aria-label="Bilder">
+            <h2>Aufbau &amp; Details</h2>
+            <p>Klick auf ein Bild öffnet die Vollansicht.</p>
+            <div class="gallery">
+                <figure>
+                    <img src="heizstab/heizstab-warmwasserspeicher-hersteller.jpg" alt="Warmwasserspeicher XtraCell mit Thermometer">
+                    <figcaption>Warmwasserspeicher (XtraCell)</figcaption>
+                </figure>
+                <figure>
+                    <img src="heizstab/heizstab-modellbezeichnung.jpg" alt="Typenschild und Modellbezeichnung am Heizstab">
+                    <figcaption>Modellbezeichnung &amp; Daten am Heizstab</figcaption>
+                </figure>
+                <figure>
+                    <img src="heizstab/heizstab-cekon.jpg" alt="CEE-Steckverbindung (Cekon) für den Heizstab">
+                    <figcaption>CEE-/„Cekon“-Anschluss</figcaption>
+                </figure>
+                <figure>
+                    <img src="heizstab/heizstab-shelly-verteilerschrank-geschlossen.jpg" alt="Geschlossener Unterverteiler mit Shelly">
+                    <figcaption>Unterverteiler (geschlossen)</figcaption>
+                </figure>
+                <figure>
+                    <img src="heizstab/heizstab-shelly-verteilerschrank.jpg" alt="Geöffneter Unterverteiler mit Verdrahtung und Shelly">
+                    <figcaption>Unterverteiler (Innenansicht)</figcaption>
+                </figure>
+                <figure>
+                    <img src="heizstab/heizstab-shelly3pro.jpg" alt="Anschlussschema des Shelly">
+                    <figcaption>Anschlussschema (Shelly)</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section class="callout" aria-label="Fazit">
+            <p><strong>Fazit als Denkanstoß:</strong> Wer schon einen phasenweise nutzbaren Heizstab und PV-Überschuss hat, kann mit überschaubarem Aufwand im Sommer auf die Ölheizung verzichten – vorausgesetzt, die Elektrik ist sauber geplant und von einem Fachbetrieb abgenommen.</p>
+        </section>
+    </main>
+
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Vergrößerte Ansicht">
+        <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Schließen">&times;</button>
+        <img class="lightbox-img" id="lightboxImg" src="" alt="">
+    </div>
+
+    <script>
+        (function () {
+            const images = document.querySelectorAll(".gallery img");
+            const lightbox = document.getElementById("lightbox");
+            const lightboxImg = document.getElementById("lightboxImg");
+            const closeBtn = document.getElementById("lightboxClose");
+            if (!images.length || !lightbox || !lightboxImg || !closeBtn) return;
+
+            function openLightbox(img) {
+                lightboxImg.src = img.currentSrc || img.src;
+                lightboxImg.alt = img.alt;
+                lightbox.classList.add("is-open");
+                document.body.style.overflow = "hidden";
+            }
+            function closeLightbox() {
+                lightbox.classList.remove("is-open");
+                document.body.style.overflow = "";
+                lightboxImg.src = "";
+            }
+            images.forEach((img) => img.addEventListener("click", () => openLightbox(img)));
+            closeBtn.addEventListener("click", closeLightbox);
+            lightbox.addEventListener("click", (e) => {
+                if (e.target === lightbox || e.target === lightboxImg) closeLightbox();
+            });
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "Escape" && lightbox.classList.contains("is-open")) closeLightbox();
+            });
+        })();
+    </script>
+</body>
+</html>
