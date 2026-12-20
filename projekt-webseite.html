@@ -305,12 +305,17 @@
             <div class="structure-box">projekte/
 ├── allsky/              (Dateien rund um die Allsky-Kamera &amp; Sensoren)
 ├── astrofotos/          (Galerie-Bilder für astrofotos.html)
+├── cnc/                 (Bilder &amp; CAD-Ansichten für projekt-cnc.html)
 ├── fits-inspector/      (fits_inspector.py, README, Notices, Screenshot)
+├── hubsaeule/           (Bilder für astro-hubsaeule.html)
 ├── images-in-general/   (Logo, Favicon, ueber-mich.jpg)
+├── sternwarte/          (Bilder für sternwarte.html)
 ├── CNAME                (Anbindung der eigenen Domain)
-├── index.html           (Startseite)
+├── NGC1499.jpg          (Hintergrundbild der Startseite)
+├── index.html           (Startseite mit Hero-Bild &amp; Direktlinks)
 ├── astro.html           (Übersicht Astro-Bereich)
 ├── astrofotos.html      (Astrofotografie-Galerie)
+├── astro-hubsaeule.html (Dokumentation der Hubsäule)
 ├── astro-programm.html  (Vorstellung &amp; Downloads RB FITS Inspector)
 ├── allsky.html          (Allsky-Übersicht)
 ├── allsky-live.html     (Allsky-Liveansicht)
@@ -318,6 +323,7 @@
 ├── ausruestung.html     (Teleskop &amp; Setup)
 ├── sternwarte.html      (Infos zur Sternwarte)
 ├── projekte.html        (Projektübersicht)
+├── projekt-cnc.html     (Dokumentation Eigenbau-CNC)
 ├── projekt-webseite.html(Diese Projektdokumentation)
 └── ueber-mich.html      (Persönliche Vorstellung)</div>
         </section>
@@ -326,16 +332,18 @@
             <h2>Was wir wie bisher umgesetzt haben</h2>
             <ol class="steps">
                 <li><strong>Grundgerüst &amp; Domain-Anbindung:</strong> Das GitHub-Repository <code>raphaelbaur1102-hash/projekte</code> wurde eingerichtet, per <code>CNAME</code> mit der eigenen Domain verknüpft und mit einem einheitlichen Dark-Mode-Layout sowie Navigation ausgestattet.</li>
-                <li><strong>Astro-Bereich &amp; Allsky-Seiten:</strong> Aufbau von <code>astro.html</code>, <code>astrofotos.html</code>, <code>sternwarte.html</code>, <code>ausruestung.html</code> sowie den Allsky-Seiten. Auf <code>allsky-sensoren.html</code> wurde der Humidity-Graph gezielt deaktiviert und die Darstellung bereinigt.</li>
-                <li><strong>RB FITS Inspector paketiert &amp; veröffentlicht:</strong> Das eigene Python-Tool wurde umbenannt, mit einem eigenen Icon (<code>favicon.ico</code> aus dem Favicon per Build-BAT) ausgestattet und als ca. 134 MB großes ZIP-Paket (inkl. <code>README-RELEASE.txt</code> und <code>THIRD-PARTY-NOTICES.txt</code>) über <strong>GitHub Releases</strong> (<code>v1.0.0</code>) veröffentlicht – statt das Repository direkt zu belasten.</li>
-                <li><strong>Programm-Seite mit Lightbox (<code>astro-programm.html</code>):</strong> Die Seite stellt Motivation, KI-gestützte Entstehung, Workflow und Bewertungsmetriken vor, verlinkt direkt auf den Quellcode im Ordner <code>fits-inspector/</code> sowie auf das GitHub-Release-Asset und bietet eine Klick-Lightbox für den Screenshot der Oberfläche.</li>
-                <li><strong>Über-mich-Seite (<code>ueber-mich.html</code>):</strong> Persönliche Vorstellung mit Setup-Foto (inkl. Lightbox), Steckbrief, Interessen (Technik, Maker-Welt, Sport, Reisen) und direkter Kontaktmöglichkeit per E-Mail.</li>
+                <li><strong>Startseite (<code>index.html</code>):</strong> Vollflächiges Hintergrundbild (<code>NGC1499.jpg</code>) ohne abdunkelnden Verlaufsschleier, damit die Aufnahme genauso klar wirkt wie in der Galerie – ergänzt um Hauptbuttons (Astro, Projekte) und dezente Direktlinks zu Livecam und Sensordaten.</li>
+                <li><strong>Astro-Bereich, Sternwarte &amp; Allsky-Seiten:</strong> Aufbau von <code>astro.html</code>, <code>astrofotos.html</code>, <code>sternwarte.html</code>, <code>astro-hubsaeule.html</code>, <code>ausruestung.html</code> sowie den Allsky-Seiten. Auf <code>allsky-sensoren.html</code> wurde der Humidity-Graph gezielt deaktiviert und das Datums-Dropdown per <code>color-scheme: dark</code> sauber an den Dark Mode angepasst.</li>
+                <li><strong>Eigenbau-CNC (<code>projekt-cnc.html</code>):</strong> Vollständige Projektdokumentation von der PROVerXL 4030 V2 über das 1313-Upgrade bis zum massiven Neuaufbau mit 1,5-kW-Spindel, doppelten Linearführungen, mitfahrenden Spindelstützen, Candle-Erklärung und 17 Bildern in einer Klick-Lightbox.</li>
+                <li><strong>RB FITS Inspector paketiert &amp; veröffentlicht:</strong> Das eigene Python-Tool wurde umbenannt, mit einem eigenen Icon (<code>favicon.ico</code> aus dem Favicon per Build-BAT) ausgestattet und als ca. 134 MB großes ZIP-Paket über <strong>GitHub Releases</strong> (<code>v1.0.0</code>) veröffentlicht – samt eigener Vorstellungsseite (<code>astro-programm.html</code>) mit Screenshot-Lightbox.</li>
+                <li><strong>Projektübersicht &amp; Über-mich-Seite:</strong> <code>projekte.html</code> bündelt alle bisherigen Projekte einheitlich ohne Vorschaubilder mit Status-Badges. <code>ueber-mich.html</code> bietet eine persönliche Vorstellung mit Setup-Foto (inkl. Lightbox), Steckbrief und direkter Kontaktmöglichkeit.</li>
             </ol>
         </section>
 
         <section class="callout" aria-label="Ausblick">
-            <p><strong>Noch nicht abgeschlossen:</strong> Diese Website wächst nach und nach weiter. Da ich früher nicht an so eine eigene Seite gedacht habe, müssen viele ältere Projekte erst noch zusammengetragen, fotografiert und dokumentiert werden. Es kommen also laufend neue Inhalte, Verbesserungen und weitere Projektseiten dazu.</p>
+            <p><strong>Noch nicht abgeschlossen:</strong> Diese Website wächst nach und nach weiter. Da ich früher nicht an so eine eigene Seite gedacht habe, müssen viele ältere Projekte erst noch zusammengetragen, fotografiert und dokumentiert werden – als Nächstes etwa der selbst konstruierte Saugschuh für die CNC. Es kommen also laufend neue Inhalte, Verbesserungen und weitere Projektseiten dazu.</p>
         </section>
     </main>
 </body>
 </html>
+```[cite: 1, 16]
