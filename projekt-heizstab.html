@@ -128,11 +128,6 @@
             margin-bottom: 0.85rem;
             letter-spacing: 0.3px;
         }
-        .panel h3 {
-            font-size: 1.12rem;
-            margin: 1.1rem 0 0.45rem;
-            color: #67e8f9;
-        }
         .panel p {
             color: #d1d5db;
             margin-bottom: 0.95rem;
@@ -180,11 +175,11 @@
         /* --- Eingebettete Bild-Text-Blöcke --- */
         .media-row {
             display: grid;
-            grid-template-columns: minmax(220px, 320px) 1fr;
-            gap: 1.5rem;
+            grid-template-columns: minmax(220px, 300px) 1fr;
+            gap: 1.4rem;
             align-items: center;
-            margin-top: 1.25rem;
-            padding-top: 1.25rem;
+            margin-top: 1.2rem;
+            padding-top: 1.2rem;
             border-top: 1px solid rgba(255, 255, 255, 0.08);
         }
         .media-row figure {
@@ -211,8 +206,9 @@
             font-size: 0.84rem;
             color: #9ca3af;
         }
-        .media-text h3 {
-            margin-top: 0;
+        .media-note {
+            color: #cbd5e1;
+            font-size: 0.96rem;
         }
 
         .callout {
@@ -272,7 +268,7 @@
         @media (max-width: 720px) {
             .media-row {
                 grid-template-columns: 1fr;
-                gap: 1rem;
+                gap: 0.9rem;
             }
         }
         @media (max-width: 600px) {
@@ -327,28 +323,24 @@
 
         <section class="panel" aria-label="Ausgangslage">
             <h2>Ausgangslage: Wenn der Speicher im Sommer zu schnell voll ist</h2>
-            <p>Unser Warmwasserspeicher (XtraCell) läuft im Verbund mit der Ölheizung und zusätzlich über einen Heizstab. Parallel betreiben wir ein dezentrales Balkonkraftwerk-Konzept an drei Stellen – Garage (4 Module), Terrasse (5 Module) und Hausdach (4 Module) – dazu kommt ein eigenes Projekt.</p>
-            <p>Im Sommer sind die 12 kWh Speicherkapazität oft zügig gefüllt. Statt den Überschuss ungenutzt liegen zu lassen, kam die Idee auf, den Heizstab gezielt bei PV-Überschuss zuzuschalten. Der größte Gewinn im Alltag: Die Ölheizung kann im Sommer komplett ausgeschaltet bleiben.</p>
+            <p>Unser Warmwasserspeicher läuft im Verbund mit der Ölheizung und zusätzlich über einen Heizstab. Parallel betreiben wir ein dezentrales Balkonkraftwerk an drei Stellen – Garage (4 Module), Terrasse (5 Module) und Hausdach (4 Module) – dazu folgt ein eigenes Projekt.</p>
+            <p>Im Sommer sind die 12 kWh Speicherkapazität oft zügig gefüllt. Statt den Überschuss ungenutzt liegen zu lassen, schaltet das Setup den Heizstab bei PV-Überschuss zu – die Ölheizung kann im Sommer komplett ausbleiben.</p>
 
             <div class="media-row">
                 <figure>
                     <img class="js-lightbox" src="heizstab/heizstab-warmwasserspeicher-hersteller.jpg" alt="Warmwasserspeicher XtraCell mit Thermometer">
                     <figcaption>Warmwasserspeicher (XtraCell)</figcaption>
                 </figure>
-                <div class="media-text">
-                    <h3>Was man hier sieht</h3>
-                    <p>Den bestehenden Warmwasserspeicher der Marke <strong>XtraCell</strong> mit analoger Temperaturanzeige. Er wird im Winter über die Ölheizung versorgt und im Sommer per Heizstab nachgeladen.</p>
-                </div>
+                <p class="media-note">Kombinierter Speicher mit analoger Temperaturanzeige; im Sommer übernimmt der Heizstab die Warmwasserbereitung.</p>
             </div>
         </section>
 
         <section class="panel" aria-label="Technisches Konzept">
             <h2>Konzept: Phasenweise schaltbarer Heizstab &amp; Unterverteilung</h2>
-            <p>Entscheidend ist, dass der Heizstab intern phasenweise ausgelegt ist und eine eigene Temperaturregelung mitbringt. Erreicht das Wasser die Zieltemperatur, schaltet die interne Regelung automatisch ab – die Steuerung übernimmt nur die Freigabe in Stufen.</p>
+            <p>Der Heizstab ist intern phasenweise ausgelegt und besitzt eine eigene Temperaturregelung, die bei Erreichen der Zieltemperatur abschaltet. Die Automatisierung in der Shelly-App gibt die Stufen nur je nach Überschuss frei.</p>
             <ul class="bullet-list">
-                <li><strong>Bestehende Zuleitung / CEE-Anschluss:</strong> Der Heizstab ist über eine CEE-/„Cekon“-Verbindung angebunden und wurde über einen kleinen Zwischen-/Unterverteiler in das Schaltkonzept integriert.</li>
-                <li><strong>Automatisierung in der Shelly-App:</strong> Ein kleines Programm/Skript in der Shelly-Umgebung wertet Überschuss aus und schaltet die Phasen stufenweise zu – statt sofort die vollen 4.500 W zu ziehen.</li>
-                <li><strong>Praxiseffekt:</strong> Bei wenig Überschuss reicht eine Phase, bei mehr Reserve lassen sich zwei Phasen (~3.000 W) oder bei Bedarf alle drei Phasen nutzen.</li>
+                <li><strong>1 Phase / 2 Phasen (~3.000 W) / 3 Phasen:</strong> Statt sofort 4.500 W zu ziehen, lässt sich die Last an den verfügbaren Überschuss anpassen.</li>
+                <li><strong>Unterverteilung:</strong> Die bestehende Zuleitung wurde über einen kleinen Zwischenverteiler in das Schaltkonzept eingebunden.</li>
             </ul>
 
             <div class="media-row">
@@ -356,10 +348,7 @@
                     <img class="js-lightbox" src="heizstab/heizstab-modellbezeichnung.jpg" alt="Typenschild und Modellbezeichnung am Heizstab">
                     <figcaption>Typenschild am Heizstab</figcaption>
                 </figure>
-                <div class="media-text">
-                    <h3>Was man hier sieht</h3>
-                    <p>Die <strong>Modellbezeichnung und technischen Daten</strong> direkt am Heizstab-Flansch. Darüber lässt sich prüfen, für welche Leistung und welche Art der Ansteuerung (phasenweise) das Heizelement ausgelegt ist.</p>
-                </div>
+                <p class="media-note">Nenndaten und Modellbezeichnung am Flansch zur Prüfung der Leistungs- und Schaltbarkeit.</p>
             </div>
 
             <div class="media-row">
@@ -367,27 +356,21 @@
                     <img class="js-lightbox" src="heizstab/heizstab-cekon.jpg" alt="CEE-Steckverbindung (Cekon) für den Heizstab">
                     <figcaption>CEE-/„Cekon“-Anschluss</figcaption>
                 </figure>
-                <div class="media-text">
-                    <h3>Was man hier sieht</h3>
-                    <p>Die bestehende <strong>CEE-Steckverbindung („Cekon“)</strong>, über die der Heizstab versorgt wird. Genau dieser Abschnitt wurde über den vorgeschalteten Unterverteiler gezielt schaltbar gemacht.</p>
-                </div>
+                <p class="media-note">Bestehende CEE-Zuleitung, über die der Heizstab an den vorgeschalteten Verteiler angebunden ist.</p>
             </div>
         </section>
 
         <section class="panel" aria-label="Anschlussprinzip Shelly">
             <h2>Zum Anschluss des Shelly (nur als Prinzip – kein DIY-Leitfaden)</h2>
-            <p>In meinem Aufbau sitzt ein 3-phasiger Shelly (Shelly Pro 3EM / 3-Phasen-Konzept) im Unterverteiler. Grob gesagt trennt man gedanklich zwei Aufgaben: <strong>Messen</strong> (Spannungsbezug L1/L2/L3 sowie N und Stromwandler an den jeweiligen Leitern) und <strong>Schalten</strong> der Heizphasen.</p>
-            <p>Wichtig für die Fachkraft bei der Planung: Nicht jede Schaltvariante gehört direkt über interne Kontakte, und bei Dauerlast durch Heizstäbe (4,5 kW ohmsch) müssen Leitungsschutz, Selektivität, FI/RCD, Neutralleiter-Belastung sowie gegebenenfalls Koppelrelais/Lastschütze fachgerecht ausgelegt und im Protokoll abgenommen werden. Den genauen Klemmenplan des Geräts (siehe Foto) und die örtlichen Netzvorgaben prüft immer der Elektriker vor Ort.</p>
+            <p>Im Unterverteiler sitzt ein 3-phasiger Shelly (Shelly Pro 3EM / 3-Phasen-Konzept). Gedanklich trennt man <strong>Messen</strong> (Spannungsbezug L1–L3, N und Stromwandler) und <strong>Schalten</strong> der Heizphasen.</p>
+            <p>Bei 4,5 kW ohmscher Dauerlast müssen Leitungsschutz, FI/RCD, Neutralleiter-Belastung sowie gegebenenfalls Koppelrelais oder Lastschütze immer von einer Elektrofachkraft ausgelegt und abgenommen werden.</p>
 
             <div class="media-row">
                 <figure>
                     <img class="js-lightbox" src="heizstab/heizstab-shelly-verteilerschrank-geschlossen.jpg" alt="Geschlossener Unterverteiler mit Shelly">
                     <figcaption>Unterverteiler (geschlossen)</figcaption>
                 </figure>
-                <div class="media-text">
-                    <h3>Was man hier sieht</h3>
-                    <p>Den montierten <strong>Zwischen-/Unterverteiler im geschlossenen Zustand</strong> – sauber berührungsgeschützt als kompakter Verteilerkasten neben der Zuleitung.</p>
-                </div>
+                <p class="media-note">Kompakter Zwischenverteiler im geschlossenen, berührungsgeschützten Zustand.</p>
             </div>
 
             <div class="media-row">
@@ -395,10 +378,7 @@
                     <img class="js-lightbox" src="heizstab/heizstab-shelly-verteilerschrank.jpg" alt="Geöffneter Unterverteiler mit Verdrahtung und Shelly">
                     <figcaption>Unterverteiler (Innenansicht)</figcaption>
                 </figure>
-                <div class="media-text">
-                    <h3>Was man hier sieht</h3>
-                    <p>Die <strong>Innenansicht des Verteilers</strong> mit dem auf der Hutschiene montierten Shelly sowie der Zu- und Abgangsverdrahtung für die einzelnen Phasen.</p>
-                </div>
+                <p class="media-note">Hutschienen-Aufbau mit Shelly sowie Zu- und Abgangsverdrahtung.</p>
             </div>
 
             <div class="media-row">
@@ -406,15 +386,12 @@
                     <img class="js-lightbox" src="heizstab/heizstab-shelly3pro.jpg" alt="Anschlussschema des Shelly">
                     <figcaption>Anschlussschema (Shelly)</figcaption>
                 </figure>
-                <div class="media-text">
-                    <h3>Was man hier sieht</h3>
-                    <p>Das seitlich auf dem Gerät aufgedruckte <strong>Anschlussschema</strong>. Es dient der Elektrofachkraft als direkte Übersicht für Klemmenbelegung, Phasen und Neutralleiter.</p>
-                </div>
+                <p class="media-note">Gerätedruck als Referenz für die Fachkraft zu Klemmen, Phasen und Neutralleiter.</p>
             </div>
         </section>
 
         <section class="callout" aria-label="Fazit">
-            <p><strong>Fazit als Denkanstoß:</strong> Wer schon einen phasenweise nutzbaren Heizstab und PV-Überschuss hat, kann mit überschaubarem Aufwand im Sommer auf die Ölheizung verzichten – vorausgesetzt, die Elektrik ist sauber geplant und von einem Fachbetrieb abgenommen.</p>
+            <p><strong>Fazit:</strong> Ein phasenweise nutzbarer Heizstab macht PV-Überschuss im Sommer unkompliziert für Warmwasser nutzbar – sauber geplant und abgenommen durch einen Fachbetrieb.</p>
         </section>
     </main>
 
@@ -454,4 +431,4 @@
     </script>
 </body>
 </html>
-```[cite: 7, 8]
+```[cite: 6, 7]
