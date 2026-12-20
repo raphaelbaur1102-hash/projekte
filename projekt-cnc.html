@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eigenbau-CNC – Raphael Baur</title>
+    <link rel="icon" type="image/png" href="images-in-general/favicon.png">
+    <style>
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            min-height: 100vh;
+            background-color: #0b0c10;
+            color: #ffffff;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.65;
+        }
+
+        /* --- Navigation --- */
+        header {
+            position: sticky;
+            top: 0;
+            width: 100%;
+            background: rgba(11, 12, 16, 0.85);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 1000;
+        }
+        .navbar {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+        .logo img {
+            height: 36px;
+            width: auto;
+            display: block;
+            border-radius: 4px;
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        .nav-links a {
+            color: #d1d5db;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: color 0.3s ease;
+        }
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #ffffff;
+        }
+
+        /* --- Seiteninhalt --- */
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+        .breadcrumb {
+            font-size: 0.9rem;
+            color: #9ca3af;
+            margin-bottom: 0.75rem;
+        }
+        .breadcrumb a {
+            color: #67e8f9;
+            text-decoration: none;
+        }
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+        .page-header {
+            margin-bottom: 2.5rem;
+        }
+        .page-header h1 {
+            font-size: 2.3rem;
+            letter-spacing: 0.8px;
+            margin-bottom: 0.75rem;
+        }
+        .page-header p {
+            color: #cbd5e1;
+            max-width: 74ch;
+            font-size: 1.05rem;
+        }
+
+        .panel {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 1.75rem;
+            margin-bottom: 2rem;
+        }
+        .panel h2 {
+            font-size: 1.5rem;
+            margin-bottom: 0.85rem;
+            letter-spacing: 0.3px;
+        }
+        .panel h3 {
+            font-size: 1.15rem;
+            margin: 1.25rem 0 0.5rem;
+            color: #67e8f9;
+        }
+        .panel p {
+            color: #d1d5db;
+            margin-bottom: 0.95rem;
+        }
+        .panel p:last-child {
+            margin-bottom: 0;
+        }
+
+        .specs {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+        .specs li {
+            background: rgba(255, 255, 255, 0.025);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            padding: 0.85rem 1rem;
+            color: #e2e8f0;
+            font-size: 0.95rem;
+        }
+        .specs strong {
+            display: block;
+            color: #67e8f9;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.2rem;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.25rem;
+            margin-top: 0.75rem;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.025);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 10px;
+            padding: 1.25rem;
+        }
+        .card h3 {
+            margin-top: 0;
+            color: #67e8f9;
+            font-size: 1.08rem;
+            margin-bottom: 0.45rem;
+        }
+        .card p {
+            font-size: 0.95rem;
+            color: #cbd5e1;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.15rem;
+            margin-top: 1rem;
+        }
+        .gallery figure {
+            margin: 0;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 10px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        .gallery img {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+            display: block;
+            cursor: zoom-in;
+            background: #11131a;
+            transition: opacity 0.2s ease;
+        }
+        .gallery img:hover {
+            opacity: 0.9;
+        }
+        .gallery figcaption {
+            padding: 0.65rem 0.85rem;
+            font-size: 0.88rem;
+            color: #9ca3af;
+        }
+
+        .callout {
+            background: rgba(103, 232, 249, 0.06);
+            border: 1px solid rgba(103, 232, 249, 0.25);
+            border-radius: 12px;
+            padding: 1.4rem 1.6rem;
+            color: #e2e8f0;
+        }
+        .callout a {
+            color: #67e8f9;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .callout a:hover {
+            text-decoration: underline;
+        }
+
+        /* --- Lightbox --- */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 6, 9, 0.92);
+            backdrop-filter: blur(6px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            z-index: 2000;
+        }
+        .lightbox.is-open {
+            display: flex;
+        }
+        .lightbox-img {
+            max-width: 96vw;
+            max-height: 90vh;
+            width: auto;
+            height: auto;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            cursor: zoom-out;
+        }
+        .lightbox-close {
+            position: fixed;
+            top: 1.25rem;
+            right: 1.5rem;
+            width: 44px;
+            height: 44px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            background: rgba(15, 18, 25, 0.85);
+            color: #ffffff;
+            font-size: 1.6rem;
+            line-height: 1;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .lightbox-close:hover {
+            border-color: #67e8f9;
+            color: #67e8f9;
+        }
+
+        @media (max-width: 600px) {
+            .navbar { padding: 1rem; }
+            .logo img { height: 30px; }
+            .nav-links { gap: 1rem; }
+            .nav-links a { font-size: 0.9rem; }
+            .container { padding: 2.5rem 1.25rem; }
+            .page-header h1 { font-size: 1.85rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar" aria-label="Hauptnavigation">
+            <a href="index.html" class="logo" aria-label="Startseite Raphael Baur">
+                <img src="images-in-general/logo.png" alt="RB Logo">
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Start</a></li>
+                <li><a href="astro.html">Astro</a></li>
+                <li><a href="projekte.html" class="active">Projekte</a></li>
+                <li><a href="ueber-mich.html">Über mich</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="breadcrumb">
+            <a href="projekte.html">Projekte</a> / Eigenbau-CNC
+        </div>
+
+        <div class="page-header">
+            <h1>Eigenbau-CNC (Basis: PROVerXL 4030 V2)</h1>
+            <p>Von der Serien-Fräse über das 1313-Erweiterungsset zur massiven Eigenkonstruktion aus Aluprofilen, Linearführungen und mitfahrenden Spindelstützen – unter anderem für die CNC-Adapter der Hubsäule.</p>
+        </div>
+
+        <section class="panel" aria-label="Eckdaten">
+            <h2>Kurzüberblick</h2>
+            <ul class="specs">
+                <li><strong>Ausgangsbasis</strong>PROVerXL 4030 V2 (gekauft 2024)</li>
+                <li><strong>Spindel</strong>G-Penny 1,5 kW (Upgrade)</li>
+                <li><strong>Rahmen &amp; Boden</strong>Aluprofile 40×160, 80×160 &amp; 40×80</li>
+                <li><strong>Führung &amp; Steuerung</strong>2 Schienen / 4 Wagen pro Achse, GRBL + Candle</li>
+            </ul>
+        </section>
+
+        <section class="panel" aria-label="Vorgeschichte">
+            <h2>Vorgeschichte: Vom Einstieg zum 1313-Upgrade</h2>
+            <p>Ursprünglich habe ich 2024 eine PROVerXL 4030 V2 gekauft, um Aluminiumteile für mein Astro-Hobby zu fräsen. Für erste Tests war das okay, aber die Rollenführungen gaben deutlich nach und die Spindelleistung war knapp – mit einem 6-mm-Schaftfräser waren nur 0,2 mm Zustelltiefe sinnvoll.</p>
+            <p>Der Workflow aus Fusion 360 (CAM), GRBL-Steuerung, Kugelumlaufspindeln und Closed-Loop-Motoren hat mir trotzdem gut gefallen. Weil zusätzlich die Arbeitsfläche eng war, folgten zuerst das 1313-Erweiterungsset und eine 1,5-kW-Spindel von G-Penny. Mit den längeren Achsen nahm die Nachgiebigkeit allerdings weiter zu, sodass präzises Fräsen kaum noch möglich war.</p>
+        </section>
+
+        <section class="panel" aria-label="Was ist Candle">
+            <h2>Was ist Candle?</h2>
+            <p><strong>Candle</strong> ist eine schlanke, quelloffene Desktop-Software (GRBL-Controller/Sender) für Windows, Linux und macOS. Sie verbindet sich per USB mit der GRBL-Steuerung, erlaubt manuelles Verfahren (Joggen), Nullpunktsetzen und das Streamen von NC-/G-Code-Dateien – inklusive Echtzeit-Vorschau des Werkzeugwegs.</p>
+        </section>
+
+        <section class="panel" aria-label="Eigenkonstruktion">
+            <h2>Eigenkonstruktion: Behalten, was taugt – verwerfen, was weich ist</h2>
+            <p>Statt weiter am Grundrahmen zu flicken, entstand ein kompletter Neubau nach dem Prinzip „behalten, was gut ist; ersetzen, was zu instabil ist“. Übernommen wurden die Closed-Loop-Motoren, Kugelumlaufspindeln, Energieketten, die GRBL-Steuerung und die Z-Achse.</p>
+            <div class="grid-2">
+                <article class="card">
+                    <h3>Portal, Profile &amp; Führungen</h3>
+                    <p>Pro Achse laufen zwei Führungsschienen mit je zwei Führungswagen auf massiven 40×160- und 80×160-Profilen; der Boden besteht aus 40×80-Profilen. Die Profile kamen aus dem Schwarzwald, das Rohmaterial für die Alu-Platten über einen Bekannten – gefräst wurden die Platten noch auf der alten Genmitsu.</p>
+                </article>
+                <article class="card">
+                    <h3>Mitfahrende Spindelstützen</h3>
+                    <p>Lange Kugelumlaufspindeln neigen bei hohen Drehzahlen zum Schwingen. 3D-gedruckte Halter mit GFK-Stäben fahren mit dem Schlitten mit, stützen die Spindel ab und ermöglichen maximale Verfahrgeschwindigkeiten ohne Aufschaukeln.</p>
+                </article>
+                <article class="card">
+                    <h3>Absaugung &amp; 3D-Druckteile</h3>
+                    <p>Endlagensensoren und Kettenanbindungen sitzen in 3D-gedruckten Haltern. Für die Späneabsaugung habe ich einen eigenen Saugschuh konstruiert, der ebenfalls auf der Website dokumentiert wird.</p>
+                </article>
+                <article class="card">
+                    <h3>Bedienplatz</h3>
+                    <p>Ein kompakter Windows-Rechner samt Monitor an einem Halter übernimmt Bedienung, Vorschau und Upload der NC-Dateien – für kleine Gravuren ebenso wie für große Platten.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="panel" aria-label="Retrospektive">
+            <h2>Was ich beim nächsten Mal anders machen würde</h2>
+            <p>Die Y-Achse würde ich um ihre eigene Breite nach hinten versetzen, damit der gesamte Fräsbereich über der Bodenplatte liegt. Aktuell bleibt im hinteren Bereich ein Streifen, den die Spindel nicht erreicht – bei der großen Nutzfläche fällt das im Alltag aber kaum ins Gewicht.</p>
+        </section>
+
+        <section class="panel" aria-label="Bilder und CAD">
+            <h2>CAD, Aufbau &amp; Details</h2>
+            <p>Klick auf ein Bild öffnet die Vollansicht.</p>
+            <div class="gallery">
+                <figure>
+                    <img src="projekte/cnc/genmitsu-ausgangssituation.jpg" alt="PROVerXL 4030 V2 Ausgangssituation">
+                    <figcaption>Ausgangsbasis: PROVerXL 4030 V2</figcaption>
+                </figure>
+                <figure>
+                    <img src="projekte/cnc/genmitsu-1313-erweiterung.jpg" alt="1313 Erweiterungsset für größere Arbeitsfläche">
+                    <figcaption>Zwischenschritt: 1313-Erweiterungsset</figcaption>
+                </figure>
+                <figure>
+                    <img src="projekte/cnc/g-penny-er11-1-5-kw-antrieb.jpg" alt="G-Penny 1,5 kW Spindel mit Frequenzumrichter">
+                    <figcaption>Spindel-Upgrade: G-Penny 1,5 kW</figcaption>
+                </figure>
+                <figure>
+                    <img src="projekte/cnc/closed-loop-motor.jpg" alt="Übernommene Closed-Loop-Schrittmotoren">
+                    <figcaption>Übernommen: Closed-Loop-Motoren</figcaption>
+                </figure>
+                <figure>
+                    <img src="projekte/cnc/grbl-steuerung.jpg" alt="GRBL Steuerungsbox">
+                    <figcaption>Übernommen: GRBL-Steuerung</figcaption>
+                </figure>
+                <figure>
+                    <img src="projekte/cnc/cnc-cad-gesamtansicht.jpg" alt="CAD Gesamtansicht der Eigenbau-CNC">
+                    <figcaption>CAD: Gesamtansicht der Eigenkonstruktion</figcaption>
+                </figure>
+                <figure>
+                    <img src="projekte/cnc/cnc-cad-motorflansch-x-achse.jpg" alt="CAD Motorflansch an der X-Achse">
+                    <figcaption>CAD: Motorflansch an der X-Achse</figcaption>
+                </figure>
+                <figure>
+                    <img src="projekte/cnc/cnc-cad-schwingungsdaempfer.jpg" alt="CAD Schwingungsdämpfer und Abstützung">
+                    <figcaption>CAD: Spindelabstützung / Schwingungsdämpfer</figcaption>
+                </figure>
+                <figure>
+                    <img src="projekte/cnc/cnc-gesamtansicht-nach-aufbau.jpg" alt="Aufgebaute Eigenbau-CNC">
+                    <figcaption>Fertiger Aufbau der Eigenbau-CNC</figcaption>
+                </figure>
+                <figure>
+                    <img src="projekte/cnc/cnc-fuehrungsschienen.jpg" alt="Doppelte Führungsschienen mit Führungswagen">
+                    <figcaption>Führungsschienen und Wagen am Profil</figcaption>
+                </figure>
+                <figure>
+                    <img src="projekte/cnc/cnc-spindellager.jpg" alt="Spindellagerung der Kugelumlaufspindel">
+                    <figcaption>Spindellagerung</figcaption>
+                </figure>
+                <figure>
+                    <img src="projekte/cnc/cnc-schwingungsdaempfer-spindel.jpg" alt="Mitfahrende Spindelstütze an der Kugelumlaufspindel">
+                    <figcaption>Mitfahrende Abstützung an der Spindel</figcaption>
+                </figure>
+                <figure>
+                    <img src="projekte/cnc/cnc-spindel-und-z-achse.jpg" alt="Spindel, Z-Achse und Absaugung">
+                    <figcaption>Z-Achse, Spindel und Absaugung</figcaption>
+                </figure>
+                <figure>
+                    <img src="projekte/cnc/cnc-gedruckter-sensorhalter.jpg" alt="3D-gedruckter Halter für Endlagensensor">
+                    <figcaption>3D-gedruckter Sensorhalter</figcaption>
+                </figure>
+                <figure>
+                    <img src="projekte/cnc/cnc-gedruckter-sensorhalter-zwei.jpg" alt="Zweiter 3D-gedruckter Halter für Endlagensensor">
+                    <figcaption>Sensorhalter (Detailansicht)</figcaption>
+                </figure>
+                <figure>
+                    <img src="projekte/cnc/cnc-rechner-mit-bildschirm.jpg" alt="Windows-Rechner mit Monitor am Bedienplatz">
+                    <figcaption>Bedienplatz mit Windows-Rechner und Monitor</figcaption>
+                </figure>
+                <figure>
+                    <img src="projekte/cnc/cnc-grbl-control-candle-software.jpg" alt="Candle GRBL Control Benutzeroberfläche">
+                    <figcaption>Candle (GRBL control) auf dem Bildschirm</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section class="callout" aria-label="Praxiseinsatz">
+            <p><strong>Praxiseinsatz:</strong> Auf dieser Fräse entstanden unter anderem die CNC-Adapterplatten für die Sternwarten-Säule – mehr dazu unter <a href="astro-hubsaeule.html">Hubsäule für die Sternwarte →</a>.</p>
+        </section>
+    </main>
+
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Vergrößerte Ansicht">
+        <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Schließen">&times;</button>
+        <img class="lightbox-img" id="lightboxImg" src="" alt="">
+    </div>
+
+    <script>
+        (function () {
+            const images = document.querySelectorAll(".gallery img");
+            const lightbox = document.getElementById("lightbox");
+            const lightboxImg = document.getElementById("lightboxImg");
+            const closeBtn = document.getElementById("lightboxClose");
+            if (!images.length || !lightbox || !lightboxImg || !closeBtn) return;
+
+            function openLightbox(img) {
+                lightboxImg.src = img.currentSrc || img.src;
+                lightboxImg.alt = img.alt;
+                lightbox.classList.add("is-open");
+                document.body.style.overflow = "hidden";
+            }
+            function closeLightbox() {
+                lightbox.classList.remove("is-open");
+                document.body.style.overflow = "";
+                lightboxImg.src = "";
+            }
+            images.forEach((img) => img.addEventListener("click", () => openLightbox(img)));
+            closeBtn.addEventListener("click", closeLightbox);
+            lightbox.addEventListener("click", (e) => {
+                if (e.target === lightbox || e.target === lightboxImg) closeLightbox();
+            });
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "Escape" && lightbox.classList.contains("is-open")) closeLightbox();
+            });
+        })();
+    </script>
+</body>
+</html>
+```[cite: 33]
