@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DoseLab – Automatisiertes Labordosiersystem | Projektbeschreibung</title>
+  <meta name="description" content="Technische Dokumentation des DoseLab-Projekts: Automatisiertes Labordosiersystem nach dem Pressure-over-Liquid-Prinzip mit Raspberry Pi 5, Arduino Giga R1, Festo-Pneumatik und hochpräziser 50g-Wägezelle." />
+  <style>
+    :root {
+      --bg: #0f1419;
+      --bg-card: #161d26;
+      --bg-card-alt: #1b2430;
+      --text: #e6edf3;
+      --text-muted: #9fb0c0;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --border: #2a3646;
+      --ok: #34d399;
+      --warn: #fbbf24;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 5rem;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Header / Hero */
+    header.hero {
+      padding: 3.5rem 0 2.5rem;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(56,189,248,0.08) 0%, rgba(15,20,25,0) 100%);
+    }
+    .back-link {
+      display: inline-block;
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.95rem;
+      margin-bottom: 1.2rem;
+    }
+    .back-link:hover { text-decoration: underline; }
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 0.8rem;
+    }
+    h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.15;
+      margin-bottom: 0.9rem;
+    }
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 1.12rem;
+      max-width: 78ch;
+      margin-bottom: 1.8rem;
+    }
+
+    /* Meta Grid */
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+    .meta-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.15rem;
+    }
+    .meta-card .label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+    .meta-card .value {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-top: 0.25rem;
+    }
+
+    /* Quick Nav */
+    nav.toc {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem 1.4rem;
+      margin: 2rem 0 2.5rem;
+    }
+    nav.toc strong {
+      display: block;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 0.6rem;
+    }
+    nav.toc ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem 1.4rem;
+    }
+    nav.toc a {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.94rem;
+    }
+    nav.toc a:hover { text-decoration: underline; }
+
+    /* Sections */
+    section {
+      margin-bottom: 4rem;
+    }
+    h2 {
+      font-size: 1.7rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid var(--border);
+      color: #fff;
+    }
+    h3 {
+      font-size: 1.2rem;
+      margin: 1.6rem 0 0.6rem;
+      color: var(--accent);
+    }
+    p {
+      margin-bottom: 1rem;
+      color: var(--text);
+    }
+    ul.clean-list {
+      margin: 0.5rem 0 1.2rem 1.3rem;
+      color: var(--text);
+    }
+    ul.clean-list li {
+      margin-bottom: 0.45rem;
+    }
+
+    /* Info / Callout Box */
+    .callout {
+      background: var(--bg-card);
+      border-left: 4px solid var(--accent);
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      border-radius: 0 10px 10px 0;
+      padding: 1.1rem 1.3rem;
+      margin: 1.4rem 0;
+    }
+    .callout.note { border-left-color: var(--warn); }
+    .callout strong { display: block; margin-bottom: 0.3rem; color: #fff; }
+
+    /* Media Row & Image Grids */
+    .media-row {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 1.8rem;
+      align-items: start;
+      margin: 1.5rem 0;
+    }
+    .media-row.reverse {
+      grid-template-columns: 0.85fr 1.15fr;
+    }
+    @media (max-width: 860px) {
+      .media-row, .media-row.reverse {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    figure {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      margin: 0;
+    }
+    figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+      background: #0b0f14;
+    }
+    figcaption {
+      padding: 0.65rem 0.9rem;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+    }
+
+    .gallery-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.2rem;
+      margin: 1.4rem 0;
+    }
+    .gallery-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
+      margin: 1.4rem 0;
+    }
+    @media (max-width: 860px) {
+      .gallery-2, .gallery-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1.2rem 0 1.6rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      font-size: 0.93rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 0.7rem 0.9rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: var(--bg-card-alt);
+      color: #fff;
+      font-weight: 600;
+    }
+    tr:last-child td { border-bottom: none; }
+    code {
+      font-family: "JetBrains Mono", "Fira Code", Consolas, monospace;
+      background: rgba(56, 189, 248, 0.12);
+      color: #7dd3fc;
+      padding: 0.12rem 0.38rem;
+      border-radius: 4px;
+      font-size: 0.88em;
+    }
+    pre {
+      background: #0b0f14;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem 1.2rem;
+      overflow-x: auto;
+      margin: 1rem 0 1.4rem;
+      font-family: "JetBrains Mono", "Fira Code", Consolas, monospace;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      color: #d1e3f8;
+    }
+
+    /* Formula block */
+    .formula-box {
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.9rem 1.2rem;
+      margin: 1rem 0;
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 0.92rem;
+      color: #bae6fd;
+      text-align: center;
+    }
+
+    footer {
+      margin-top: 4rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="container">
+      <a class="back-link" href="projekte.html">← Zurück zur Projektübersicht</a>
+      <div><span class="badge">Mechatronik · Automatisierung · Labor-Demonstrator</span></div>
+      <h1>DoseLab – Automatisiertes Labordosiersystem</h1>
+      <p class="subtitle">
+        Ein eigenständig entwickeltes, hochpräzises Dosiersystem nach dem <strong>Pressure-over-Liquid</strong>-Prinzip für
+        <strong>Kundendemonstrationen</strong>. Von der Planung, den ersten Vorversuchen und der CAD-Konstruktion über den
+        kompletten 3D-Druck von Gestell, Steuerungsgehäuse, Grundplatte, Mikrotiterplatten und Waage bis zur
+        Echtzeit-Steuerung auf Raspberry Pi 5 und Arduino Giga R1.
+      </p>
+
+      <div class="meta-grid">
+        <div class="meta-card">
+          <div class="label">Projektzeitraum & Aufwand</div>
+          <div class="value">Sept. – Dez. 2024 (~300 Std.)</div>
+        </div>
+        <div class="meta-card">
+          <div class="label">Steuerungsarchitektur</div>
+          <div class="value">Raspberry Pi 5 + Arduino Giga R1</div>
+        </div>
+        <div class="meta-card">
+          <div class="label">Pneumatik & Dosierung</div>
+          <div class="value">Festo PGVA, VAEM, VYKA & EXCL</div>
+        </div>
+        <div class="meta-card">
+          <div class="label">Präzisionswaage</div>
+          <div class="value">50 g Wägezelle + NAU7802 (24-Bit)</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <nav class="toc" aria-label="Inhaltsverzeichnis">
+      <strong>Inhaltsverzeichnis</strong>
+      <ul>
+        <li><a href="#motivation">1. Motivation & Ziel</a></li>
+        <li><a href="#entstehung">2. Entwicklung, Konstruktion & 3D-Druck</a></li>
+        <li><a href="#dosierprinzip">3. Pressure-over-Liquid & Kalibrierung</a></li>
+        <li><a href="#steuerungskonzept">4. Steuerungskonzept & Schrittmotoren</a></li>
+        <li><a href="#waage">5. Waage, Messprinzip & Auswertealgorithmus</a></li>
+        <li><a href="#programmstruktur">6. Programmstruktur & Kommunikation</a></li>
+        <li><a href="#gui">7. Bedienoberfläche (PyQt5-GUI)</a></li>
+        <li><a href="#messwerte">8. Ergebnisse & Messreihen</a></li>
+        <li><a href="#reflexion">9. Entwicklungsaufwand & Lessons Learned</a></li>
+      </ul>
+    </nav>
+
+    <!-- 1. MOTIVATION -->
+    <section id="motivation">
+      <h2>1. Motivation & Ziel des Projekts</h2>
+      <p>
+        Ziel von <strong>DoseLab</strong> war es, ein voll funktionsfähiges, kompaktes Labordosiersystem aufzubauen,
+        um Kunden anschaulich zu demonstrieren, wie präzise und reproduzierbar sich kleinste Flüssigkeitsmengen im
+        Milligramm-Bereich automatisiert dosieren und gravimetrisch verifizieren lassen. Es ging dabei nicht um ein
+        kommerzielles Serienprodukt, sondern um einen <strong>realen Demonstrator</strong>, bei dem man jede
+        Komponente – von der Mechanik bis zum Software-Stack – selbst beherrscht, live vorführen und flexibel anpassen kann.
+      </p>
+      <p>
+        Entsprechend breit war der Aufgabenbereich: Von der ersten <strong>Planung</strong> und den
+        <strong>Vorversuchen zur Inbetriebnahme</strong> der Festo-Komponenten über die vollständige
+        <strong>CAD-Konstruktion</strong>, den <strong>3D-Druck</strong> fast aller strukturellen Bauteile, die
+        <strong>Schaltschrank-/Gehäuseverdrahtung</strong> bis hin zur <strong>PyQt5-Touch-Oberfläche</strong> und
+        dem digitalen Filter-Algorithmus für die Waage lag die komplette Wertschöpfungskette in einer Hand.
+      </p>
+
+      <figure>
+        <img src="dosiesystem-gesamtansicht.jpg" alt="Gesamtansicht des aufgebauten DoseLab-Dosiersystems mit Steuerungsgehäuse und Handling" />
+        <figcaption>Gesamtansicht des fertigen DoseLab-Demonstrators: Links das 3D-gedruckte Steuerungsgehäuse mit 10,1"-Touchdisplay, rechts das Handling-Portal mit Dosierkopf, Grundplatte und integrierter Waage.</figcaption>
+      </figure>
+    </section>
+
+    <!-- 2. KONSTRUKTION & 3D-DRUCK -->
+    <section id="entstehung">
+      <h2>2. Entwicklung, CAD-Konstruktion & 3D-Druck</h2>
+      <p>
+        Bevor das erste Teil gedruckt wurde, erfolgten Vorversuche zur Inbetriebnahme der Festo-Pneumatik
+        (<strong>PGVA</strong>, <strong>VAEM</strong>, <strong>VYKA</strong>) und des <strong>EXCL</strong>-Handlingsystems.
+        Parallel dazu entstand das komplette System im CAD – inklusive Platzierung aller Netzteile, Treiber,
+        Steckverbinder, Lüfter und des 10,1"-Touchdisplays.
+      </p>
+
+      <h3>CAD-Entwurf des Handlingsystems & der Gesamtanlage</h3>
+      <p>
+        Das verwendete <strong>Festo EXCL-Handlingsystem</strong> besitzt mechanisch zwei Z-Achsen (<code>Z1</code> und <code>Z2</code>),
+        wobei im DoseLab-Aufbau bewusst nur <code>Z1</code> für die Dosiernadel genutzt wird. <code>Z2</code> bleibt
+        elektrisch unbeschaltet und ist im Verdrahtungsplan entsprechend als Reserve markiert.
+      </p>
+
+      <div class="gallery-3">
+        <figure>
+          <img src="dosiersystem-cad-gesamtansicht.jpg" alt="CAD-Gesamtansicht von DoseLab in Laborumgebung" />
+          <figcaption>CAD-Gesamtansicht des Arbeitsplatzes mit Steuerung und Dosierportal.</figcaption>
+        </figure>
+        <figure>
+          <img src="dosiersystem-cad-raeumlich.jpg" alt="Räumliche CAD-Ansicht des Handlingsystems" />
+          <figcaption>Räumliche Darstellung des Portals mit Energiekette, Medienventil und Arbeitsbereich.</figcaption>
+        </figure>
+        <figure>
+          <img src="dosiersystem-cad-draufsicht.jpg" alt="CAD-Draufsicht der Grundplatte mit Mikrotiterplatten" />
+          <figcaption>Draufsicht auf die Grundplatte mit Positionen für Mikrotiterplatten und Wägezelle.</figcaption>
+        </figure>
+      </div>
+
+      <p>
+        Ein großer Teil der mechanischen Umsetzung bestand aus dem <strong>3D-Druck</strong> der selbst konstruierten Komponenten:
+      </p>
+      <ul class="clean-list">
+        <li><strong>Steuerungsgehäuse:</strong> Zweiteiliges Gehäuse mit Zwischenboden, Lüftungsgittern, Aussparungen für Einbau-Steckverbinder und integriertem 10,1"-Touchdisplay.</li>
+        <li><strong>Gestell des Handlingsystems:</strong> Passende Aufnahmen, Halterungen und Adapter zur mechanischen Integration des EXCL-Portals.</li>
+        <li><strong>Waagengehäuse:</strong> Speziell auf eine 50-g-Wägezelle abgestimmte Konstruktion mit entkoppelter Waagschale.</li>
+        <li><strong>Grundplatte & Mikrotiterplatten:</strong> Definierte Raster und Aufnahmen für reproduzierbare Automatikläufe über mehrere Probenträger (z. B. 2×2 Trays mit je 4×4 Punkten).</li>
+      </ul>
+
+      <h3>Steuerungsgehäuse: CAD vs. realer Aufbau</h3>
+      <div class="gallery-3">
+        <figure>
+          <img src="dosiersystem-cad-steuerungsgehaeuse.jpg" alt="CAD-Ansicht Steuerungsgehäuse geschlossen" />
+          <figcaption>CAD: Geschlossenes Steuerungsgehäuse mit schrägem Display-Ausschnitt.</figcaption>
+        </figure>
+        <figure>
+          <img src="dosiersystem-cad-steuerung-ohne-deckel.jpg" alt="CAD-Ansicht Steuerungsgehäuse ohne Deckel" />
+          <figcaption>CAD: Blick auf die obere Ebene mit Netzteil und Elektronik.</figcaption>
+        </figure>
+        <figure>
+          <img src="dosiersystem-cad-steuerung-ohne-zwischenebene.jpg" alt="CAD-Ansicht Steuerungsgehäuse ohne Zwischenebene" />
+          <figcaption>CAD: Untere Ebene mit Schrittmotortreibern und Leistungsverteilung.</figcaption>
+        </figure>
+      </div>
+
+      <div class="gallery-2">
+        <figure>
+          <img src="dosiersystem-cad-steuerung-hinteransicht.jpg" alt="CAD-Hinteransicht des Steuerungsgehäuses" />
+          <figcaption>CAD: Geplante Rückseite mit Kaltgerätestecker, Lüfter und GX-Rundsteckverbindern.</figcaption>
+        </figure>
+        <figure>
+          <img src="dosiersystem-steuerungsgehaeuse-rueckseite.jpg" alt="Reale Rückseite des gedruckten Steuerungsgehäuses" />
+          <figcaption>Realität: Fertig gedruckte und bestückte Rückseite des Steuerungsgehäuses.</figcaption>
+        </figure>
+      </div>
+
+      <div class="gallery-3">
+        <figure>
+          <img src="dosiersystem-steuerungsgehaeuse-offen.jpg" alt="Geöffnetes Steuerungsgehäuse" />
+          <figcaption>Geöffnetes Gehäuse während der Montage und Verdrahtung.</figcaption>
+        </figure>
+        <figure>
+          <img src="dosiersystem-steuerungsgehaeuse-offen-detail-eins.jpg" alt="Detailansicht der Verdrahtung im Steuerungsgehäuse" />
+          <figcaption>Detailansicht: 24-V-Netzteil, Arduino Giga R1, Pegelwandler und Leitungsführung.</figcaption>
+        </figure>
+        <figure>
+          <img src="dosiersystem-steuerungsgehaeuse-offen-bildschirmrueckseite.jpg" alt="Rückseite des Touchdisplays mit Raspberry Pi 5" />
+          <figcaption>Display-Rückseite mit montiertem Raspberry Pi 5, HDMI- und USB-Touch-Anbindung.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 3. DOSIERPRINZIP -->
+    <section id="dosierprinzip">
+      <h2>3. Das „Pressure-over-Liquid“-Prinzip & zeitbasierte Kalibrierung</h2>
+      <p>
+        Beim <strong>Pressure-over-Liquid-Prinzip</strong> (drucküberlagerte Dosierung) wird ein dichter Vorratsbehälter
+        über den <strong>Festo PGVA</strong> (Druck-Vakuum-Generator) mit einem geregelten Überdruck beaufschlagt.
+        Dieser Druck liegt konstant über dem Flüssigkeitsspiegel an und drückt das Medium in Richtung des
+        <strong>Festo VYKA</strong>-Medienventils.
+      </p>
+      <p>
+        Die eigentliche Dosiermenge wird nicht direkt über eine Kolbenbewegung, sondern <strong>zeitbasiert</strong>
+        bestimmt: Das <strong>Festo VAEM</strong>-Ventiltreibermodul öffnet das VYKA-Ventil für eine exakt definierte
+        Schaltzeit (in der Ansteuerung in <code>0,2 ms</code>-Schritten aufgelöst). Je länger das Ventil bei gegebenem
+        Kammer- und Ausgangsdruck geöffnet ist, desto mehr Flüssigkeit wird ausgegeben.
+      </p>
+
+      <div class="callout">
+        <strong>Warum eine Kalibrierung (Linear Fit / Interpolation) nötig ist</strong>
+        Da die reale Fördermenge pro Millisekunde von der Viskosität des Mediums, der Schlauchlänge, der Düse und dem
+        aktuellen Druck abhängt, muss für jede Zielmenge eine passende Öffnungszeit ermittelt werden.
+        DoseLab nutzt dafür eine <strong>iterative Kalibrierroutine</strong> mit gravimetrischer Rückmeldung auf der
+        50-g-Waage:
+      </div>
+
+      <ol class="clean-list" style="margin-left: 1.5rem;">
+        <li>Es wird mit einer Startdosierzeit <code>t₁</code> dosiert und die tatsächliche Gewichtsdifferenz <code>m₁</code> gemessen.</li>
+        <li>Liegt <code>m₁</code> über dem Zielgewicht, wird die zweite Zeit <code>t₂</code> um 20 % reduziert (<code>0,8 · t₁</code>), sonst um 20 % erhöht (<code>1,2 · t₁</code>), und erneut gemessen (<code>m₂</code>).</li>
+        <li>Aus beiden Messpunkten wird per <strong>linearer Interpolation (Linear Fit)</strong> die Ziel-Dosierzeit bestimmt:</li>
+      </ol>
+
+      <div class="formula-box">
+        t_ziel = t₁ + ( (m_ziel − m₁) · (t₂ − t₁) ) / (m₂ − m₁)
+      </div>
+
+      <p>
+        Anschließend folgt eine Testdosierung mit <code>t_ziel</code>. Liegt die Abweichung innerhalb der vorgegebenen
+        Toleranz (z. B. 1–2 mg), ist die Kalibrierung abgeschlossen; andernfalls wird eine weitere Iteration gestartet
+        (maximal 3 Durchläufe im Kalibrierfenster).
+      </p>
+
+      <div class="gallery-2">
+        <figure>
+          <img src="dosiesystem-dosiermengenkalibrierung.jpg" alt="Dosierkopf über der Waage während der Kalibrierung" />
+          <figcaption>Dosierkopf (Festo VYKA) in Position über dem Auffanggefäß auf der integrierten Wägezelle.</figcaption>
+        </figure>
+        <figure>
+          <img src="dosiesystem-kalibrierung-dosiermenge.jpg" alt="Detailaufnahme der Dosierdüse über dem Probenbehälter" />
+          <figcaption>Detailaufnahme der Nadelpositionierung an der Kalibrierposition (X=236,7 mm, Y=31,6 mm, Z=−133,0 mm).</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 4. STEUERUNGSKONZEPT -->
+    <section id="steuerungskonzept">
+      <h2>4. Steuerungskonzept: Warum Raspberry Pi 5 und Arduino Giga R1?</h2>
+      <p>
+        Das System ist bewusst <strong>zweigeteilt</strong> aufgebaut, damit Oberfläche/Netzwerkkommunikation und
+        zeitkritische Hardware-Signale sauber voneinander getrennt bleiben:
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Ebene / Komponente</th>
+              <th>Aufgabe im DoseLab-System</th>
+              <th>Warum genau diese Plattform?</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Raspberry Pi 5</strong><br />(Zentralsteuerung & HMI)</td>
+              <td>PyQt5-Touch-GUI, Ablauflogik, Matplotlib-Statistik, JSON-Speicherung, Kommunikation mit Festo PGVA (Ethernet) & VAEM (USB-Seriell) sowie Arduino Giga (USB).</td>
+              <td>Ausreichend Rechenleistung für grafische Oberfläche, Plots und parallele Kommunikation über TCP/IP und USB-Seriell; bequeme Python-Entwicklung.</td>
+            </tr>
+            <tr>
+              <td><strong>Arduino Giga R1</strong><br />(STM32H7 Echtzeit-Ebene)</td>
+              <td>Erzeugung präziser Step/Dir-Impulse für die Schrittmotortreiber, Auswertung der Endlagenschalter, entprellte Not-Aus-Überwachung und I²C-Auslesen des NAU7802-ADCs.</td>
+              <td>Deterministisches Timing im Mikrosekunden-Bereich ohne Betriebssystem-Jitter; direkte Ansteuerung von Schrittmotoren und Hardware-Sensoren.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Ansteuerung der Schrittmotoren & Pegelwandler</h3>
+      <p>
+        Die Achsen (<code>X</code>, <code>Y</code> und <code>Z1</code>) werden über <strong>TB6600-Schrittmotortreiber</strong>
+        mit <code>6400</code> Schritten pro Umdrehung (200 Vollschritte × 32 Microsteps) betrieben. Da der Arduino Giga R1
+        mit <code>3,3 V</code>-Logikpegel arbeitet, die TB6600-Eingänge (<code>PUL+</code>, <code>DIR+</code>, <code>ENA+</code>)
+        jedoch <code>5 V</code> erwarten, ist ein <strong>bidirektionaler Pegelwandler</strong> dazwischengeschaltet.
+      </p>
+      <p>
+        Die Firmware (<code>Main_Doselab.ino</code>) erzeugt für jede Bewegung eine einfache <strong>Beschleunigungs- und
+        Verzögerungsrampe</strong>: In den ersten 5 % der Schritte sinkt das Schritt-Delay bis auf <code>minDelay</code>,
+        in den letzten 5 % steigt es wieder bis <code>maxDelay</code>. Dadurch laufen die Achsen deutlich ruhiger an und
+        ab. Gleichzeitig wird während <em>jedes</em> einzelnen Schritts der entprellte <code>STATUS_PIN</code> (Not-Aus)
+        abgefragt, um die Motoren im Fehlerfall sofort über die <code>EN</code>-Pins abzuschalten.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Achse</th>
+              <th>Übersetzung (mm / U)</th>
+              <th>Step-Pin (Sketch)</th>
+              <th>Dir-Pin (Sketch)</th>
+              <th>Endschalter (Sketch)</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>X</strong></td>
+              <td>65,0 mm</td>
+              <td><code>D24</code></td>
+              <td><code>D23</code></td>
+              <td><code>D25</code></td>
+              <td>Aktiv</td>
+            </tr>
+            <tr>
+              <td><strong>Y</strong></td>
+              <td>38,0 mm</td>
+              <td><code>D8</code></td>
+              <td><code>D7</code></td>
+              <td><code>D9</code></td>
+              <td>Aktiv</td>
+            </tr>
+            <tr>
+              <td><strong>Z1</strong></td>
+              <td>5,0 mm</td>
+              <td><code>D12</code></td>
+              <td><code>D11</code></td>
+              <td><code>D13</code></td>
+              <td>Aktiv</td>
+            </tr>
+            <tr>
+              <td><strong>Z2</strong></td>
+              <td>–</td>
+              <td>–</td>
+              <td>–</td>
+              <td>–</td>
+              <td>Mechanisch vorhanden, nicht genutzt (<code>D14</code> in <code>EN_PINS</code> als Reserve)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <figure>
+        <img src="doselab-verdrahtungsplan-uebersicht.jpeg" alt="Schematischer System-Verdrahtungsplan von DoseLab" />
+        <figcaption>Schematischer System-Verdrahtungsplan: Zusammenspiel von Raspberry Pi 5, Arduino Giga R1, Pegelwandler, TB6600-Treibern, Netzteilen (24 V / 5 V), NAU7802-Waage sowie Festo PGVA, VAEM und VYKA.</figcaption>
+      </figure>
+    </section>
+
+    <!-- 5. WAAGE & ALGORITHMUS -->
+    <section id="waage">
+      <h2>5. Die Präzisionswaage: Messprinzip, Quantisierung & Auswertealgorithmus</h2>
+      <p>
+        Besonders viel Entwicklungszeit ist in die <strong>50-g-Waage</strong> und deren Auswertung in der
+        Arduino-Firmware geflossen. Ziel war es, kleinste Dosiermengen (z. B. 50 mg) trotz mechanischer Vibrationen
+        und elektrischem Rauschen stabil und reproduzierbar anzuzeigen.
+      </p>
+
+      <div class="gallery-2">
+        <figure>
+          <img src="dosiersystem-cad-waage.jpg" alt="CAD-Ansicht des 3D-gedruckten Waagengehäuses" />
+          <figcaption>CAD-Entwurf der 3D-gedruckten 50-g-Waage mit runder Waagschale.</figcaption>
+        </figure>
+        <figure>
+          <img src="dosiersystem-cad-waage-schnitt.jpg" alt="CAD-Schnittansicht der Waage mit Wägezelle" />
+          <figcaption>Schnittansicht: Lagerung des Dehnungsmessstreifen-Balkens und mechanische Krafteinleitung.</figcaption>
+        </figure>
+      </div>
+
+      <h3>Messprinzip: Wägezelle & Wheatstone’sche Messbrücke</h3>
+      <p>
+        Eine klassische <strong>Wägezelle</strong> besteht aus einem elastischen Aluminiumkörper (Biegebalken), auf dem
+        <strong>Dehnungsmessstreifen (DMS)</strong> aufgebracht sind. Wirkt eine Gewichtskraft auf die Waagschale,
+        verformt sich der Balken minimal im Mikrometer-Bereich. Dadurch werden die DMS auf der einen Seite gedehnt
+        (Widerstand steigt) und auf der anderen Seite gestaucht (Widerstand sinkt).
+      </p>
+      <p>
+        Die vier DMS sind als <strong>Wheatstone’sche Vollbrücke</strong> verschaltet. Die minimale
+        Widerstandsänderung erzeugt eine winzige Brückenspannung im <strong>Millivolt- bzw. Mikrovolt-Bereich</strong>,
+        die proportional zur aufgelegten Masse ist – viel zu klein, um sie direkt mit einem normalen Mikrocontroller-Eingang
+        zu messen.
+      </p>
+
+      <h3>Digitalwandlung & Quantisierung mit dem NAU7802</h3>
+      <p>
+        Genau hier kommt das <strong>Adafruit NAU7802</strong>-Modul ins Spiel (angebunden per I²C/<code>Wire</code>):
+        Es vereint einen rauscharmen programmierbaren Verstärker (<strong>PGA</strong>) und einen
+        <strong>24-Bit-Delta-Sigma-Analog-Digital-Wandler (ADC)</strong>. In <code>Main_Doselab.ino</code> wird der Chip
+        gezielt auf ruhige, präzise Labor-Messungen konfiguriert:
+      </p>
+      <ul class="clean-list">
+        <li><code>nau7802.setLDO(NAU7802_2V4)</code> – interne Referenz-/Versorgungsspannung auf stabile <code>2,4 V</code>.</li>
+        <li><code>nau7802.setGain(NAU7802_GAIN_64)</code> – 64-fache Verstärkung der winzigen Brückenspannung.</li>
+        <li><code>nau7802.setRate(NAU7802_RATE_10SPS)</code> – bewusste Drosselung auf <code>10 Samples pro Sekunde</code> zugunsten eines besseren Signal-Rausch-Verhältnisses.</li>
+        <li>Beim Start werden 10 Werte „geflutet“, um den ADC zu stabilisieren, gefolgt von einer <strong>internen Kalibrierung</strong> (<code>NAU7802_CALMOD_INTERNAL</code>) und einer <strong>System-Offset-Kalibrierung</strong> (<code>NAU7802_CALMOD_OFFSET</code>).</li>
+      </ul>
+      <p>
+        Bei der <strong>Quantisierung</strong> zerlegt ein 24-Bit-ADC den analogen Spannungsbereich theoretisch in
+        <code>2²⁴ = 16.777.216</code> diskrete Stufen. Dadurch lässt sich selbst bei einer 50-g-Wägezelle eine sehr feine
+        Rohauflösung erreichen – allerdings schlagen kleinste Störungen (Luftzug, Tischvibration, Temperaturdrift) sofort
+        in den untersten Bits (LSB) durch.
+      </p>
+
+      <h3>Der mehrstufige Filter-Algorithmus in <code>Main_Doselab.ino</code></h3>
+      <p>
+        Um aus dem rohen ADC-Wert ein ruhiges Gewichtssignal in Milligramm zu machen, kombiniert der Arduino in
+        <code>sendWeight()</code> vier Stufen hintereinander:
+      </p>
+      <ol class="clean-list" style="margin-left: 1.5rem;">
+        <li><strong>Zweipunkt-Skalierung:</strong> Über <code>cal_unloaded</code> und <code>cal_loaded</code> (Referenzgewicht <code>50,0 g</code>) wird der individuelle <code>scale_factor</code> berechnet.</li>
+        <li><strong>Moving-Average-Filter (Fenstergröße 80):</strong> Ein Ringpuffer (<code>weightBuffer[80]</code>) glättet kurzfristiges Rauschen über den gleitenden Mittelwert.</li>
+        <li><strong>Median-Filter:</strong> Aus dem gesamten Puffer wird per Sortierung der <strong>Median</strong> ermittelt. Ausreißer (z. B. durch einen einzelnen Stoß oder Tropfenimpuls) werden so zuverlässig abgeschnitten.</li>
+        <li><strong>Exponentieller Gleitender Mittelwert (EMA) & Schwellenwert:</strong> Ein EMA mit <code>smoothingFactor = 0.3</code> sorgt für ein natürliches Einschwingverhalten. Danach wird der Wert nur aktualisiert, wenn die Änderung über <code>WEIGHT_THRESHOLD</code> liegt, und der <code>tareOffset</code> wird abgezogen, bevor der Wert in <strong>mg</strong> seriell ausgegeben wird.</li>
+      </ol>
+
+      <pre><code>// Auszug aus Main_Doselab.ino – kombinierte Filterkette in sendWeight()
+int32_t raw_value = nau7802.read();
+currentWeight = (raw_value - raw_unloaded) * scale_factor;
+currentWeight = movingAverage(currentWeight);                  // Ringpuffer (windowSize = 80)
+
+float medianValue = medianFilter(weightBuffer, windowSize);    // Ausreißer unterdrücken
+float filteredWeight = exponentialMovingAverage(medianValue);  // EMA (smoothingFactor = 0.3)
+
+if (abs(filteredWeight - lastStableWeight) >= WEIGHT_THRESHOLD) {
+    lastStableWeight = filteredWeight;
+}
+
+displayedWeight = lastStableWeight - tareOffset;
+float displayedWeight_mg = displayedWeight * 1000;
+Serial.print("Gewicht:");
+Serial.println(displayedWeight_mg, 2);</code></pre>
+    </section>
+
+    <!-- 6. PROGRAMMSTRUKTUR -->
+    <section id="programmstruktur">
+      <h2>6. Programmstruktur, Dateien & Kommunikation</h2>
+      <p>
+        Die Software auf dem Raspberry Pi 5 ist modular in Python (<strong>PyQt5</strong>) aufgebaut. Für die
+        Ansteuerung der <strong>Festo-Komponenten</strong> existieren auf <strong>GitHub</strong> entsprechende
+        Bibliotheken, die als Grundlage dienten und in eigene Thread-sichere Manager-Klassen gekapselt wurden.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Datei</th>
+              <th>Rolle / Funktion</th>
+              <th>Schnittstelle / Daten</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>MAIN_Doselab.py</code></td>
+              <td>Einstiegspunkt der Anwendung: initialisiert <code>PGVAManager</code> & <code>VAEMManager</code> und startet das Hauptfenster.</td>
+              <td>PyQt5 <code>QApplication</code></td>
+            </tr>
+            <tr>
+              <td><code>pgva_manager.py</code></td>
+              <td>Steuert den Festo PGVA: setzt Kammerdruck (<code>0x100F</code>) und Ausgangsdruck (<code>0x1010</code>), liest Istwerte (<code>0x10E</code>/<code>0x10F</code>).</td>
+              <td>Modbus TCP (<code>192.168.10.102:502</code>) oder seriell/ASCII</td>
+            </tr>
+            <tr>
+              <td><code>vaem_manager.py</code></td>
+              <td>Überträgt Schaltzeiten in <code>0,2 ms</code>-Schritten (<code>WU32</code>) und schaltet das VYKA-Ventil (<code>WU16</code>).</td>
+              <td>USB-Seriell (<code>/dev/ttyUSB0</code>, Modbus ASCII)</td>
+            </tr>
+            <tr>
+              <td><code>arduino_manager.py</code></td>
+              <td>Hintergrund-Thread für serielle Kommunikation, pollt alle <code>200 ms</code> Position & Gewicht und emittiert PyQt-Signale.</td>
+              <td>USB-Seriell (<code>/dev/ttyACM0</code>, 115200 Baud)</td>
+            </tr>
+            <tr>
+              <td><code>Arduino/Main_Doselab.ino</code></td>
+              <td>Echtzeit-Firmware: Achsensteuerung (<code>TIPP</code>, Homing), Not-Aus-Überwachung und NAU7802-Filterkette.</td>
+              <td>I²C (NAU7802), Digital-IO (TB6600, Endschalter)</td>
+            </tr>
+            <tr>
+              <td><code>gui/main_window.py</code></td>
+              <td>Hauptmenü mit Statusanzeigen (Not-Aus, Referenz, Behälterdruck, Ist-Positionen) und Tippbetrieb.</td>
+              <td>PyQt5-Signale</td>
+            </tr>
+            <tr>
+              <td><code>gui/Automatik.py</code></td>
+              <td>Raster-/Tray-Abfolge (kaskadiertes Muster), optional integrierte Dosierzeit-Kalibrierung, Pause/Abbruch & Touch-Nummernfeld.</td>
+              <td><code>automatic_window_settings.json</code></td>
+            </tr>
+            <tr>
+              <td><code>gui/Kalibrierung.py</code></td>
+              <td>Waagenkalibrierung (Unbelastet/Belastet/Tara) und iterative 3-Schritt-Dosierzeit-Interpolation.</td>
+              <td><code>calibration_settings.json</code></td>
+            </tr>
+            <tr>
+              <td><code>gui/Manuelles_dosieren.py</code></td>
+              <td>Freies Dosieren mit direkter Eingabe von Kammerdruck, Ausgangsdruck und Dosierzeit.</td>
+              <td><code>manual_dosing_settings.json</code></td>
+            </tr>
+            <tr>
+              <td><code>gui/Reinigung.py</code></td>
+              <td>Sicheres Drucklosmachen für Behälterwechsel und gepulster Reinigungszyklus.</td>
+              <td>PGVA- & VAEM-Manager</td>
+            </tr>
+            <tr>
+              <td><code>gui/StatisticalAnalysis.py</code></td>
+              <td>Automatische Messreihen (3 / 10 / 50 / 100), Berechnung von Mittelwert, Standardabweichung, Min/Max & Matplotlib-Plot.</td>
+              <td><code>stat_analysis_settings.json</code>, <code>measurement_results.json</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 7. GUI -->
+    <section id="gui">
+      <h2>7. Die Touch-Bedienoberfläche (PyQt5-GUI)</h2>
+      <p>
+        Die gesamte Oberfläche wurde auf ein <strong>10,1"-Touchdisplay</strong> (1024×600 Pixel) ausgelegt.
+        Alle Zahleneingaben öffnen ein eigenes, großflächiges On-Screen-<strong>Nummernfeld</strong> (<code>NumberPad</code>),
+        sodass sich DoseLab vollständig ohne Maus und Tastatur bedienen lässt.
+      </p>
+
+      <div class="gallery-2">
+        <figure>
+          <img src="dosiersystem-startseite.jpeg" alt="DoseLab Startseite / Hauptmenü" />
+          <figcaption>Hauptmenü mit Schnellzugriff auf alle Module, Tippbetrieb (X/Y/Z), Schrittweiten und Live-Status (Not-Aus, Referenz, Behälterdruck).</figcaption>
+        </figure>
+        <figure>
+          <img src="dosiersystem-automatisiertes-befuellen.jpeg" alt="DoseLab Automatikbetrieb" />
+          <figcaption>Automatikbetrieb: Startposition, Probenträgerformat (z. B. 4×4 Raster mit 9 mm Abstand), Anzahl der Trays (2×2) und Steuerung.</figcaption>
+        </figure>
+      </div>
+
+      <div class="gallery-3">
+        <figure>
+          <img src="dosiersystem-kalibrierung-dosiermenge.jpeg" alt="DoseLab Kalibrierungsmenü" />
+          <figcaption>Kalibrierung: Waagen-Abgleich, Druck-/Zeitvorgaben, Toleranz, Log-Ausgabe und ermittelte Dosierzeit.</figcaption>
+        </figure>
+        <figure>
+          <img src="dosiersystem-freies-dosieren.jpeg" alt="DoseLab Manuelles Dosieren" />
+          <figcaption>Freies / Manuelles Dosieren: Direkte Ventilauslösung, Tara und Ist-Druck-Rückmeldung.</figcaption>
+        </figure>
+        <figure>
+          <img src="dosiersystem-reinigen-befuellen.jpeg" alt="DoseLab Reinigungsmenü" />
+          <figcaption>Reinigung & Behälterwechsel: Druckloses Öffnen des Behälters sowie automatischer Spülzyklus.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 8. MESSWERTE -->
+    <section id="messwerte">
+      <h2>8. Ergebnisse & Statistische Auswertung</h2>
+      <p>
+        Im integrierten Statistik-Modul lassen sich vollautomatische Messreihen fahren und direkt am Gerät
+        auswerten. Die Messwerte werden in <code>measurement_results.json</code> abgelegt und mit
+        <strong>Matplotlib</strong> inklusive Mittelwert, Standardabweichung (<code>±σ</code>), Minimum und Maximum
+        visualisiert.
+      </p>
+
+      <div class="media-row">
+        <figure>
+          <img src="dosiersystem-statistische-auswertung.jpeg" alt="DoseLab Statistische Auswertung mit Matplotlib-Plot" />
+          <figcaption>Statistische Auswertung einer 10er-Messreihe direkt auf dem DoseLab-Touchscreen: Mittelwert 50,00 mg, Standardabweichung 0,35 mg (Min 49,43 mg / Max 50,53 mg).</figcaption>
+        </figure>
+        <div>
+          <h3>Einordnung der Messreihe</h3>
+          <p>
+            Bei einem Zielgewicht von <strong>50 mg</strong> erreichte das System im gezeigten Testlauf eine bemerkenswert
+            enge Streuung von lediglich <strong>±0,35 mg</strong> Standardabweichung zwischen <strong>49,43 mg</strong> und
+            <strong>50,53 mg</strong>.
+          </p>
+          <p>
+            Auch in einer zweiten gespeicherten 10er-Reihe (<code>measurement_results.json</code>) lagen alle Messwerte
+            sehr nah am Sollwert (zwischen <strong>49,20 mg</strong> und <strong>50,44 mg</strong>, Mittelwert ca. <strong>49,87 mg</strong>).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. REFLEXION -->
+    <section id="reflexion">
+      <h2>9. Projektzeit, KI-Einsatz & Lessons Learned</h2>
+      <p>
+        Die gesamte Entwicklung lief von <strong>September bis Dezember 2024</strong> und umfasste rund
+        <strong>300 Stunden</strong>. In dieser Zeit habe ich mir <strong>viele Nächte um die Ohren geschlagen</strong> –
+        besonders beim Abstimmen der Waagen-Filterkette, dem Debuggen der seriellen Kommunikation zwischen Pi und
+        Arduino sowie bei der mechanischen Feinjustierung des 3D-gedruckten Gesamtsystems.
+      </p>
+      <p>
+        <strong>Ehrlicher Blick auf den damaligen KI-Einsatz:</strong> Ich konnte bei der Entwicklung bereits KI-Unterstützung
+        nutzen, um schneller Grundgerüste oder Ideen zu entwerfen. Im Vergleich zu heute musste ich den generierten Code
+        jedoch noch deutlich intensiver <strong>kontrollieren, verstehen und händisch anpassen</strong>, damit
+        Timing, Zustandsabläufe und Hardware-Schnittstellen wirklich zuverlässig zusammenspielten.
+      </p>
+      <div class="callout note">
+        <strong>Fazit</strong>
+        DoseLab zeigt exemplarisch, wie Mechanik, 3D-Druck, Pneumatik, Elektronik, Mikrocontroller-Firmware und eine
+        bedienbare Desktop-/Touch-Software ineinandergreifen müssen, damit aus Einzelkomponenten ein stabiles,
+        demonstrationsfähiges Gesamtsystem entsteht.
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="container">
+    <p>DoseLab – Technische Projektdokumentation (Demonstrator, Sept.–Dez. 2024).</p>
+  </footer>
+
+</body>
+</html>
