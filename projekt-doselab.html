@@ -366,8 +366,8 @@
       </p>
 
       <figure>
-        <img src="dosiersystem/dosiesystem-gesamtansicht.jpg" alt="Gesamtansicht des aufgebauten DoseLab-Dosiersystems mit Steuerungsgehäuse und Handling" />
-        <figcaption>Gesamtansicht des fertigen DoseLab-Demonstrators: Links das 3D-gedruckte Steuerungsgehäuse mit 10,1"-Touchdisplay, rechts das Handling-Portal mit Dosierkopf, Grundplatte und integrierter Waage.</figcaption>
+        <img src="dosiersystem/dosiersystem-cad-gesamtansicht.jpg" alt="CAD-Gesamtansicht von DoseLab am Arbeitsplatz" />
+        <figcaption>CAD-Gesamtansicht am Arbeitsplatz: Geplantes Zusammenspiel aus Steuerungsgehäuse mit Touchdisplay, Handling-Portal, Grundplatte und Medienversorgung.</figcaption>
       </figure>
     </section>
 
@@ -381,18 +381,14 @@
         Steckverbinder, Lüfter und des 10,1"-Touchdisplays.
       </p>
 
-      <h3>CAD-Entwurf des Handlingsystems & der Gesamtanlage</h3>
+      <h3>CAD-Entwurf des Handlingsystems & der Grundplatte</h3>
       <p>
         Das verwendete <strong>Festo EXCL-Handlingsystem</strong> besitzt mechanisch zwei Z-Achsen (<code>Z1</code> und <code>Z2</code>),
         wobei im DoseLab-Aufbau bewusst nur <code>Z1</code> für die Dosiernadel genutzt wird. <code>Z2</code> bleibt
         elektrisch unbeschaltet und ist im Verdrahtungsplan entsprechend als Reserve markiert.
       </p>
 
-      <div class="gallery-3">
-        <figure>
-          <img src="dosiersystem/dosiersystem-cad-gesamtansicht.jpg" alt="CAD-Gesamtansicht von DoseLab in Laborumgebung" />
-          <figcaption>CAD-Gesamtansicht des Arbeitsplatzes mit Steuerung und Dosierportal.</figcaption>
-        </figure>
+      <div class="gallery-2">
         <figure>
           <img src="dosiersystem/dosiersystem-cad-raeumlich.jpg" alt="Räumliche CAD-Ansicht des Handlingsystems" />
           <figcaption>Räumliche Darstellung des Portals mit Energiekette, Medienventil und Arbeitsbereich.</figcaption>
@@ -496,16 +492,10 @@
         (maximal 3 Durchläufe im Kalibrierfenster).
       </p>
 
-      <div class="gallery-2">
-        <figure>
-          <img src="dosiersystem/dosiesystem-dosiermengenkalibrierung.jpg" alt="Dosierkopf über der Waage während der Kalibrierung" />
-          <figcaption>Dosierkopf (Festo VYKA) in Position über dem Auffanggefäß auf der integrierten Wägezelle.</figcaption>
-        </figure>
-        <figure>
-          <img src="dosiersystem/dosiesystem-kalibrierung-dosiermenge.jpg" alt="Detailaufnahme der Dosierdüse über dem Probenbehälter" />
-          <figcaption>Detailaufnahme der Nadelpositionierung an der Kalibrierposition (X=236,7 mm, Y=31,6 mm, Z=−133,0 mm).</figcaption>
-        </figure>
-      </div>
+      <figure>
+        <img src="dosiersystem/dosiesystem-dosiermengenkalibrierung.jpg" alt="Dosierkopf über der Waage während der Kalibrierung" />
+        <figcaption>Dosierkopf (Festo VYKA) in Position über der Waage an der Kalibrierposition (X=236,7 mm, Y=31,6 mm, Z=−133,0 mm).</figcaption>
+      </figure>
     </section>
 
     <!-- 4. STEUERUNGSKONZEPT -->
@@ -811,13 +801,18 @@ Serial.println(displayedWeight_mg, 2);</code></pre>
 
     <!-- 8. MESSWERTE -->
     <section id="messwerte">
-      <h2>8. Ergebnisse & Statistische Auswertung</h2>
+      <h2>8. Realer Aufbau, Ergebnisse & Statistische Auswertung</h2>
       <p>
-        Im integrierten Statistik-Modul lassen sich vollautomatische Messreihen fahren und direkt am Gerät
-        auswerten. Die Messwerte werden in <code>measurement_results.json</code> abgelegt und mit
-        <strong>Matplotlib</strong> inklusive Mittelwert, Standardabweichung (<code>±σ</code>), Minimum und Maximum
-        visualisiert.
+        Im fertigen Aufbau stehen Steuerungsgehäuse und Handling-Portal Seite an Seite; die Messreihen lassen sich
+        vollautomatisch abfahren und direkt auf dem Touchscreen auswerten. Die Werte werden in
+        <code>measurement_results.json</code> gespeichert und mit <strong>Matplotlib</strong> inklusive Mittelwert,
+        Standardabweichung (<code>±σ</code>), Minimum und Maximum dargestellt.
       </p>
+
+      <figure style="margin-bottom: 1.5rem;">
+        <img src="dosiersystem/dosiesystem-gesamtansicht.jpg" alt="Reale Gesamtansicht des aufgebauten DoseLab-Dosiersystems" />
+        <figcaption>Reale Gesamtansicht des fertigen DoseLab-Demonstrators: Steuerungsgehäuse mit aktiver Statistik-Ansicht neben dem EXCL-Handling-Portal, Mikrotiterplatten und Waage.</figcaption>
+      </figure>
 
       <div class="media-row">
         <figure>
@@ -870,4 +865,3 @@ Serial.println(displayedWeight_mg, 2);</code></pre>
 
 </body>
 </html>
-```[cite: 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 16, 17, 18, 19, 25, 26, 42, 43, 44]
