@@ -19,7 +19,7 @@
       --warn: #fbbf24;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
@@ -299,7 +299,7 @@
 
   <header class="hero">
     <div class="container">
-      <a class="back-link" href="projekte.html">← Zurück zur Projektübersicht</a>
+      <a class="back-link" href="../projekte.html">← Zurück zur Projektübersicht</a>
       <div><span class="badge">Mechatronik · Automatisierung · Labor-Demonstrator</span></div>
       <h1>DoseLab – Automatisiertes Labordosiersystem</h1>
       <p class="subtitle">
@@ -366,7 +366,7 @@
       </p>
 
       <figure>
-        <img src="dosiesystem-gesamtansicht.jpg" alt="Gesamtansicht des aufgebauten DoseLab-Dosiersystems mit Steuerungsgehäuse und Handling" />
+        <img src="dosiersystem/dosiesystem-gesamtansicht.jpg" alt="Gesamtansicht des aufgebauten DoseLab-Dosiersystems mit Steuerungsgehäuse und Handling" />
         <figcaption>Gesamtansicht des fertigen DoseLab-Demonstrators: Links das 3D-gedruckte Steuerungsgehäuse mit 10,1"-Touchdisplay, rechts das Handling-Portal mit Dosierkopf, Grundplatte und integrierter Waage.</figcaption>
       </figure>
     </section>
@@ -390,15 +390,15 @@
 
       <div class="gallery-3">
         <figure>
-          <img src="dosiersystem-cad-gesamtansicht.jpg" alt="CAD-Gesamtansicht von DoseLab in Laborumgebung" />
+          <img src="dosiersystem/dosiersystem-cad-gesamtansicht.jpg" alt="CAD-Gesamtansicht von DoseLab in Laborumgebung" />
           <figcaption>CAD-Gesamtansicht des Arbeitsplatzes mit Steuerung und Dosierportal.</figcaption>
         </figure>
         <figure>
-          <img src="dosiersystem-cad-raeumlich.jpg" alt="Räumliche CAD-Ansicht des Handlingsystems" />
+          <img src="dosiersystem/dosiersystem-cad-raeumlich.jpg" alt="Räumliche CAD-Ansicht des Handlingsystems" />
           <figcaption>Räumliche Darstellung des Portals mit Energiekette, Medienventil und Arbeitsbereich.</figcaption>
         </figure>
         <figure>
-          <img src="dosiersystem-cad-draufsicht.jpg" alt="CAD-Draufsicht der Grundplatte mit Mikrotiterplatten" />
+          <img src="dosiersystem/dosiersystem-cad-draufsicht.jpg" alt="CAD-Draufsicht der Grundplatte mit Mikrotiterplatten" />
           <figcaption>Draufsicht auf die Grundplatte mit Positionen für Mikrotiterplatten und Wägezelle.</figcaption>
         </figure>
       </div>
@@ -416,41 +416,41 @@
       <h3>Steuerungsgehäuse: CAD vs. realer Aufbau</h3>
       <div class="gallery-3">
         <figure>
-          <img src="dosiersystem-cad-steuerungsgehaeuse.jpg" alt="CAD-Ansicht Steuerungsgehäuse geschlossen" />
+          <img src="dosiersystem/dosiersystem-cad-steuerungsgehaeuse.jpg" alt="CAD-Ansicht Steuerungsgehäuse geschlossen" />
           <figcaption>CAD: Geschlossenes Steuerungsgehäuse mit schrägem Display-Ausschnitt.</figcaption>
         </figure>
         <figure>
-          <img src="dosiersystem-cad-steuerung-ohne-deckel.jpg" alt="CAD-Ansicht Steuerungsgehäuse ohne Deckel" />
+          <img src="dosiersystem/dosiersystem-cad-steuerung-ohne-deckel.jpg" alt="CAD-Ansicht Steuerungsgehäuse ohne Deckel" />
           <figcaption>CAD: Blick auf die obere Ebene mit Netzteil und Elektronik.</figcaption>
         </figure>
         <figure>
-          <img src="dosiersystem-cad-steuerung-ohne-zwischenebene.jpg" alt="CAD-Ansicht Steuerungsgehäuse ohne Zwischenebene" />
+          <img src="dosiersystem/dosiersystem-cad-steuerung-ohne-zwischenebene.jpg" alt="CAD-Ansicht Steuerungsgehäuse ohne Zwischenebene" />
           <figcaption>CAD: Untere Ebene mit Schrittmotortreibern und Leistungsverteilung.</figcaption>
         </figure>
       </div>
 
       <div class="gallery-2">
         <figure>
-          <img src="dosiersystem-cad-steuerung-hinteransicht.jpg" alt="CAD-Hinteransicht des Steuerungsgehäuses" />
+          <img src="dosiersystem/dosiersystem-cad-steuerung-hinteransicht.jpg" alt="CAD-Hinteransicht des Steuerungsgehäuses" />
           <figcaption>CAD: Geplante Rückseite mit Kaltgerätestecker, Lüfter und GX-Rundsteckverbindern.</figcaption>
         </figure>
         <figure>
-          <img src="dosiersystem-steuerungsgehaeuse-rueckseite.jpg" alt="Reale Rückseite des gedruckten Steuerungsgehäuses" />
+          <img src="dosiersystem/dosiersystem-steuerungsgehaeuse-rueckseite.jpg" alt="Reale Rückseite des gedruckten Steuerungsgehäuses" />
           <figcaption>Realität: Fertig gedruckte und bestückte Rückseite des Steuerungsgehäuses.</figcaption>
         </figure>
       </div>
 
       <div class="gallery-3">
         <figure>
-          <img src="dosiersystem-steuerungsgehaeuse-offen.jpg" alt="Geöffnetes Steuerungsgehäuse" />
+          <img src="dosiersystem/dosiersystem-steuerungsgehaeuse-offen.jpg" alt="Geöffnetes Steuerungsgehäuse" />
           <figcaption>Geöffnetes Gehäuse während der Montage und Verdrahtung.</figcaption>
         </figure>
         <figure>
-          <img src="dosiersystem-steuerungsgehaeuse-offen-detail-eins.jpg" alt="Detailansicht der Verdrahtung im Steuerungsgehäuse" />
+          <img src="dosiersystem/dosiersystem-steuerungsgehaeuse-offen-detail-eins.jpg" alt="Detailansicht der Verdrahtung im Steuerungsgehäuse" />
           <figcaption>Detailansicht: 24-V-Netzteil, Arduino Giga R1, Pegelwandler und Leitungsführung.</figcaption>
         </figure>
         <figure>
-          <img src="dosiersystem-steuerungsgehaeuse-offen-bildschirmrueckseite.jpg" alt="Rückseite des Touchdisplays mit Raspberry Pi 5" />
+          <img src="dosiersystem/dosiersystem-steuerungsgehaeuse-offen-bildschirmrueckseite.jpg" alt="Rückseite des Touchdisplays mit Raspberry Pi 5" />
           <figcaption>Display-Rückseite mit montiertem Raspberry Pi 5, HDMI- und USB-Touch-Anbindung.</figcaption>
         </figure>
       </div>
@@ -498,11 +498,11 @@
 
       <div class="gallery-2">
         <figure>
-          <img src="dosiesystem-dosiermengenkalibrierung.jpg" alt="Dosierkopf über der Waage während der Kalibrierung" />
+          <img src="dosiersystem/dosiesystem-dosiermengenkalibrierung.jpg" alt="Dosierkopf über der Waage während der Kalibrierung" />
           <figcaption>Dosierkopf (Festo VYKA) in Position über dem Auffanggefäß auf der integrierten Wägezelle.</figcaption>
         </figure>
         <figure>
-          <img src="dosiesystem-kalibrierung-dosiermenge.jpg" alt="Detailaufnahme der Dosierdüse über dem Probenbehälter" />
+          <img src="dosiersystem/dosiesystem-kalibrierung-dosiermenge.jpg" alt="Detailaufnahme der Dosierdüse über dem Probenbehälter" />
           <figcaption>Detailaufnahme der Nadelpositionierung an der Kalibrierposition (X=236,7 mm, Y=31,6 mm, Z=−133,0 mm).</figcaption>
         </figure>
       </div>
@@ -605,7 +605,7 @@
       </div>
 
       <figure>
-        <img src="doselab-verdrahtungsplan-uebersicht.jpeg" alt="Schematischer System-Verdrahtungsplan von DoseLab" />
+        <img src="dosiersystem/doselab-verdrahtungsplan-uebersicht.jpeg" alt="Schematischer System-Verdrahtungsplan von DoseLab" />
         <figcaption>Schematischer System-Verdrahtungsplan: Zusammenspiel von Raspberry Pi 5, Arduino Giga R1, Pegelwandler, TB6600-Treibern, Netzteilen (24 V / 5 V), NAU7802-Waage sowie Festo PGVA, VAEM und VYKA.</figcaption>
       </figure>
     </section>
@@ -621,11 +621,11 @@
 
       <div class="gallery-2">
         <figure>
-          <img src="dosiersystem-cad-waage.jpg" alt="CAD-Ansicht des 3D-gedruckten Waagengehäuses" />
+          <img src="dosiersystem/dosiersystem-cad-waage.jpg" alt="CAD-Ansicht des 3D-gedruckten Waagengehäuses" />
           <figcaption>CAD-Entwurf der 3D-gedruckten 50-g-Waage mit runder Waagschale.</figcaption>
         </figure>
         <figure>
-          <img src="dosiersystem-cad-waage-schnitt.jpg" alt="CAD-Schnittansicht der Waage mit Wägezelle" />
+          <img src="dosiersystem/dosiersystem-cad-waage-schnitt.jpg" alt="CAD-Schnittansicht der Waage mit Wägezelle" />
           <figcaption>Schnittansicht: Lagerung des Dehnungsmessstreifen-Balkens und mechanische Krafteinleitung.</figcaption>
         </figure>
       </div>
@@ -784,26 +784,26 @@ Serial.println(displayedWeight_mg, 2);</code></pre>
 
       <div class="gallery-2">
         <figure>
-          <img src="dosiersystem-startseite.jpeg" alt="DoseLab Startseite / Hauptmenü" />
+          <img src="dosiersystem/dosiersystem-startseite.jpeg" alt="DoseLab Startseite / Hauptmenü" />
           <figcaption>Hauptmenü mit Schnellzugriff auf alle Module, Tippbetrieb (X/Y/Z), Schrittweiten und Live-Status (Not-Aus, Referenz, Behälterdruck).</figcaption>
         </figure>
         <figure>
-          <img src="dosiersystem-automatisiertes-befuellen.jpeg" alt="DoseLab Automatikbetrieb" />
+          <img src="dosiersystem/dosiersystem-automatisiertes-befuellen.jpeg" alt="DoseLab Automatikbetrieb" />
           <figcaption>Automatikbetrieb: Startposition, Probenträgerformat (z. B. 4×4 Raster mit 9 mm Abstand), Anzahl der Trays (2×2) und Steuerung.</figcaption>
         </figure>
       </div>
 
       <div class="gallery-3">
         <figure>
-          <img src="dosiersystem-kalibrierung-dosiermenge.jpeg" alt="DoseLab Kalibrierungsmenü" />
+          <img src="dosiersystem/dosiersystem-kalibrierung-dosiermenge.jpeg" alt="DoseLab Kalibrierungsmenü" />
           <figcaption>Kalibrierung: Waagen-Abgleich, Druck-/Zeitvorgaben, Toleranz, Log-Ausgabe und ermittelte Dosierzeit.</figcaption>
         </figure>
         <figure>
-          <img src="dosiersystem-freies-dosieren.jpeg" alt="DoseLab Manuelles Dosieren" />
+          <img src="dosiersystem/dosiersystem-freies-dosieren.jpeg" alt="DoseLab Manuelles Dosieren" />
           <figcaption>Freies / Manuelles Dosieren: Direkte Ventilauslösung, Tara und Ist-Druck-Rückmeldung.</figcaption>
         </figure>
         <figure>
-          <img src="dosiersystem-reinigen-befuellen.jpeg" alt="DoseLab Reinigungsmenü" />
+          <img src="dosiersystem/dosiersystem-reinigen-befuellen.jpeg" alt="DoseLab Reinigungsmenü" />
           <figcaption>Reinigung & Behälterwechsel: Druckloses Öffnen des Behälters sowie automatischer Spülzyklus.</figcaption>
         </figure>
       </div>
@@ -821,7 +821,7 @@ Serial.println(displayedWeight_mg, 2);</code></pre>
 
       <div class="media-row">
         <figure>
-          <img src="dosiersystem-statistische-auswertung.jpeg" alt="DoseLab Statistische Auswertung mit Matplotlib-Plot" />
+          <img src="dosiersystem/dosiersystem-statistische-auswertung.jpeg" alt="DoseLab Statistische Auswertung mit Matplotlib-Plot" />
           <figcaption>Statistische Auswertung einer 10er-Messreihe direkt auf dem DoseLab-Touchscreen: Mittelwert 50,00 mg, Standardabweichung 0,35 mg (Min 49,43 mg / Max 50,53 mg).</figcaption>
         </figure>
         <div>
@@ -870,3 +870,4 @@ Serial.println(displayedWeight_mg, 2);</code></pre>
 
 </body>
 </html>
+```[cite: 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 16, 17, 18, 19, 25, 26, 42, 43, 44]
