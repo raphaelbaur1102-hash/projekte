@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CNC-Projekte – Raphael Baur</title>
+  <meta name="description" content="Sammlung eigener CNC-Fräs- und Gravurprojekte von Raphael Baur – den Anfang macht ein personalisiertes Bambus-Schneidebrett aus Fusion 360 CAM." />
+  <link rel="icon" type="image/png" href="images-in-general/favicon.png" />
+  <style>
+    :root {
+      --bg: #0b0c10;
+      --bg-card: #141922;
+      --bg-card-alt: #1a212d;
+      --text: #e6edf3;
+      --text-muted: #9fb0c0;
+      --accent: #67e8f9;
+      --accent-soft: rgba(103, 232, 249, 0.12);
+      --border: rgba(255, 255, 255, 0.12);
+      --warn: #fbbf24;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 4.5rem;
+    }
+
+    header.site-header {
+      position: sticky;
+      top: 0;
+      background: rgba(11, 12, 16, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      z-index: 1000;
+    }
+    .navbar {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+    }
+    .logo img {
+      height: 34px;
+      width: auto;
+      display: block;
+      border-radius: 4px;
+    }
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 1.75rem;
+    }
+    .nav-links a {
+      color: #d1d5db;
+      text-decoration: none;
+      font-size: 0.96rem;
+    }
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #fff;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    .hero {
+      padding: 2.5rem 0 2rem;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(103, 232, 249, 0.07) 0%, rgba(11, 12, 16, 0) 100%);
+    }
+    .back-link {
+      display: inline-block;
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.95rem;
+      margin-bottom: 0.9rem;
+    }
+    .back-link:hover { text-decoration: underline; }
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(103, 232, 249, 0.35);
+      padding: 0.22rem 0.68rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 0.7rem;
+    }
+    h1 {
+      font-size: clamp(1.85rem, 3.6vw, 2.55rem);
+      line-height: 1.18;
+      margin-bottom: 0.65rem;
+    }
+    .subtitle {
+      color: var(--text-muted);
+      max-width: 74ch;
+      font-size: 1.04rem;
+    }
+
+    section.project-block {
+      margin: 2.6rem 0;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.75rem;
+    }
+    .project-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1.15rem;
+      padding-bottom: 0.9rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .project-head h2 {
+      font-size: 1.5rem;
+      color: #fff;
+      margin-bottom: 0.25rem;
+    }
+    .project-meta {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .specs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.85rem;
+      margin: 1.1rem 0 1.35rem;
+    }
+    .spec-card {
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.75rem 0.95rem;
+    }
+    .spec-label {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+    .spec-value {
+      font-size: 0.98rem;
+      font-weight: 600;
+      margin-top: 0.15rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.2rem;
+      margin: 1rem 0 1.3rem;
+    }
+    @media (max-width: 780px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    ul.clean-list {
+      margin: 0.35rem 0 0.5rem 1.25rem;
+    }
+    ul.clean-list li {
+      margin-bottom: 0.45rem;
+      color: #dbe4ec;
+    }
+
+    .callout {
+      background: var(--bg-card-alt);
+      border-left: 4px solid var(--warn);
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      border-radius: 0 10px 10px 0;
+      padding: 0.95rem 1.15rem;
+      color: #e6edf3;
+    }
+    .callout strong {
+      display: block;
+      margin-bottom: 0.25rem;
+      color: var(--warn);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    @media (max-width: 900px) {
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 580px) {
+      .gallery-grid { grid-template-columns: 1fr; }
+      .nav-links { gap: 1rem; }
+    }
+
+    figure {
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    figure img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+      background: #0b0d12;
+      cursor: zoom-in;
+    }
+    figcaption {
+      padding: 0.6rem 0.85rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-top: 1.2rem;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.58rem 1.05rem;
+      border-radius: 8px;
+      border: 1px solid rgba(103, 232, 249, 0.45);
+      background: var(--accent-soft);
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.92rem;
+    }
+    .btn:hover { background: rgba(103, 232, 249, 0.22); }
+    .btn--subtle {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.04);
+      border-color: var(--border);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 12, 0.92);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding: 2rem;
+      z-index: 2000;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: min(94vw, 1200px);
+      max-height: 82vh;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      cursor: zoom-out;
+    }
+    .lightbox-caption {
+      margin-top: 0.85rem;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      text-align: center;
+      max-width: 78ch;
+    }
+    .lightbox-close {
+      position: fixed;
+      top: 1.15rem;
+      right: 1.4rem;
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: #fff;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    footer {
+      max-width: 1140px;
+      margin: 3rem auto 0;
+      padding: 1.25rem 1.5rem 0;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar" aria-label="Hauptnavigation">
+      <a href="index.html" class="logo" aria-label="Startseite Raphael Baur">
+        <img src="images-in-general/logo.png" alt="RB Logo">
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Start</a></li>
+        <li><a href="astro.html">Astro</a></li>
+        <li><a href="projekte.html" class="active">Projekte</a></li>
+        <li><a href="ueber-mich.html">Über mich</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <header class="hero">
+    <div class="container">
+      <a class="back-link" href="projekte.html">← Zurück zur Projektübersicht</a>
+      <div><span class="badge">Sammlung · CAD, CAM &amp; Fräsen</span></div>
+      <h1>CNC-Projekte</h1>
+      <p class="subtitle">
+        Gesammelte Fräs- und Gravurarbeiten auf der eigenen CNC – von Einzelstücken und Geschenken bis zu kleinen Werkstatt-Teilen.
+      </p>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="project-block" id="schneidebrett-gravur">
+      <div class="project-head">
+        <div>
+          <span class="badge">Projekt #01 · Geschenk &amp; CAM</span>
+          <h2>Personalisiertes Bambus-Schneidebrett („Chef de Pump“)</h2>
+          <div class="project-meta">KI-gestütztes Motiv, CAM-Programmierung in Fusion 360 und Fräsgravur auf der CNC</div>
+        </div>
+      </div>
+
+      <p>
+        Ein Geburtstagsgeschenk mit persönlichem Bezug: Das Motiv entstand zügig per KI, wurde in Fusion 360 für die
+        CAM-Programmierung vorbereitet und als NC-Code ausgegeben. Auf der CNC lief die Gravur anschließend in Bambus mit
+        einem 1,8-mm-Fräser.
+      </p>
+
+      <div class="specs-grid">
+        <div class="spec-card">
+          <div class="spec-label">Werkstück</div>
+          <div class="spec-value">Bambus-Schneidebrett</div>
+        </div>
+        <div class="spec-card">
+          <div class="spec-label">CAD / CAM</div>
+          <div class="spec-value">Fusion 360 (NC-Code)</div>
+        </div>
+        <div class="spec-card">
+          <div class="spec-label">Werkzeug</div>
+          <div class="spec-value">1,8-mm-Fräser</div>
+        </div>
+        <div class="spec-card">
+          <div class="spec-label">Motiv</div>
+          <div class="spec-value">KI-Entwurf + Typo</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <ul class="clean-list">
+          <li><strong>Workflow:</strong> Motiv mit KI generiert, in Fusion 360 sauber ausgerichtet und die Werkzeugwege für die Gravur erzeugt.</li>
+          <li><strong>Aufspannung:</strong> Flach auf dem T-Nut-Tisch fixiert, damit Spindel und Fräser sicher über die gesamte Fläche laufen.</li>
+          <li><strong>Ergebnis:</strong> Klare Konturen im Bambus – unspektakulär im Ablauf, aber als Einzelstück genau richtig.</li>
+        </ul>
+        <div class="callout">
+          <strong>Praxis-Notiz</strong>
+          Bei verleimtem Bambus entscheiden Spindellauf, Vorschub und Spanabfuhr darüber, ob Kanten sauber bleiben oder
+          ausfasern – ein kurzer Testlauf auf Restmaterial spart Nerven.
+        </div>
+      </div>
+
+      <div class="gallery-grid">
+        <figure>
+          <img src="cnc-projekte/cnc-schneidebrett-fusion.jpg" alt="Motivvorbereitung und Platzierung des Schneidebretts in Fusion 360" />
+          <figcaption>Vorbereitung des Motivs und Ausrichtung in Fusion 360.</figcaption>
+        </figure>
+        <figure>
+          <img src="cnc-projekte/cnc-schneidebrett-bearbeitung.jpg" alt="Bambus-Schneidebrett gespannt auf dem T-Nut-Tisch unter der CNC-Spindel" />
+          <figcaption>Aufspannung unter der Spindel auf der CNC.</figcaption>
+        </figure>
+        <figure>
+          <img src="cnc-projekte/cnc-schneidebrett-fertig.jpg" alt="Fertig gefrästes Bambus-Schneidebrett mit Motiv Chef de Pump" />
+          <figcaption>Fertiges Schneidebrett nach dem Fräsen.</figcaption>
+        </figure>
+      </div>
+
+      <div class="actions">
+        <a class="btn btn--subtle" href="projekt-cnc.html">Neuaufbau der CNC ansehen</a>
+        <a class="btn btn--subtle" href="projekte.html">Zurück zu Projekte</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>CNC-Projekte – Raphael Baur.</p>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Bildansicht">
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Schließen">&times;</button>
+    <img id="lightboxImg" src="" alt="" />
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
+
+  <script>
+    (function () {
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightboxImg');
+      const lightboxCaption = document.getElementById('lightboxCaption');
+      const closeBtn = document.getElementById('lightboxClose');
+
+      document.querySelectorAll('figure img').forEach((img) => {
+        img.addEventListener('click', () => {
+          const fig = img.closest('figure');
+          const caption = fig ? fig.querySelector('figcaption') : null;
+          lightboxImg.src = img.currentSrc || img.src;
+          lightboxImg.alt = img.alt || '';
+          lightboxCaption.textContent = caption ? caption.textContent : img.alt || '';
+          lightbox.classList.add('open');
+        });
+      });
+
+      function closeLightbox() {
+        lightbox.classList.remove('open');
+        lightboxImg.src = '';
+      }
+
+      closeBtn.addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox || e.target === lightboxImg) closeLightbox();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
+      });
+    })();
+  </script>
+</body>
+</html>
