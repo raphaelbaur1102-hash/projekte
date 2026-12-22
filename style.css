@@ -224,7 +224,7 @@ footer a:hover {
   cursor: zoom-out;
 }
 
-@media (max-width: 768px), (orientation: landscape) and (max-height: 540px) {
+@media (max-width: 900px), (orientation: landscape) and (max-width: 900px) {
   .lightbox {
     height: 100vh;
     height: 100dvh;
