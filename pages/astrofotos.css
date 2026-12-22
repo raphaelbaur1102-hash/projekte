@@ -1,0 +1,280 @@
+* {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            min-height: 100vh;
+            background-color: #0b0c10;
+            color: #ffffff;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+        }
+
+        /* --- Navigation --- */
+        header {
+            position: sticky;
+            top: 0;
+            width: 100%;
+            background: rgba(11, 12, 16, 0.85);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 1000;
+        }
+        .navbar {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+        .logo img {
+            height: 36px;
+            width: auto;
+            display: block;
+            border-radius: 4px;
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        .nav-links a {
+            color: #d1d5db;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: color 0.3s ease;
+        }
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #ffffff;
+        }
+
+        /* --- Seiteninhalt --- */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2.5rem 2rem 4rem;
+        }
+        .breadcrumb {
+            font-size: 0.9rem;
+            color: #9ca3af;
+            margin-bottom: 0.6rem;
+        }
+        .breadcrumb a {
+            color: #67e8f9;
+            text-decoration: none;
+        }
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+        .page-header {
+            margin-bottom: 1.5rem;
+        }
+        .page-header h1 {
+            font-size: 2rem;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.4rem;
+        }
+        .page-header p {
+            color: #9ca3af;
+        }
+
+        /* --- Filterleiste --- */
+        .filters {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 1.75rem;
+        }
+        .filter-btn {
+            padding: 7px 14px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            background: rgba(255, 255, 255, 0.04);
+            color: #e5e7eb;
+            font-size: 0.92rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .filter-btn:hover {
+            border-color: rgba(103, 232, 249, 0.45);
+            background: rgba(255, 255, 255, 0.08);
+        }
+        .filter-btn.active {
+            border-color: #67e8f9;
+            background: rgba(103, 232, 249, 0.15);
+            color: #ffffff;
+        }
+
+        /* --- Galerie-Grid --- */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 1.25rem;
+        }
+        .photo-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+        .photo-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(103, 232, 249, 0.45);
+        }
+        .photo-card img {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+            display: block;
+            background: #11131a;
+        }
+        .photo-meta {
+            padding: 0.9rem 1rem 1rem;
+        }
+        .photo-title {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 0.2rem;
+        }
+        .photo-sub {
+            font-size: 0.88rem;
+            color: #67e8f9;
+            margin-bottom: 0.45rem;
+        }
+        .photo-setup {
+            font-size: 0.84rem;
+            color: #9ca3af;
+        }
+
+        /* --- Lightbox / Detailansicht --- */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(6, 7, 11, 0.96);
+            backdrop-filter: blur(10px);
+            z-index: 2000;
+            display: none;
+            flex-direction: column;
+            padding: 1rem 1.25rem 1.5rem;
+            overflow-y: auto;
+        }
+        .lightbox.open {
+            display: flex;
+        }
+        .lightbox-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        .back-btn {
+            padding: 8px 14px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.08);
+            color: #ffffff;
+            font-size: 0.95rem;
+            cursor: pointer;
+        }
+        .back-btn:hover {
+            border-color: #67e8f9;
+        }
+        .lightbox-counter {
+            color: #9ca3af;
+            font-size: 0.92rem;
+        }
+        .lightbox-stage {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 56px minmax(0, 1fr) 56px;
+            align-items: center;
+            gap: 0.75rem;
+            min-height: 0;
+        }
+        .nav-arrow {
+            height: 64px;
+            width: 56px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            background: rgba(255, 255, 255, 0.06);
+            color: #ffffff;
+            font-size: 2rem;
+            line-height: 1;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .nav-arrow:hover {
+            border-color: #67e8f9;
+            background: rgba(103, 232, 249, 0.15);
+        }
+        .lightbox-image-wrap {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            max-height: 70vh;
+        }
+        .lightbox-image-wrap img {
+            max-width: 100%;
+            max-height: 70vh;
+            width: auto;
+            height: auto;
+            border-radius: 10px;
+            display: block;
+        }
+        .lightbox-info {
+            margin-top: 1.1rem;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 12px;
+            padding: 1rem 1.25rem;
+        }
+        .lightbox-info h2 {
+            font-size: 1.35rem;
+            margin-bottom: 0.25rem;
+        }
+        .lightbox-facts {
+            color: #67e8f9;
+            font-size: 0.94rem;
+            margin-bottom: 0.5rem;
+        }
+        .lightbox-desc {
+            color: #d1d5db;
+            font-size: 0.96rem;
+            margin-bottom: 0.45rem;
+        }
+        .lightbox-gear {
+            color: #9ca3af;
+            font-size: 0.88rem;
+        }
+
+        @media (max-width: 700px) {
+            .navbar { padding: 1rem; }
+            .logo img { height: 30px; }
+            .nav-links { gap: 1rem; }
+            .nav-links a { font-size: 0.9rem; }
+            .container { padding: 2rem 1.25rem 3rem; }
+            .lightbox-stage {
+                grid-template-columns: 42px minmax(0, 1fr) 42px;
+                gap: 0.35rem;
+            }
+            .nav-arrow {
+                width: 42px;
+                height: 52px;
+                font-size: 1.5rem;
+            }
+        }

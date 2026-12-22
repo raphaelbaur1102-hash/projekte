@@ -1,0 +1,241 @@
+*, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            min-height: 100vh;
+            background-color: #0b0c10;
+            color: #ffffff;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.65;
+        }
+
+        /* --- Navigation --- */
+        header {
+            position: sticky;
+            top: 0;
+            width: 100%;
+            background: rgba(11, 12, 16, 0.85);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 1000;
+        }
+        .navbar {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+        .logo img {
+            height: 36px;
+            width: auto;
+            display: block;
+            border-radius: 4px;
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        .nav-links a {
+            color: #d1d5db;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: color 0.3s ease;
+        }
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #ffffff;
+        }
+
+        /* --- Seiteninhalt --- */
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+        .breadcrumb {
+            font-size: 0.9rem;
+            color: #9ca3af;
+            margin-bottom: 0.75rem;
+        }
+        .breadcrumb a {
+            color: #67e8f9;
+            text-decoration: none;
+        }
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+        .page-header {
+            margin-bottom: 2.5rem;
+        }
+        .page-header h1 {
+            font-size: 2.3rem;
+            letter-spacing: 0.8px;
+            margin-bottom: 0.75rem;
+        }
+        .page-header p {
+            color: #cbd5e1;
+            max-width: 72ch;
+            font-size: 1.05rem;
+        }
+
+        .status-badge {
+            display: inline-block;
+            margin-bottom: 1rem;
+            padding: 0.28rem 0.8rem;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #fde047;
+            background: rgba(250, 204, 21, 0.12);
+            border: 1px solid rgba(250, 204, 21, 0.35);
+        }
+
+        .panel {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 1.75rem;
+            margin-bottom: 2rem;
+        }
+        .panel h2 {
+            font-size: 1.5rem;
+            margin-bottom: 0.85rem;
+            letter-spacing: 0.3px;
+        }
+        .panel h3 {
+            font-size: 1.12rem;
+            margin: 1.15rem 0 0.45rem;
+            color: #67e8f9;
+        }
+        .panel p {
+            color: #d1d5db;
+            margin-bottom: 0.95rem;
+        }
+        .panel p:last-child {
+            margin-bottom: 0;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.25rem;
+            margin-top: 1rem;
+        }
+        .info-card {
+            background: rgba(255, 255, 255, 0.025);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 10px;
+            padding: 1.2rem;
+        }
+        .info-card h3 {
+            margin-top: 0;
+            margin-bottom: 0.45rem;
+            font-size: 1.08rem;
+        }
+        .info-card p {
+            font-size: 0.95rem;
+            color: #cbd5e1;
+        }
+
+        .steps {
+            list-style: none;
+            counter-reset: step;
+            display: grid;
+            gap: 0.9rem;
+            margin-top: 0.75rem;
+        }
+        .steps li {
+            counter-increment: step;
+            position: relative;
+            padding: 0.95rem 1.1rem 0.95rem 3.1rem;
+            background: rgba(255, 255, 255, 0.025);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            color: #d1d5db;
+        }
+        .steps li::before {
+            content: counter(step);
+            position: absolute;
+            left: 1rem;
+            top: 0.95rem;
+            width: 1.55rem;
+            height: 1.55rem;
+            border-radius: 50%;
+            background: rgba(103, 232, 249, 0.16);
+            border: 1px solid rgba(103, 232, 249, 0.5);
+            color: #67e8f9;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .bullet-list {
+            list-style: none;
+            display: grid;
+            gap: 0.55rem;
+            margin-top: 0.6rem;
+            color: #d1d5db;
+        }
+        .bullet-list li::before {
+            content: "• ";
+            color: #67e8f9;
+        }
+
+        .structure-box {
+            background: rgba(5, 6, 9, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 1.15rem 1.35rem;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.9rem;
+            color: #cbd5e1;
+            overflow-x: auto;
+            white-space: pre;
+            line-height: 1.6;
+            margin-top: 0.75rem;
+        }
+
+        .callout {
+            background: rgba(103, 232, 249, 0.06);
+            border: 1px solid rgba(103, 232, 249, 0.25);
+            border-radius: 12px;
+            padding: 1.4rem 1.6rem;
+            color: #e2e8f0;
+        }
+        .callout a {
+            color: #67e8f9;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .callout a:hover {
+            text-decoration: underline;
+        }
+
+        code {
+            color: #e2e8f0;
+            background: rgba(255, 255, 255, 0.07);
+            padding: 0.1rem 0.35rem;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        @media (max-width: 600px) {
+            .navbar { padding: 1rem; }
+            .logo img { height: 30px; }
+            .nav-links { gap: 1rem; }
+            .nav-links a { font-size: 0.9rem; }
+            .container { padding: 2.5rem 1.25rem; }
+            .page-header h1 { font-size: 1.85rem; }
+        }
