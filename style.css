@@ -28,13 +28,10 @@ body {
 }
 
 header {
-  position: sticky;
-  top: 0;
+  position: relative;
   width: 100%;
-  background: rgba(11, 12, 16, 0.96);
-  backdrop-filter: blur(10px);
+  background: #0f1419;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  z-index: 1000;
 }
 
 .navbar {

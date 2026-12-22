@@ -27,6 +27,9 @@
     }
 
     header.hero {
+      position: relative;
+      z-index: auto;
+      backdrop-filter: none;
       padding: 3.2rem 0 2.3rem;
       border-bottom: 1px solid var(--border);
       background: linear-gradient(180deg, rgba(56,189,248,0.08) 0%, rgba(15,20,25,0) 100%);
