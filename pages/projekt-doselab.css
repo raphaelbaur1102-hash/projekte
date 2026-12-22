@@ -12,13 +12,20 @@
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 0;
+      overflow: visible;
+    }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.65;
       padding-bottom: 5rem;
+      margin: 0;
+      overflow: visible;
+      overflow-y: visible;
     }
 
     .container {
@@ -32,6 +39,12 @@
       position: relative;
       z-index: auto;
       backdrop-filter: none;
+      margin: 0;
+      overflow: visible;
+      overflow-x: visible;
+      overflow-y: visible;
+      clip: auto;
+      transform: none;
       padding: 3.5rem 0 2.5rem;
       border-bottom: 1px solid var(--border);
       background: linear-gradient(180deg, rgba(56,189,248,0.08) 0%, rgba(15,20,25,0) 100%);
@@ -42,6 +55,9 @@
       text-decoration: none;
       font-size: 0.95rem;
       margin-bottom: 1.2rem;
+      margin-top: 0;
+      scroll-margin-top: 0;
+      transform: none;
     }
     .back-link:hover { text-decoration: underline; }
     .badge {
