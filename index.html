@@ -39,7 +39,78 @@
                 <a href="allsky-sensoren.html" class="btn btn--subtle btn--small">Sensordaten</a>
             </div>
         </section>
+
+    <section class="showcase-marquee" aria-label="Ausgewählte Projekte">
+        <div class="showcase-track">
+            <div class="showcase-group">
+                <figure class="showcase-item">
+                    <a class="showcase-link" href="allsky.html">
+                        <img src="allsky/allsky-render.jpg" alt="3D-Render der Allsky-Station" loading="lazy">
+                        <figcaption>Allsky-Station</figcaption>
+                    </a>
+                </figure>
+                <figure class="showcase-item">
+                    <a class="showcase-link" href="projekt-cnc-projekte.html">
+                        <img src="cnc/cnc-cad-gesamtansicht.jpg" alt="CAD-Gesamtansicht der Eigenbau-CNC" loading="lazy">
+                        <figcaption>Eigenbau-CNC</figcaption>
+                    </a>
+                </figure>
+                <figure class="showcase-item">
+                    <a class="showcase-link" href="projekt-gravur.html">
+                        <img src="gravur/holzschild-im-rahmen-mezger-beleuchtet.jpg" alt="Beleuchtetes Holzschild Familie Mezger im Rahmen" loading="lazy">
+                        <figcaption>Holzschild Mezger</figcaption>
+                    </a>
+                </figure>
+                <figure class="showcase-item">
+                    <a class="showcase-link" href="projekt-gravur.html">
+                        <img src="gravur/korkplatten-und-bambus-geschirr.jpg" alt="Gravierter Geschenksatz aus Bambusgeschirr und Korkplatten" loading="lazy">
+                        <figcaption>Bambus und Kork</figcaption>
+                    </a>
+                </figure>
+                <figure class="showcase-item">
+                    <a class="showcase-link" href="projekt-doselab.html">
+                        <img src="dosiersystem/dosiersystem-cad-raeumlich.jpg" alt="Räumliche CAD-Ansicht des Dosiersystems" loading="lazy">
+                        <figcaption>Dosiersystem</figcaption>
+                    </a>
+                </figure>
+                <figure class="showcase-item">
+                    <a class="showcase-link" href="projekt-3d-druck.html">
+                        <img src="drei-d-druck-projekte/schirmlampe-mit-stuetzstruktur.jpg" alt="Schirmlampe mit 3D-Druck-Stützstruktur" loading="lazy">
+                        <figcaption>Schirmlampe</figcaption>
+                    </a>
+                </figure>
+                <figure class="showcase-item">
+                    <a class="showcase-link" href="projekt-gravur.html">
+                        <img src="gravur/holzscheibe-opa.jpg" alt="Gravierte Holzscheibe Opa's Piepshow" loading="lazy">
+                        <figcaption>Holzscheibe Opa</figcaption>
+                    </a>
+                </figure>
+                <figure class="showcase-item">
+                    <a class="showcase-link" href="astro-hubsaeule.html">
+                        <img src="hubsaeule/hubsauele-mit-eq6-eingefahren.jpg" alt="Hubsäule mit EQ6-Montierung eingefahren" loading="lazy">
+                        <figcaption>Hubsäule EQ6</figcaption>
+                    </a>
+                </figure>
+                <figure class="showcase-item">
+                    <a class="showcase-link" href="sternwarte.html">
+                        <img src="sternwarte/sternwarte-cad-steuerungsseite.jpg" alt="CAD-Ansicht der Steuerungsseite der Sternwarte" loading="lazy">
+                        <figcaption>Sternwarte</figcaption>
+                    </a>
+                </figure>
+            </div>
+        </div>
+    </section>
     </main>
+
+    <script>
+        const marqueeTrack = document.querySelector('.showcase-track');
+        if (marqueeTrack) {
+            const marqueeGroup = marqueeTrack.querySelector('.showcase-group');
+            const marqueeClone = marqueeGroup.cloneNode(true);
+            marqueeClone.setAttribute('aria-hidden', 'true');
+            marqueeTrack.appendChild(marqueeClone);
+        }
+    </script>
 
     <footer>
         <div class="footer-inner">

@@ -11,10 +11,10 @@
 
   const triggerSelector =
     ".js-lightbox, .gallery img, .portrait-figure img, .screenshot-figure img, [data-lightbox]";
-  let triggers = Array.from(document.querySelectorAll(triggerSelector));
-  if (!triggers.length) {
-    triggers = Array.from(document.querySelectorAll("figure img"));
-  }
+  const triggers = Array.from(document.querySelectorAll(triggerSelector))
+    .filter(function (trigger) {
+      return !trigger.closest(".showcase-strip, .showcase-marquee");
+    });
 
   if (!triggers.length) return;
 
