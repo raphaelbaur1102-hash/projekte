@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>3D-Druck-Projekte – Raphael Baur</title>
-  <meta name="description" content="Sammlung eigener 3D-Druck-Projekte von Raphael Baur: Print-in-Place SpiralTable Lamp und bohrfreier Sensorhalter für das Garagentor mit AAA-Batteriedummy." />
+  <meta name="description" content="Sammlung eigener 3D-Druck-Projekte von Raphael Baur: Print-in-Place SpiralTable Lamp, bohrfreier Garagentor-Sensorhalter und Wandadapter für die Siedle Vario Gegensprechanlage." />
   <link rel="icon" type="image/png" href="images-in-general/favicon.png" />
   <style>
     :root {
@@ -206,11 +206,15 @@
       gap: 1rem;
       margin-top: 1rem;
     }
+    .gallery-grid--2 {
+      grid-template-columns: repeat(2, 1fr);
+    }
     @media (max-width: 900px) {
       .gallery-grid { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 580px) {
-      .gallery-grid { grid-template-columns: 1fr; }
+      .gallery-grid,
+      .gallery-grid--2 { grid-template-columns: 1fr; }
       .nav-links { gap: 1rem; }
     }
 
@@ -501,6 +505,78 @@
       </div>
     </section>
 
+    <section class="project-block" id="siedle-vario-wandadapter">
+      <div class="project-head">
+        <div>
+          <span class="badge">Projekt #03 · Renovierung &amp; Adapter</span>
+          <h2>Siedle Vario Sprechanlagen-Wandadapter</h2>
+          <div class="project-meta">Passgenauer 3D-Druck-Adapter für alte Unterputzdosen – ohne Verputzen oder Tapezieren</div>
+        </div>
+      </div>
+
+      <p>
+        Beim Austausch der alten, deutlich größeren „knochenförmigen“ Gegensprechstellen im gesamten Haus gegen moderne
+        Siedle-Geräte gab es keinen passenden Adapter mit sauberem Wandanschluss. Da die Wände teilweise aus 3-mm-Reibputz
+        oder Tapete bestehen, hätte sonst überall nachgearbeitet, neu verputzt oder tapeziert werden müssen – der
+        selbst konstruierte 3D-Druck-Adapter löst das sauber in einem Schritt.
+      </p>
+
+      <div class="specs-grid">
+        <div class="spec-card">
+          <div class="spec-label">Material</div>
+          <div class="spec-value">PLA matt weiß</div>
+        </div>
+        <div class="spec-card">
+          <div class="spec-label">Konstruktionszeit</div>
+          <div class="spec-value">ca. 15 min</div>
+        </div>
+        <div class="spec-card">
+          <div class="spec-label">Druckzeit</div>
+          <div class="spec-value">ca. 2 h pro Adapter</div>
+        </div>
+        <div class="spec-card">
+          <div class="spec-label">Prinzip</div>
+          <div class="spec-value">Steck-Adapter für alte Putzdose</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <ul class="clean-list">
+          <li><strong>Problem gelöst ohne Baustelle:</strong> Deckt die zu große Öffnung der alten Putzdose sauber ab und spart das Ausbessern von Reibputz und Tapete.</li>
+          <li><strong>Aufbau:</strong> Die Rückseite greift passgenau in die vorhandene Dose ein, während die Front eine bündige Aufnahme inklusive Kabeldurchführung für die neue Sprechstelle bietet.</li>
+          <li><strong>Optik:</strong> In mattem Weiß gedruckt fügt sich der Adapter in allen Räumen unauffällig in die Wand ein.</li>
+        </ul>
+        <div class="callout">
+          <strong>Praxis-Vorteil</strong>
+          Schnell im CAD entworfen, reproduzierbar für alle Räume druckbar und bei Bedarf später spurlos wieder
+          entfernbar – deutlich entspannter als Spachteln und Streichen.
+        </div>
+      </div>
+
+      <div class="gallery-grid gallery-grid--2">
+        <figure>
+          <img src="drei-d-druck-projekte/sprechanlage-eingebaut.jpg" alt="Neue Siedle Gegensprechanlage eingebaut im matten weißen 3D-Druck-Adapter" />
+          <figcaption>Fertig eingebaut: der matte weiße Adapter deckt die alte Öffnung sauber ab.</figcaption>
+        </figure>
+        <figure>
+          <img src="drei-d-druck-projekte/sprechanlage-alte-putzdose.jpg" alt="Neue Sprechstelle lose in der zu großen alten Unterputzdose" />
+          <figcaption>Ausgangssituation: die moderne Sprechstelle ist deutlich kleiner als die alte Putzdose.</figcaption>
+        </figure>
+        <figure>
+          <img src="drei-d-druck-projekte/sprechanlage-cad-wandadapter-front.jpg" alt="CAD-Vorderansicht des Wandadapters mit Aussparung und Kabeldurchführung" />
+          <figcaption>CAD-Frontansicht mit vertiefter Aufnahme und zentraler Kabeldurchführung.</figcaption>
+        </figure>
+        <figure>
+          <img src="drei-d-druck-projekte/sprechanlage-cad-wandadapter-back.jpg" alt="CAD-Rückansicht des Wandadapters mit Passkontur für die Putzdose" />
+          <figcaption>CAD-Rückansicht: der Absatz zentriert den Adapter direkt in der alten Dose.</figcaption>
+        </figure>
+      </div>
+
+      <div class="actions">
+        <a class="btn btn--subtle" href="projekte.html">Zurück zu Projekte</a>
+      </div>
+    </section>
+
   </main>
 
   <footer>
@@ -547,3 +623,4 @@
   </script>
 </body>
 </html>
+```[cite: 29, 30, 31, 32]
