@@ -47,6 +47,7 @@
         <div class="lightbox-top">
             <button id="backBtn" class="back-btn" type="button">← Zurück zur Galerie</button>
             <span id="counter" class="lightbox-counter"></span>
+            <button id="infoToggle" class="info-toggle" type="button" aria-controls="lightboxInfo" aria-expanded="false" aria-label="Info anzeigen">i</button>
         </div>
 
         <div class="lightbox-stage">
@@ -62,7 +63,7 @@
             <button id="mobileNextBtn" class="nav-arrow" type="button" aria-label="Nächstes Bild">›</button>
         </div>
 
-        <div class="lightbox-info">
+        <div id="lightboxInfo" class="lightbox-info">
             <h2 id="infoTitle"></h2>
             <div id="infoFacts" class="lightbox-facts"></div>
             <p id="infoDesc" class="lightbox-desc"></p>
@@ -207,6 +208,7 @@
         const nextBtn = document.getElementById("nextBtn");
         const mobilePrevBtn = document.getElementById("mobilePrevBtn");
         const mobileNextBtn = document.getElementById("mobileNextBtn");
+        const infoToggle = document.getElementById("infoToggle");
 
         let activeFilter = "alle";
         let currentIndex = 0;
@@ -262,13 +264,25 @@
             currentIndex = index;
             updateLightbox();
             lightboxEl.classList.add("open");
+            lightboxEl.classList.remove("info-open");
+            infoToggle.setAttribute("aria-expanded", "false");
+            infoToggle.setAttribute("aria-label", "Info anzeigen");
             document.body.style.overflow = "hidden";
         }
 
         function closeLightbox() {
             lightboxEl.classList.remove("open");
+            lightboxEl.classList.remove("info-open");
+            infoToggle.setAttribute("aria-expanded", "false");
+            infoToggle.setAttribute("aria-label", "Info anzeigen");
             document.body.style.overflow = "";
         }
+
+        infoToggle.addEventListener("click", () => {
+            const isOpen = lightboxEl.classList.toggle("info-open");
+            infoToggle.setAttribute("aria-expanded", String(isOpen));
+            infoToggle.setAttribute("aria-label", isOpen ? "Info ausblenden" : "Info anzeigen");
+        });
 
         function stepPhoto(delta) {
             const list = getFilteredPhotos();
