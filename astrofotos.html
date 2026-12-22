@@ -57,6 +57,11 @@
             <button id="nextBtn" class="nav-arrow" type="button" aria-label="Nächstes Bild">›</button>
         </div>
 
+        <div class="lightbox-mobile-controls" aria-label="Bildnavigation">
+            <button id="mobilePrevBtn" class="nav-arrow" type="button" aria-label="Vorheriges Bild">‹</button>
+            <button id="mobileNextBtn" class="nav-arrow" type="button" aria-label="Nächstes Bild">›</button>
+        </div>
+
         <div class="lightbox-info">
             <h2 id="infoTitle"></h2>
             <div id="infoFacts" class="lightbox-facts"></div>
@@ -200,6 +205,8 @@
         const backBtn = document.getElementById("backBtn");
         const prevBtn = document.getElementById("prevBtn");
         const nextBtn = document.getElementById("nextBtn");
+        const mobilePrevBtn = document.getElementById("mobilePrevBtn");
+        const mobileNextBtn = document.getElementById("mobileNextBtn");
 
         let activeFilter = "alle";
         let currentIndex = 0;
@@ -282,9 +289,27 @@
         backBtn.addEventListener("click", closeLightbox);
         prevBtn.addEventListener("click", () => stepPhoto(-1));
         nextBtn.addEventListener("click", () => stepPhoto(1));
+        mobilePrevBtn.addEventListener("click", () => stepPhoto(-1));
+        mobileNextBtn.addEventListener("click", () => stepPhoto(1));
+
+        let touchStartX = 0;
+        let touchStartY = 0;
+        lightboxEl.addEventListener("touchstart", (e) => {
+            const touch = e.changedTouches[0];
+            touchStartX = touch.clientX;
+            touchStartY = touch.clientY;
+        }, { passive: true });
+        lightboxEl.addEventListener("touchend", (e) => {
+            const touch = e.changedTouches[0];
+            const deltaX = touch.clientX - touchStartX;
+            const deltaY = touch.clientY - touchStartY;
+            if (Math.abs(deltaX) > 50 && Math.abs(deltaX) > Math.abs(deltaY) * 1.25) {
+                stepPhoto(deltaX > 0 ? -1 : 1);
+            }
+        }, { passive: true });
 
         lightboxEl.addEventListener("click", (e) => {
-            if (e.target === lightboxEl) closeLightbox();
+            if (e.target === lightboxEl || e.target === lightboxImgEl) closeLightbox();
         });
 
         document.addEventListener("keydown", (e) => {

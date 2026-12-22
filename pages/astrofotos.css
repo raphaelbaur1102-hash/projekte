@@ -179,6 +179,7 @@
             align-items: center;
             gap: 1rem;
             margin-bottom: 1rem;
+            flex: 0 0 auto;
         }
         .back-btn {
             padding: 8px 14px;
@@ -260,6 +261,150 @@
         .lightbox-gear {
             color: #9ca3af;
             font-size: 0.88rem;
+        }
+        .lightbox-mobile-controls {
+            display: none;
+        }
+
+        @media (max-width: 768px) and (orientation: portrait) {
+            .lightbox {
+                width: 100%;
+                height: 100vh;
+                height: 100dvh;
+                min-height: 0;
+                overflow: hidden;
+                padding:
+                    max(0.5rem, env(safe-area-inset-top))
+                    max(0.75rem, env(safe-area-inset-right))
+                    max(0.5rem, env(safe-area-inset-bottom))
+                    max(0.75rem, env(safe-area-inset-left));
+            }
+            .lightbox-top {
+                min-height: 44px;
+                margin-bottom: 0.25rem;
+            }
+            .back-btn {
+                padding: 7px 10px;
+            }
+            .lightbox-stage {
+                display: flex;
+                flex: 1 1 auto;
+                min-height: 0;
+            }
+            .lightbox-stage > .nav-arrow {
+                display: none;
+            }
+            .lightbox-image-wrap {
+                min-height: 0;
+            }
+            .lightbox-image-wrap img {
+                max-height: 100%;
+                max-width: 100%;
+                width: auto;
+                height: auto;
+                object-fit: contain;
+            }
+            .lightbox-mobile-controls {
+                display: flex;
+                flex: 0 0 44px;
+                align-items: center;
+                justify-content: center;
+                gap: 0.75rem;
+            }
+            .lightbox-mobile-controls .nav-arrow {
+                width: 64px;
+                height: 38px;
+                border-radius: 999px;
+                font-size: 1.35rem;
+            }
+            .lightbox-info {
+                flex: 0 1 34%;
+                min-height: 0;
+                max-height: 34%;
+                margin-top: 0;
+                padding: 0.75rem 0.25rem 0.25rem;
+                background: rgba(255, 255, 255, 0.025);
+                border: 0;
+                border-top: 1px solid rgba(255, 255, 255, 0.12);
+                border-radius: 0;
+            }
+            .lightbox-info h2 {
+                font-size: 1.12rem;
+            }
+            .lightbox-desc {
+                font-size: 0.92rem;
+            }
+        }
+
+        @media (orientation: landscape) and (max-height: 540px) {
+            .lightbox {
+                display: none;
+                padding:
+                    max(0.35rem, env(safe-area-inset-top))
+                    max(0.5rem, env(safe-area-inset-right))
+                    max(0.35rem, env(safe-area-inset-bottom))
+                    max(0.5rem, env(safe-area-inset-left));
+                overflow: hidden;
+            }
+            .lightbox.open {
+                display: grid;
+                grid-template-columns: minmax(0, 58fr) minmax(220px, 42fr);
+                grid-template-rows: auto minmax(0, 1fr);
+                column-gap: 0.75rem;
+            }
+            .lightbox-top {
+                grid-column: 1 / -1;
+                grid-row: 1;
+                min-height: 40px;
+                margin-bottom: 0.25rem;
+            }
+            .back-btn {
+                padding: 5px 9px;
+            }
+            .lightbox-stage {
+                grid-column: 1;
+                grid-row: 2;
+                display: grid;
+                grid-template-columns: 44px minmax(0, 1fr) 44px;
+                gap: 0.35rem;
+                min-height: 0;
+                width: 100%;
+            }
+            .lightbox-image-wrap {
+                min-height: 0;
+                height: 100%;
+            }
+            .lightbox-image-wrap img {
+                max-height: 100%;
+                max-width: 100%;
+                object-fit: contain;
+            }
+            .nav-arrow {
+                width: 44px;
+                height: 54px;
+                font-size: 1.55rem;
+            }
+            .lightbox-mobile-controls {
+                display: none;
+            }
+            .lightbox-info {
+                grid-column: 2;
+                grid-row: 2;
+                width: 100%;
+                max-width: 42vw;
+                max-height: 100%;
+                margin: 0;
+                padding: 0.75rem 0.85rem;
+                overflow-y: auto;
+                overscroll-behavior: contain;
+            }
+            .lightbox-info h2 {
+                font-size: 1.05rem;
+            }
+            .lightbox-facts,
+            .lightbox-desc {
+                font-size: 0.86rem;
+            }
         }
 
         @media (max-width: 700px) {
