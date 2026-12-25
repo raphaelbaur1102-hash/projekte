@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Titan Dynamics Viper – Nachbau und ArduPilot-Tuning | Projektbeschreibung</title>
+  <meta name="description" content="Dokumentation der Umsetzung der Titan Dynamics Viper mit ArduPilot, Matek H743-WING, 4,5 kg Gesamtgewicht und laufendem Flugtuning.">
+  <link rel="icon" type="image/png" href="images-in-general/favicon.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="pages/projekt-vtol.css">
+  <script src="lightbox.js" defer></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <a class="back-link" href="projekte.html">← Zurück zur Projektübersicht</a>
+      <div><span class="badge">Laufendes Projekt · Tuning-Pause bis Frühjahr</span></div>
+      <h1>Titan Dynamics Viper – Nachbau, Umbauten &amp; Flugerprobung</h1>
+      <p class="subtitle">
+        Seit rund anderthalb Jahren wird die <strong>Titan Dynamics Viper</strong> mit eigenen Anpassungen umgesetzt und mit einem Matek H743-WING V3 sowie ArduPilot geflogen.
+        Das 4,5-kg-Fluggerät ist fertig gebaut, befindet sich aber noch in der Flugerprobung: <strong>QLoiter</strong> und
+        <strong>QStabilize</strong> funktionieren, das Schwingen ist für FBWA jedoch noch zu stark. Das weitere Tuning folgt erst bei warmem Wetter im Frühjahr.
+      </p>
+      <div class="meta-grid">
+        <div class="meta-card"><div class="label">Status</div><div class="value">Laufendes Projekt / Tuning-Pause bis Frühjahr</div></div>
+        <div class="meta-card"><div class="label">Masse</div><div class="value">Ca. 4,5 kg mit zwei Akkus</div></div>
+        <div class="meta-card"><div class="label">Flugsteuerung</div><div class="value">ArduPilot auf Matek H743-WING V3</div></div>
+        <div class="meta-card"><div class="label">Nutzlast</div><div class="value">Caddx 3-Achs-Gimbal + Moonlight-Kamera</div></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="toc" aria-label="Inhaltsverzeichnis">
+      <strong>Inhaltsverzeichnis</strong>
+      <ul>
+        <li><a href="#story">Projektstory</a></li>
+        <li><a href="#hardware">Hardware &amp; Setup</a></li>
+        <li><a href="#zelle">Zelle &amp; Druck</a></li>
+        <li><a href="#mechanik">Schwenkmechanik &amp; Kamera</a></li>
+        <li><a href="#elektronik">Elektronik &amp; Status</a></li>
+      </ul>
+    </nav>
+
+    <section id="story">
+      <h2>1. Projektstory &amp; aktueller Stand</h2>
+      <p>
+        Die Idee entstand vor etwa 1,5 Jahren nach der Entdeckung der <strong>Titan Dynamics Viper</strong> auf MakerWorld beziehungsweise Bambu Lab.
+        Als Erfahrungshintergrund bestanden bereits Drohnen- und Flugflächenprojekte. Hinzu kam meine eigene <strong>Caddx GoFilm FPV-Drohne</strong>,
+        mit der ich über eine <strong>Goggle X</strong> fliege; die dortige FPV-Erfahrung motivierte mich, die Viper als Träger für einen
+        <strong>Caddx 3-Achs-Gimbal mit Moonlight-Kamera</strong> umzusetzen.
+      </p>
+      <p>
+        Der Flugkörper ist mittlerweile fertig montiert. Der Start funktioniert in <strong>QLoiter</strong> und <strong>QStabilize</strong>,
+        anschließend schwingt das Fluggerät noch zu stark für einen sicheren <strong>FBWA</strong>-Betrieb. Das 4,5-kg-Gesamtgewicht
+        erschwert das Abstimmen in kalter Luft; deshalb ist eine weitere Serie erst im Frühjahr bei warmem Wetter geplant.
+      </p>
+      <div class="callout status-callout">
+        <strong>Aktueller Projektstatus</strong>
+        Die Mechanik ist gebaut und Abhebetests sind möglich. Die Flugdynamik ist noch nicht ausgereift; eine abschließende
+        Tuning-Runde und Freigabe für den normalen Übergangs- und Horizontalflug stehen aus.
+      </div>
+
+      <h3>Rückschläge und Lösungen</h3>
+      <ul class="clean-list">
+        <li><strong>Zu schwache Anfangsbeschaltung:</strong> Ein 4in1-60A-ESC bot für die geforderten Lastspitzen keine ausreichende Motorleistung. Das Fluggerät hob nicht ab. Der Umbau auf <strong>einzelne EMAX BLHeli 60A ESCs</strong> pro Motor beseitigte diese Engstelle.</li>
+        <li><strong>ASA-CF und Wärmebeständigkeit:</strong> Die Zelle wurde aus ASA-CF gedruckt – mit einer Druckzeit von etwa einer Woche – und durch Verklebungen sowie CFK-Stäbe/Rohre verbunden. Beim ersten Start riss das spröde, nur einlagige Landegestell ab. Deshalb wurden die Tragflächen samt Landegestell in <strong>transparentem PETG</strong> neu gedruckt.</li>
+        <li><strong>Langsame Schwenkservos:</strong> Die ursprünglich vorgesehenen 20-kg-Schwenkservos waren zu träge. Nach dem Umbau auf das schnellere <strong>HRC Racing HRC68128HVBL</strong>-Brushless-Schwenkservo und eine eigene Halterung waren die Abhebetests deutlich vielversprechender.</li>
+        <li><strong>Gimbal-Nutzung:</strong> Für den Caddx-3-Achs-Gimbal mit Moonlight-Kamera wurde eine eigene Halterung an der Rumpföffnung konstruiert.</li>
+        <li><strong>Vergleichsflugzeug:</strong> Parallel zum Lernen wurde ein <strong>Heewing T2 Cruza</strong> angeschafft. Er fliegt out-of-the-box sehr gut, ist durch sein deutlich geringeres Gewicht aber nur eingeschränkt als Tuning-Vorlage für einen 4,5-kg-VTOL geeignet.</li>
+      </ul>
+    </section>
+
+    <section id="hardware">
+      <h2>2. Hardware- &amp; Setup-Übersicht</h2>
+      <div class="spec-grid">
+        <div class="spec-card"><span>Flightcontroller</span><strong>MatekSys H743-WING V3</strong><small>ArduPilot</small></div>
+        <div class="spec-card"><span>GNSS</span><strong>Matek AP_Periph DroneCAN GNSS M9N-G4-3100</strong></div>
+        <div class="spec-card"><span>Airspeed</span><strong>Matek ASPD-DLVR</strong></div>
+        <div class="spec-card"><span>RC-Link</span><strong>RadioMaster XR4 Gemini</strong><small>Xrossband Dualband</small></div>
+        <div class="spec-card"><span>Motoren</span><strong>BrotherHobby Tornado T5 3115 Pro</strong><small>640 KV</small></div>
+        <div class="spec-card"><span>ESC</span><strong>Einzelne EMAX BLHeli 60A ESCs</strong><small>Je Motor ein Regler</small></div>
+        <div class="spec-card"><span>Schwenkservos</span><strong>HRC Racing HRC68128HVBL</strong><small>Brushless-Schwenkservo; ersetzt die ursprünglichen 20-kg-Metall-Digitalservos</small></div>
+        <div class="spec-card"><span>Weitere Servos</span><strong>EMAX ES08MA / ES08MAII</strong></div>
+        <div class="spec-card"><span>Zelle</span><strong>ASA-CF-Druck, verklebt + CFK</strong><small>PETG-transparente Tragflächen-Revision</small></div>
+        <div class="spec-card"><span>Kamera</span><strong>Caddx 3-Achs-Gimbal</strong><small>Moonlight-Kamera mit eigenem Rumpfhalter</small></div>
+      </div>
+    </section>
+
+    <section id="zelle">
+      <h2>3. Zelle, Druck &amp; Tragflächen-Revision</h2>
+      <p>
+        Die Ausgangszelle entstand aus ASA-CF, das wegen seiner höheren Wärmebeständigkeit gegenüber PLA-LW gewählt wurde.
+        Einzelteile wurden verklebt; CFK-Stäbe und -Rohre dienen zur Versteifung. Nach dem Bruch des spröden
+        einlagigen Landegestells wurden Tragflächen und Gestell in transparente PETG-Flächen-Revisionen umgebaut.
+      </p>
+      <div class="gallery">
+        <figure><img src="allsky/vtol/vtol-teilmontierter-rumpf.jpg" alt="Teilmontierter VTOL-Rumpf aus ASA-CF"><figcaption>Teilmontierter Rumpf in der ASA-CF-Zellenstruktur.</figcaption></figure>
+        <figure><img src="allsky/vtol/vtol-vormontiertes-heck.jpg" alt="Vormontiertes Heck des VTOL-Fluggeräts"><figcaption>Vormontiertes Heck vor der Integration der restlichen Elektronik.</figcaption></figure>
+      </div>
+      <div class="gallery">
+        <figure><img src="allsky/vtol/vtol-einzelteile-tragflaeche.jpg" alt="Einzelteile einer originalen Tragfläche"><figcaption>Einzelteile der ursprünglichen ASA-CF-Tragfläche.</figcaption></figure>
+        <figure><img src="allsky/vtol/vtol-tragfleache-zusammengesteckt.jpg" alt="Zusammengesteckte ursprüngliche Tragfläche"><figcaption>Tragfläche in zusammengesetztem Zustand vor dem Umbau auf PETG.</figcaption></figure>
+        <figure><img src="allsky/vtol/vtol-endmontage-mit-alten-tragflaechen.jpg" alt="VTOL bei der Endmontage mit den alten Tragflächen"><figcaption>Endmontage mit den alten Tragflächen vor der PETG-Revisionsfläche.</figcaption></figure>
+      </div>
+      <div class="gallery">
+        <figure><img src="allsky/vtol/vtol-neue-tragflächen-mit-petg.jpg" alt="Neue transparente Tragflächen aus PETG"><figcaption>PETG-Revision der Tragflächen: transparent gedruckt, mit neuerer Landegestell-Auslegung.</figcaption></figure>
+        <figure><img src="allsky/vtol/vtol-teilmontiert-ohne-elektronik.jpg" alt="Teilmontierte VTOL-Zelle ohne Elektronik"><figcaption>Zelle in der Montageansicht ohne eingebaute Elektronik.</figcaption></figure>
+      </div>
+      <div class="gallery">
+        <figure><img src="allsky/vtol/vtol-teilmontiert-mit-motorflansch.jpg" alt="Teilmontierte Viper-Zelle mit Motorflansch"><figcaption>Montage mit Motorflansch für die endgültige Antriebsanordnung.</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="mechanik">
+      <h2>4. Schwenkmechanik, Akku &amp; Gimbal</h2>
+      <p>
+        Die langsameren 20-kg-Schwenkservos wurden durch das schnellere Brushless-Schwenkservo
+        <strong>HRC Racing HRC68128HVBL</strong> ersetzt. Dafür wurde eine eigenkonstruierte Schwenkmechanik-Halterung gebaut.
+        Zusätzlich erhielt die Rumpföffnung einen eigenen Halter für den <strong>Caddx 3-Achs-Gimbal mit Moonlight-Kamera</strong>,
+        während die Akkuposition für Masseverteilung und Wartung festgelegt wurde.
+      </p>
+      <div class="gallery">
+        <figure><img src="allsky/vtol/vtol-neuer-schwenkservo-und-halter.jpg" alt="Eigene Halterung für das schnellere HRC Racing HRC68128HVBL-Schwenkservo"><figcaption>Umbau auf das HRC Racing HRC68128HVBL mit eigener Halterung – deutlich vielversprechendere Abhebetests.</figcaption></figure>
+        <figure><img src="allsky/vtol/vtol-akkuposition.jpg" alt="Akkuposition im VTOL-Rumpf"><figcaption>Akkupositionierung für die Gesamtmasse von etwa 4,5 kg mit zwei Akkus.</figcaption></figure>
+        <figure><img src="allsky/vtol/vtol-caddx-fpv-an-eigens-konstruiertem-halter.jpg" alt="Caddx 3-Achs-Gimbal mit Moonlight-Kamera am eigenen Rumpfhalter"><figcaption>Caddx 3-Achs-Gimbal mit Moonlight-Kamera am eigenen Rumpfhalter an der Rumpföffnung.</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="elektronik">
+      <h2>5. Elektronik, Verkabelung &amp; Tuning-Stand</h2>
+      <p>
+        Der ursprüngliche 4in1-60A-ESC wurde wegen unzureichender Motorleistung durch vier einzelne EMAX BLHeli 60A ESCs ersetzt.
+        Die Umstellung, gemeinsame Stromversorgung und Sensorverkabelung führten zu mehreren Umbauständen; der aktuelle Aufbau
+        verfügt über Matek GNSS-Peripherie, ASPD-DLVR-Airspeed und einen Matek H743-WING V3 als ArduPilot-Flightcontroller.
+      </p>
+      <div class="gallery">
+        <figure><img src="allsky/vtol/vtol-kabelchaos-vor-elektronikeinbau.jpg" alt="VTOL-Verdrahtung vor dem Einbau der Elektronik"><figcaption>Verdrahtungsstand vor dem Einbau; einzelne ESCs ersetzten den zu schwachen 4in1-60A-ESC.</figcaption></figure>
+        <figure><img src="allsky/vtol/vtol-motorregler.jpg" alt="Einzelne EMAX BLHeli 60A Motorregler"><figcaption>Einzelne EMAX BLHeli 60A ESCs pro Motor zur Leistungssteigerung.</figcaption></figure>
+      </div>
+      <div class="gallery">
+        <figure><img src="allsky/vtol/vtol-flightcontroller.jpg" alt="Matek H743-WING V3 Flightcontroller"><figcaption>MatekSys H743-WING V3 als ArduPilot-Flightcontroller.</figcaption></figure>
+        <figure><img src="allsky/vtol/vtol-gps-halter.jpg" alt="Halterung für Matek AP_Periph GNSS"><figcaption>Eigenkonstruktion für die Matek DroneCAN-GNSS-Antenne.</figcaption></figure>
+        <figure><img src="allsky/vtol/vtol-innenansicht-flightcontroller.jpg" alt="Innenansicht der Flightcontroller-Installation"><figcaption>Innenansicht des eingebauten Flightcontrollers und der Anschlussverteilung.</figcaption></figure>
+      </div>
+      <div class="callout">
+        <strong>Offener Punkt</strong>
+        QLoiter und QStabilize sind startbar, aber das Fluggerät schwingt zu stark für FBWA. Das Fein-Tuning ist daher bis zur nächsten warmen Frühjahrssaison pausiert.
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <p>Titan Dynamics Viper – laufender Nachbau und ArduPilot-Tuning.</p>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Bildansicht">
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Schließen">&times;</button>
+    <img id="lightboxImg" src="" alt="">
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
+</body>
+</html>
