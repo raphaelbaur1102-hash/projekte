@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carrera-Rundenzaehler – Eigenbau-Zielsystem | Raphael Baur</title>
+  <meta name="description" content="Express-Projekt: Eigenbau eines Carrera-Rundenzahlers mit Startampel, Touch-UI, Lichtschranken, Optokoppler und Raspberry Pi 5." />
+  <link rel="icon" type="image/png" href="images-in-general/favicon.png" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="pages/projekt-carrera-rundenzaehler.css" />
+  <script src="lightbox.js" defer></script>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="container">
+      <a class="back-link" href="projekte.html">← Zurück zur Projektübersicht</a>
+      <div><span class="badge">Express-Projekt · Carrera · Raspberry Pi</span></div>
+      <h1>Carrera-Rundenzaehler – wieder mit Junior auf der Bahn</h1>
+      <p class="subtitle">
+        Aus einer alten Kindheitsbahn wurde gemeinsam mit dem Junior wieder ein echtes kleines Rennwochenende:
+        ein <strong>~2 h Express-Projekt</strong> mit Startampel, kindgerechter Touchbedienung und zuverlässiger
+        Zielerfassung.
+      </p>
+
+      <div class="meta-grid">
+        <div class="meta-card">
+          <div class="label">Steuerrechner &amp; Anzeige</div>
+          <div class="value">Raspberry Pi 5 + 10,1"-Touch-IPS</div>
+        </div>
+        <div class="meta-card">
+          <div class="label">Sensorik</div>
+          <div class="value">ZIMLON DF31-HDX1 Lichtschranken</div>
+        </div>
+        <div class="meta-card">
+          <div class="label">Signalentkopplung</div>
+          <div class="value">Optokoppler-Modul für die GPIOs</div>
+        </div>
+        <div class="meta-card">
+          <div class="label">Mechanik &amp; Aufwand</div>
+          <div class="value">PLA-Zielbrücke · ca. 2 Stunden</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="story">
+      <h2>Projektstory &amp; Kontext</h2>
+      <p>
+        Als wir unsere alte Carrera-Bahn aus der Kindheit wieder reaktivierten, wollte der Junior sofort Rennen fahren.
+        Der vorhandene manuelle Rundenzähler war dabei leider alles andere als zuverlässig, und ein digitaler Zähler
+        wirkte für ihn weder übersichtlich noch besonders kinderfreundlich.
+      </p>
+      <p>
+        Also entstand an einem freien Nachmittag ein kleines <strong>Express-Projekt in ungefähr zwei Stunden</strong>.
+        Aus dem Restbestand kamen ein Raspberry Pi 5, ein 10,1"-Touch-IPS-Display, zwei Lichtschranken und ein
+        Optokoppler-Modul zum Einsatz. Dazu wurde eine passende Zielbrücke in PLA konstruiert und gedruckt.
+      </p>
+      <p>
+        Heraus kam ein ehrliches Rennsystem, das nicht perfekt sein muss, sondern einfach Spaß macht: eine Startampel,
+        wählbare Modi, klare Rundenzahlen und sofort sichtbare Ergebnisse.
+      </p>
+
+      <div class="feature-grid">
+        <div class="feature-card"><strong>Startampel</strong><span>klarer Countdown vor dem Rennen</span></div>
+        <div class="feature-card"><strong>Rennen / Zeitfahren</strong><span>wählbare Betriebsart</span></div>
+        <div class="feature-card"><strong>10 / 25 / 50 Runden</strong><span>kurz, klassisch oder lang</span></div>
+        <div class="feature-card"><strong>Reset &amp; Beenden</strong><span>direkt über die Touchoberfläche</span></div>
+        <div class="feature-card"><strong>Bestzeiten je Spur</strong><span>für schnelle Vergleiche</span></div>
+        <div class="feature-card"><strong>Zielerfassung</strong><span>Lichtschranke wird unterbrochen</span></div>
+      </div>
+    </section>
+
+    <section id="hardware">
+      <h2>Hardware &amp; Elektronik</h2>
+      <div class="grid-2">
+        <div>
+          <h3>Steuerrechner &amp; Bedienung</h3>
+          <p>
+            Der Raspberry Pi 5 verarbeitet die Schaltzustände beider Sensoren und stellt das Rennergebnis auf dem
+            10,1"-Touch-IPS-Display dar. Display und Touch sind an den vorhandenen Raspberry-Pi-Anschluss angeschlossen;
+            Stromversorgung und Kühlung kommen bei diesem Aufbau aus dem bestehenden Restbestand.
+          </p>
+        </div>
+        <div>
+          <h3>Sensorik &amp; Schaltsicherheit</h3>
+          <p>
+            Die Lichtschranken stammen von AliExpress und sind als ZIMLON DF31-HDX1 ausgeführt: PNP-Ausgang,
+            NO/NC-Variante, 10–30 VDC und ein Erfassungsbereich von etwa 2–15 cm. Ein Optokoppler-Modul trennt die
+            höhere Sensorspannung von den empfindlichen GPIO-Pegeln des Pi 5.
+          </p>
+        </div>
+      </div>
+
+      <div class="gallery-2">
+        <figure>
+          <img src="rundenzaehler/rundenzaehler-pi5-und-display.jpg" alt="Raspberry Pi 5 mit PoE-Lüfter-HAT und 10,1-Zoll-Display" />
+          <figcaption>Raspberry Pi 5 mit PoE/Lüfter-HAT und Rückplatine des 10,1"-Displays.</figcaption>
+        </figure>
+        <figure>
+          <img src="rundenzaehler/rundenzaehler-lichtschranke.jpg" alt="ZIMLON DF31-HDX1 Lichtschranke und Datenblatt" />
+          <figcaption>ZIMLON DF31-HDX1: PNP NO/NC, 10–30 VDC, Sensorreichweite 2–15 cm.</figcaption>
+        </figure>
+      </div>
+
+      <div class="gallery-2">
+        <figure>
+          <img src="rundenzaehler/rundenzaehler-optokoppler.jpg" alt="Optokoppler-Modul zur elektrischen Pegelentkopplung" />
+          <figcaption>Optokoppler-Modul entkoppelt die Sensorseite von den Raspberry-Pi-GPIOs.</figcaption>
+        </figure>
+        <figure>
+          <img src="rundenzaehler/rundenzaehler-cad.jpg" alt="CAD-Entwurf der Zielbrücke für zwei Carrera-Spuren" />
+          <figcaption>CAD-Entwurf der Zielbrücke und Halterung für zwei Rennspuren.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="bedienung">
+      <h2>Bedienung &amp; Rennergebnis</h2>
+      <p>
+        Die Touchoberfläche hält die Bedienung bewusst einfach: Modus wählen, Rundenzahl einstellen, Start auslösen –
+        danach zeigt die Startampel den Ablauf und das laufende Rennen die Fortschritte beider Spuren. Bei der
+        Ziellinie wird der Lichtstrahl unterbrochen und die Runde gezählt.
+      </p>
+
+      <figure>
+        <img src="rundenzaehler/rundenzaehler-touchbedienflaeche.jpg" alt="Touchoberfläche mit Startampel, Modus, Rundenzahl und Spur-Bestzeiten" />
+        <figcaption>Touch-UI mit Ampel, Rennen-/Zeitfahren-Auswahl, Rundenzahl und Spur-Bestzeiten.</figcaption>
+      </figure>
+    </section>
+
+    <section id="aufbau">
+      <h2>Aufbau auf der Carrera-Bahn</h2>
+      <div class="gallery-2">
+        <figure>
+          <img src="rundenzaehler/rundenzaehler-aufgebaut-eins.jpg" alt="Installierter Rundenzaehler auf der Carrera-Bahn im Zeitfahren" />
+          <figcaption>Aufbau auf der Bahn: gedruckte Zielbrücke, Lichtschranken und Touchdisplay im Zeitfahren.</figcaption>
+        </figure>
+        <figure>
+          <img src="rundenzaehler/rundenzaehler-aufgebaut-zwei.jpg" alt="Live-Betrieb mit Sieger Spur 2 und Laufständen" />
+          <figcaption>Live-Ergebnis: „Gewinner Spur 2“ mit 49/50 gegen 50/50 Runden.</figcaption>
+        </figure>
+      </div>
+
+      <div class="callout">
+        <strong>Das Ergebnis</strong>
+        Keine große Serienlösung, sondern ein echtes Kindheitsprojekt mit überraschend viel Wirkung:
+        die Bahn läuft wieder, die Bedienung ist verständlich, und ein gewonnenes Rennen kann direkt am Display gefeiert werden.
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <p>Carrera-Rundenzaehler – Eigenbau mit Junior · Raphael Baur.</p>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Bildansicht">
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Schließen">&times;</button>
+    <img id="lightboxImg" src="" alt="" />
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
+</body>
+</html>
