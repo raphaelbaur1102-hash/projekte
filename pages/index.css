@@ -198,6 +198,9 @@
             object-fit: cover;
             transition: transform 0.35s ease, filter 0.35s ease;
         }
+        .showcase-item--vtol img {
+            object-position: center 58%;
+        }
         .showcase-item figcaption {
             position: absolute;
             left: 0;
